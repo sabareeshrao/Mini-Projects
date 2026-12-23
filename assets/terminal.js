@@ -7,16 +7,16 @@
     area=pane.parentElement, editor=document.getElementById('editorViewport');
   if(!pane||!handle||!text||!toggle)return;
   const storageKey='mini-projects.terminal-layout.v1', events=window.MINI_REPLAY_DATA.events;
-  let mode='auto',height=180,maximized=false,lastCount=-1,drag=null;
-  try{const saved=JSON.parse(localStorage.getItem(storageKey)||'null');if(['open','minimized','closed'].includes(saved?.mode))mode=saved.mode;if(Number.isFinite(saved?.height)&&saved.height>=64)height=saved.height;maximized=saved?.maximized===true;}catch{}
-  function save(){try{localStorage.setItem(storageKey,JSON.stringify({mode,height,maximized}));}catch{}}
+  let mode='minimized',height=180,maximized=false,lastCount=-1,lastCursor=null,drag=null;
+  try{const saved=JSON.parse(localStorage.getItem(storageKey)||'null');if(Number.isFinite(saved?.height)&&saved.height>=64)height=saved.height;maximized=saved?.maximized===true;}catch{}
+  function save(){try{localStorage.setItem(storageKey,JSON.stringify({height,maximized}));}catch{}}
   function maximum(){
     const others=[...area.children].filter(el=>el!==pane&&el!==handle&&el!==editor&&!el.hidden);
     const used=others.reduce((sum,el)=>sum+el.getBoundingClientRect().height,0);
     return Math.max(64,Math.floor(area.clientHeight-used-summary.getBoundingClientRect().height-5-84));
   }
   function layout(){
-    const open=mode==='open';pane.hidden=mode==='closed'||mode==='auto';pane.open=open;handle.hidden=!open;
+    const open=mode==='open';pane.hidden=mode==='closed';pane.open=open;handle.hidden=!open;
     toggle.setAttribute('aria-pressed',String(!pane.hidden));toggle.title=pane.hidden?'Open terminal (Ctrl+`)':'Hide terminal (Ctrl+`)';
     minimize.disabled=!open;expand.textContent=maximized?'▣':'□';expand.title=maximized?'Restore terminal height':'Maximize terminal';expand.setAttribute('aria-label',expand.title);
     if(open){const max=maximum();const effective=maximized?max:Math.max(64,Math.min(height,max));text.style.height=effective+'px';handle.setAttribute('aria-valuemin','64');handle.setAttribute('aria-valuemax',String(max));handle.setAttribute('aria-valuenow',String(effective));}
@@ -44,8 +44,15 @@
       lastCount=key;text.textContent=history.length?history.map(({e,n})=>'Step '+n+'\n$ '+e.command+'\n'+e.output).join('\n\n'):'No commands yet. Start the replay to follow terminal demonstrations.';
       scrollLatest();
     }
-    if(mode==='auto'&&history.length){mode='open';save();}
+    // A manual panel action applies only to the current step. Navigation
+    // (including play, back, slider and URL restoration) sets the mode anew.
+    const changed=lastCursor!==cursor;
+    if(changed){
+      lastCursor=cursor;
+      mode=event?.command?'open':'minimized';
+    }
     layout();
+    if(changed&&mode==='open')scrollLatest();
   };
   layout();
 })();

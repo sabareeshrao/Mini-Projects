@@ -50,6 +50,7 @@ function verify(name,{total,code,commands,files,testCount,examples}){
   const playback=engine.slice(engine.indexOf('const PLAY_INTERVAL_MS='),engine.indexOf('stepSlider.max=replay.length;'));
   let pending=null;const s={step:0,replay:Array(total),playTimer:null,playButton:{setAttribute(){},disabled:true},setInterval(fn,ms){assert.equal(ms,3000);pending=fn;return 1;},clearInterval(){pending=null;},setStep(n,fromPlayback){assert.equal(fromPlayback,true);s.step=n;if(n===s.replay.length)s.stopPlayback();else s.syncPlaybackButton();}};
   vm.createContext(s);vm.runInContext(playback,s);s.startPlayback();assert.equal(s.step,1);pending();assert.equal(s.step,2);s.stopPlayback();assert.equal(pending,null);s.step=total-1;s.startPlayback();assert.equal(s.step,total);assert.equal(s.playTimer,null);s.startPlayback();assert.equal(s.step,0);pending();assert.equal(s.step,1);s.stopPlayback();
+  require('./verify-terminal.cjs')(d.events);
   console.log('Verified '+name+': '+total+' steps, '+commands+' terminal steps, '+files+' actual empty file creations, all source snapshots, mentor lessons, output, checklist and play controls.');
 }
 module.exports=verify;
