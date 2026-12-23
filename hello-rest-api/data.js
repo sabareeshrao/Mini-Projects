@@ -302,8 +302,8 @@ globalThis.MINI_PROJECT = {
           3
         ],
         [
-          9,
-          9
+          10,
+          10
         ]
       ],
       "goal": "Tell the framework to launch.",
@@ -537,8 +537,8 @@ globalThis.MINI_PROJECT = {
       "snapshot": null,
       "highlight": [
         [
-          9,
-          9
+          10,
+          10
         ]
       ],
       "goal": "Start the backend in a terminal.",
@@ -668,6 +668,10 @@ globalThis.MINI_PROJECT = {
       "highlight": [
         [
           3,
+          4
+        ],
+        [
+          6,
           6
         ],
         [
