@@ -21,6 +21,33 @@
     const start=element('button','Start building →');start.onclick=()=>window.CODE_IDE.setStep(1);section.append(start,element('span','Or press the right arrow key.','mini-intro-hint'));
     editor.replaceChildren(section);editor.scrollTop=0;
   };
+  window.renderMiniResult = editor => {
+    const result=p.result, section=element('section',null,'mini-intro mini-result');
+    section.append(element('h2',result.title),element('p',result.description));
+    const grid=element('div',null,'mini-result-grid');
+    for(const example of result.examples){
+      const card=element('article',null,'mini-response-card');
+      const heading=element('div',null,'mini-response-heading');
+      heading.append(element('strong',example.title),element('span',example.status,'mini-success'));
+      const address=element('div',null,'mini-response-address');
+      address.append(element('span',example.method,'mini-response-method'),element('code',example.url));
+      const response=element('div',null,'mini-response-body');
+      response.append(element('span','Response body','mini-response-label'),element('pre',example.body));
+      card.append(heading,address,response);grid.append(card);
+    }
+    section.append(grid);
+    const tests=element('div',null,'mini-result-tests');
+    const testHeader=element('div',null,'mini-test-header');
+    testHeader.append(element('strong','Automated tests'),element('code',result.tests.command),element('span',result.tests.result,'mini-success'));
+    const report=element('div',null,'mini-test-report');
+    for(const [value,label] of [[result.tests.total,'Tests run'],[result.tests.failures,'Failures'],[result.tests.errors,'Errors']]){
+      const cell=element('div');cell.append(element('strong',String(value)),element('span',label));report.append(cell);
+    }
+    tests.append(testHeader,report);section.append(tests,element('p',result.note,'mini-result-note'));
+    const next=element('button','Next: confidence checklist →');
+    next.onclick=()=>window.CODE_IDE.setStep(p.review.id);
+    section.append(next);editor.replaceChildren(section);editor.scrollTop=0;
+  };
   // Self-assessed confidence, not automatic completion or measured mastery.
   const reviewKey=p.projectId+'.confidence-checklist.v1';
   let confident=new Set();

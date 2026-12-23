@@ -37,3 +37,24 @@
 #mentorPanel .mini-confidence-row{flex-direction:column;gap:1px}
 #mentorPanel .mini-confidence-row .mini-confidence-link{margin-left:25px}
 #mentorPanel .mentor-review-title{margin-top:18px}
+
+/* Only the final-output step: a visual preview of the real backend response. */
+.mini-result .mini-result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px;margin:16px 0}
+.mini-result .mini-response-card{border:1px solid #363636;border-radius:6px;overflow:hidden;background:#000;min-width:0}
+.mini-result .mini-response-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid #303030;font-size:12px;color:#eee;background:#111}
+.mini-result .mini-success{font:600 11px/1.35 ui-monospace,monospace;color:#86d49c;white-space:nowrap}
+.mini-result .mini-response-address{display:flex;gap:7px;align-items:center;background:#080808;border-bottom:1px solid #303030;padding:10px 11px;min-width:0}
+.mini-result .mini-response-method{font:600 11px ui-monospace,monospace;color:#ffa257}
+.mini-result .mini-response-address code{font-size:11px;color:#cfcfcf;white-space:normal;overflow-wrap:anywhere}
+.mini-result .mini-response-body{min-height:120px;padding:17px 15px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.mini-result .mini-response-label{font-size:11px;color:#9b9b9b}
+.mini-result .mini-response-body pre{margin:0;font:600 21px/1.35 ui-monospace,Consolas,monospace;color:#f2f2f2;white-space:pre-wrap;overflow-wrap:anywhere}
+.mini-result .mini-result-tests{border:1px solid #363636;border-radius:6px;background:#000;margin:16px 0;overflow:hidden}
+.mini-result .mini-test-header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#111;border-bottom:1px solid #303030;font-size:12px;padding:10px 12px}
+.mini-result .mini-test-header .mini-success{margin-left:auto}
+.mini-result .mini-test-header code{color:#aaa;font-size:11px}
+.mini-result .mini-test-report{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.mini-result .mini-test-report>div{display:flex;flex-direction:column;gap:2px;padding:14px 12px;color:#aaa;font-size:12px;border-right:1px solid #303030}
+.mini-result .mini-test-report>div:last-child{border-right:0}
+.mini-result .mini-test-report strong{font:600 21px ui-monospace,monospace;color:#86d49c}
+.mini-result .mini-result-note{font-size:12px;color:#aaa;margin-bottom:18px}

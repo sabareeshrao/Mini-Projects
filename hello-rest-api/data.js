@@ -1,4 +1,4 @@
-globalThis.MINI_PROJECT = {
+globalThis.MINI_PROJECT ={
   "title": "Hello REST API",
   "projectId": "hello-rest-api",
   "stack": [
@@ -924,7 +924,7 @@ globalThis.MINI_PROJECT = {
     }
   },
   "review": {
-    "id": 31,
+    "id": 32,
     "title": "Learning and confidence checklist",
     "description": "Reflect on what you can explain or do without help. Check only the skills you feel confident about, and revisit any unchecked topics.",
     "items": [
@@ -989,5 +989,37 @@ globalThis.MINI_PROJECT = {
         "step": 28
       }
     ]
+  },
+  "result": {
+    "id": 31,
+    "title": "Your finished backend in action",
+    "description": "You built a Java backend that receives an HTTP request and returns a greeting. Here is what the client sees when it calls your finished API.",
+    "examples": [
+      {
+        "title": "Default greeting",
+        "url": "http://localhost:8080/hello",
+        "method": "GET",
+        "status": "200 OK",
+        "body": "Hello, World!",
+        "step": 22
+      },
+      {
+        "title": "Personalized greeting",
+        "url": "http://localhost:8080/hello?name=Sam",
+        "method": "GET",
+        "status": "200 OK",
+        "body": "Hello, Sam!",
+        "step": 23
+      }
+    ],
+    "tests": {
+      "command": "mvn test",
+      "total": 2,
+      "failures": 0,
+      "errors": 0,
+      "result": "BUILD SUCCESS",
+      "step": 30
+    },
+    "note": "These are the expected responses and test output demonstrated in the replay. To reproduce them, run the actual Java project locally."
   }
 };

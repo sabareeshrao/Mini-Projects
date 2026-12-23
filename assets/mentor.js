@@ -17,7 +17,7 @@ function setFont(n){fontSize=clamp(n,12,24);panel.style.setProperty("--mentor-fo
 function inline(parent,text){for(const [i,part] of String(text).split("`").entries()){if(i%2){const c=document.createElement("code");c.textContent=part;parent.append(c)}else parent.append(document.createTextNode(part))}}
 function addText(parent,tag,text){const el=document.createElement(tag);inline(el,text);parent.append(el);return el}
 function render(force=false){const step=ide.state.step;if(!force&&step===renderedStep)return;renderedStep=step;const event=ide.replay[step-1],lesson=lessons[eventId(event)];$("mentorStep").textContent="Step "+step+" / "+ide.replay.length;$("mentorCoverage").textContent=explainedSteps.length+" / "+ide.replay.length+" explained";
-$("mentorSource").textContent=event?.kind==="review"?"Learning review":event?(event.path+(event.block?" · L"+event.block.start+"–"+event.block.end:" · File creation")):"Before writing code";
+$("mentorSource").textContent=event?.kind==="review"?"Learning review":event?.kind==="result"?"Final project output":event?(event.path+(event.block?" · L"+event.block.start+"–"+event.block.end:" · File creation")):"Before writing code";
 $("mentorSource").title=$("mentorSource").textContent;body.replaceChildren();
 if(lesson){addText(body,"h3",lesson.title);
 if(Array.isArray(lesson.lines)){
