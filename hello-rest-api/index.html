@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><title>Hello REST API · Mini Projects</title><link rel="stylesheet" href="../assets/workbench.css?v=1"></head>
+<body>
+<header class="topbar"><div class="brand"><a class="back" href="../" aria-label="Return to project catalog">‹</a><div><div class="eyebrow">Mini Projects / Java Backend</div><h1>Hello REST API</h1></div></div><div class="stack"><span>Java 17</span><span>Spring Boot</span><span>Maven</span></div><div class="header-right"><span id="topStep">Step 1 / 15</span><button id="toggleExplorer" aria-expanded="true">Files</button><button id="mobileMentor">Mentor</button></div></header>
+<div class="workbench" id="workbench">
+  <aside class="explorer" id="explorer"><div class="panel-heading">PROJECT FILES <span id="fileCount"></span></div><div class="tree-root" id="tree"></div><div class="explorer-footer">Files appear as you build them.</div></aside>
+  <main class="editor-shell">
+    <div class="transport">
+      <button id="prev" aria-label="Previous step" title="Previous step">‹</button><button id="play" aria-label="Play steps" title="Play steps">▶</button><button id="next" class="accent" aria-label="Next step" title="Next step">›</button>
+      <input id="slider" aria-label="Replay step" type="range" min="1" value="1" max="15"><span id="count">1 / 15</span>
+      <label class="jump">Step <input id="jump" aria-label="Jump to step" type="number" min="1" max="15" value="1"></label><button id="restart">Restart</button>
+    </div>
+    <div class="editor-toolbar"><div id="tab" class="tab"></div><div class="edit-actions"><button id="copyBlock">Copy block</button><button id="copyFile">Copy file</button></div></div>
+    <div id="breadcrumb" class="breadcrumb"></div>
+    <div class="editor" id="editor" aria-label="Read-only code editor" tabindex="0"></div>
+    <section class="terminal" id="terminal">
+      <div class="terminal-bar"><button id="terminalToggle" aria-expanded="false">› Terminal</button><span id="terminalLabel">Command demonstrations</span><button id="copyCommand" hidden>Copy command</button></div>
+      <div id="terminalBody" hidden><div id="commandLabel" class="terminal-note"></div><pre id="command"></pre><div class="terminal-note" id="outputLabel"></div><pre id="output"></pre></div>
+    </section>
+  </main>
+  <aside class="inspector" id="inspector">
+    <div class="panel-heading">Replay details <span id="detailStep"></span></div>
+    <div class="inspector-section"><div class="eyebrow">CURRENT PHASE</div><span id="phase"></span><div class="eyebrow current-label">CURRENT BLOCK</div><h2 id="block"></h2><p id="goal"></p></div>
+    <div class="inspector-section actions"><button id="coordinatesBtn" class="outline" aria-expanded="false" aria-controls="coordinatePanel"><span>◎</span> Coordinates <span class="push">›</span></button><button id="mentorBtn" class="outline" aria-expanded="false" aria-controls="mentorPanel"><span>◉</span> Mentor Explanation <span class="push">↗</span></button></div>
+    <div class="inspector-section"><div class="eyebrow">LESSON PROGRESS</div><div class="progress-info"><strong id="percent"></strong><span id="progressText"></span></div><div class="meter"><span id="progressBar"></span></div><div class="eyebrow current-label">LEARNING SEQUENCE</div><nav id="stepList" aria-label="Learning steps"></nav></div>
+  </aside>
+  <aside class="coordinate-panel" id="coordinatePanel" hidden><div class="panel-heading">Coordinate map <button id="coordClose" aria-label="Close Coordinates">×</button></div><div class="map-notice">Code and learning dependencies · click a block to inspect its step.</div><div class="map-key"><span><i class="dot built"></i> Built</span><span><i class="dot active"></i> Current</span><span><i class="dot future"></i> Future</span></div><div class="map-scroll" id="mapScroll"><svg id="map" viewBox="0 0 336 930" role="img" aria-label="Step relationship map"></svg></div><div class="map-foot">Connections represent learning prerequisites and source relationships, not a runtime trace.</div></aside>
+</div>
+<section id="mentorPanel" class="mentor" role="dialog" aria-modal="false" aria-labelledby="mentorTitle" hidden>
+  <div class="mentor-header" id="mentorDrag" tabindex="0" aria-label="Drag or use arrow keys to move mentor window"><span class="grip">⠿</span><h2 id="mentorTitle">Mentor Explanation</h2><div><button id="fontDown" aria-label="Decrease text size">A−</button><button id="fontUp" aria-label="Increase text size">A+</button><button id="mentorReset" aria-label="Reset window size and position">↺</button><button id="mentorClose" aria-label="Close Mentor Explanation">×</button></div></div>
+  <div class="mentor-meta"><span id="mentorStep"></span><span>Beginner · English</span></div>
+  <div id="mentorBody" class="mentor-body" tabindex="0"></div>
+  <div class="mentor-footer"><span>What · Why · How</span><button id="mentorResize" aria-label="Resize mentor panel with arrow keys">◢</button></div>
+</section>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="data.js?v=1"></script><script src="../assets/workbench.js?v=1"></script>
+</body></html>
