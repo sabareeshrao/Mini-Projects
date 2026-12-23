@@ -19,7 +19,12 @@ function addText(parent,tag,text){const el=document.createElement(tag);inline(el
 function render(force=false){const step=ide.state.step;if(!force&&step===renderedStep)return;renderedStep=step;const event=ide.replay[step-1],lesson=lessons[eventId(event)];$("mentorStep").textContent="Step "+step+" / "+ide.replay.length;$("mentorCoverage").textContent=explainedSteps.length+" / "+ide.replay.length+" explained";
 $("mentorSource").textContent=event?(event.path+(event.block?" · L"+event.block.start+"–"+event.block.end:" · File creation")):"Before writing code";
 $("mentorSource").title=$("mentorSource").textContent;body.replaceChildren();
-if(lesson){addText(body,"h3",lesson.title);addText(body,"p",lesson.intro);for(const section of lesson.sections){addText(body,"h4",section.title);if(section.text)addText(body,"p",section.text);if(section.items){const ul=document.createElement("ul");for(const item of section.items)addText(ul,"li",item);body.append(ul)}}}
+if(lesson){addText(body,"h3",lesson.title);
+if(Array.isArray(lesson.lines)){
+ const stack=document.createElement("div");stack.className="mentor-line-list";
+ for(const item of lesson.lines){const entry=document.createElement("div");entry.className="mentor-line-entry";const chip=document.createElement("code");chip.className="mentor-code-chip";chip.textContent=item.code;const explanation=document.createElement("p");explanation.textContent=item.explanation;entry.append(chip,explanation);stack.append(entry)}
+ body.append(stack);
+}else{addText(body,"p",lesson.intro);for(const section of lesson.sections){addText(body,"h4",section.title);if(section.text)addText(body,"p",section.text);if(section.items){const ul=document.createElement("ul");for(const item of section.items)addText(ul,"li",item);body.append(ul)}}}}
 else{addText(body,"h3",step===0?"Ready to start?":"Explanation not added yet");addText(body,"p",step===0?"The first "+explainedSteps.length+" replay steps have mentor explanations. Start the build to learn the reason behind each change.":"Mentor narration currently covers steps "+firstStep+"–"+lastStep+". This step has not been written yet.");if(firstStep){const b=document.createElement("button");b.type="button";b.className="mentor-empty-action";b.textContent="Go to step "+firstStep;b.onclick=()=>{if($("playReplay").getAttribute("aria-pressed")==="true")$("playReplay").click();ide.setStep(firstStep);render(true)};body.append(b)}}
 body.scrollTop=0}
 function setOpen(open,from=null){if(from)opener=from;panel.hidden=!open;for(const b of launchers)b.setAttribute("aria-expanded",String(open));if(open){layout(geometry||defaultGeometry());render(true);$("mentorClose").focus({preventScroll:true})}else if(opener&&opener.getClientRects().length)opener.focus({preventScroll:true})}

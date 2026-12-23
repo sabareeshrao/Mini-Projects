@@ -33,3 +33,9 @@
 #mentorPanel #mentorResize:hover{color:var(--accent)}
 @media(max-width:900px){.mobile-mentor{display:inline-flex}.mentor-launch{display:none}}
 @media(max-width:560px){#mentorPanel .mentor-header{gap:5px;padding-inline:7px}#mentorPanel h2{font-size:12px}#mentorPanel .mentor-tools{gap:3px}#mentorPanel .mentor-tools button{min-width:26px;padding:3px}#mentorPanel .mentor-body{padding:14px}#mentorPanel .mentor-meta{padding-inline:12px}}
+
+/* Mentor content only: exact code in a neutral chip, one plain sentence below. */
+#mentorPanel .mentor-line-list{display:flex;flex-direction:column;gap:13px}
+#mentorPanel .mentor-line-entry{min-width:0}
+#mentorPanel .mentor-line-entry .mentor-code-chip{display:inline-block;max-width:100%;padding:5px 8px;border:1px solid #343434;border-radius:5px;background:#202020;color:#ffc28e;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;font-size:.85em}
+#mentorPanel .mentor-line-entry p{margin:5px 0 0;font-size:.96em;line-height:1.5;color:#e2e2e2}
