@@ -1,0 +1,18 @@
+/* Only the terminal panel: same black/orange workbench, thin resizable boundary. */
+#miniTerminalResize{flex:0 0 5px;cursor:row-resize;touch-action:none;background:linear-gradient(to bottom,transparent 2px,#343434 2px,#343434 3px,transparent 3px);outline:none}
+#miniTerminalResize[hidden]{display:none!important}
+#miniTerminalResize:hover,#miniTerminalResize:focus-visible{background:linear-gradient(to bottom,transparent 2px,#f6a052 2px,#f6a052 3px,transparent 3px)}
+#miniTerminal{flex:none;max-height:none;overflow:hidden;background:#000;border-top:1px solid #343434}
+#miniTerminal summary{display:flex;align-items:center;gap:7px;padding:5px 9px 5px 12px;min-height:31px;list-style:none;background:#080808;cursor:pointer}
+#miniTerminal summary::-webkit-details-marker{display:none}
+#miniTerminal summary::before{content:'▸';color:#888;font-size:12px}
+#miniTerminal[open] summary::before{content:'▾'}
+#miniTerminal summary .terminal-label{color:#ddd;font-size:12px;font-weight:500}
+#miniTerminal summary .terminal-caption{color:#999;font-size:11px}
+#miniTerminal .terminal-window-actions{display:flex;align-items:center;gap:3px;margin-left:auto}
+#miniTerminal .terminal-window-actions button{display:grid;place-items:center;width:24px;height:23px;margin:0;padding:0;border:1px solid transparent;border-radius:4px;background:transparent;color:#bbb;font:15px/1 system-ui;cursor:pointer}
+#miniTerminal .terminal-window-actions button:hover,#miniTerminal .terminal-window-actions button:focus-visible{border-color:#575757;color:#f6a052;background:#171717}
+#miniTerminal .terminal-window-actions button:disabled{opacity:.35;cursor:default}
+#miniTerminal pre{box-sizing:border-box;max-height:none;min-height:64px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:10px 14px;font:12px/1.6 ui-monospace,monospace;color:#d1d1d1;background:#000;scrollbar-width:thin;scrollbar-color:#606060 transparent}
+#terminalToggle[aria-pressed="true"]{border-color:#f6a052;color:#f6a052}
+@media(max-width:600px){#miniTerminal .terminal-caption{display:none}#terminalToggle{font-size:11px}}
