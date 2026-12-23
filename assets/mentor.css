@@ -39,3 +39,5 @@
 #mentorPanel .mentor-line-entry{min-width:0}
 #mentorPanel .mentor-line-entry .mentor-code-chip{display:inline-block;max-width:100%;padding:5px 8px;border:1px solid #343434;border-radius:5px;background:#202020;color:#ffc28e;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;font-size:.85em}
 #mentorPanel .mentor-line-entry p{margin:5px 0 0;font-size:.96em;line-height:1.5;color:#e2e2e2}
+
+#mentorPanel .mentor-body .mentor-step-overview{margin:0 0 14px;line-height:1.55;color:#e2e2e2}

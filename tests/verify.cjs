@@ -29,10 +29,12 @@ for(const [i,s] of p.steps.entries()){
   if(s.command)assert.ok(s.output);
   const lesson=mentors["step:"+s.id];
   assert.equal(lesson.title,s.title);
+  assert.ok(lesson.overview.trim().split(/\s+/).length>=18&&lesson.overview.trim().split(/\s+/).length<=36);
   const expected=s.command?[s.command]:s.highlight.flatMap(([a,b])=>s.snapshot.split("\n").slice(a-1,b)).map(line=>line.trim()).filter(Boolean);
   assert.deepEqual(lesson.lines.map(item=>item.code),expected);
   for(const item of lesson.lines)assert.ok(item.explanation.trim().length>0&&item.explanation.trim().split(/\s+/).length<=18);
 }
+assert.equal(new Set(p.steps.map(s=>mentors["step:"+s.id].overview)).size,30);
 assert.deepEqual(Object.keys(snapshots).sort(),p.files.slice().sort());
 for(const [file,source] of Object.entries(snapshots))assert.equal(source,fs.readFileSync(path.join(__dirname,'../hello-rest-api/project',file),'utf8'),file);
 assert.equal(p.steps.filter(s=>s.command).length,4);

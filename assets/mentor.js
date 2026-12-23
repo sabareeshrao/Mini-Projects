@@ -21,6 +21,7 @@ $("mentorSource").textContent=event?(event.path+(event.block?" · L"+event.block
 $("mentorSource").title=$("mentorSource").textContent;body.replaceChildren();
 if(lesson){addText(body,"h3",lesson.title);
 if(Array.isArray(lesson.lines)){
+ if(lesson.overview){const overview=addText(body,"p",lesson.overview);overview.className="mentor-step-overview"}
  const stack=document.createElement("div");stack.className="mentor-line-list";
  for(const item of lesson.lines){const entry=document.createElement("div");entry.className="mentor-line-entry";const chip=document.createElement("code");chip.className="mentor-code-chip";chip.textContent=item.code;const explanation=document.createElement("p");explanation.textContent=item.explanation;entry.append(chip,explanation);stack.append(entry)}
  body.append(stack);
