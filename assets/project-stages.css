@@ -2,28 +2,23 @@
   display: none !important;
 }
 
-#project-view-controls {
-  display: flex;
-  gap: 4px;
-  padding: 9px 8px 6px;
-}
-
-#project-view-controls button {
-  flex: 1;
-  min-height: 29px;
-  font: 600 12px system-ui, sans-serif;
-}
-
-#project-view-controls button[aria-pressed="true"] {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
+/* Stages live below Mentor Explanation in the right inspector. */
 #project-stages {
-  flex: 1 1 0;
+  flex: 0 1 auto;
   min-height: 0;
-  padding: 2px 7px 12px;
+  padding: 9px 9px 10px;
   overflow: auto;
+  border-bottom: 1px solid var(--border);
+}
+#project-stages .project-stages-heading {
+  padding: 2px 4px 6px;
+}
+.coordinates-open #project-stages {
+  max-height: min(220px, 25vh);
+}
+@media (max-width: 900px) {
+  .coordinates-open #project-stages { max-height: min(175px, 22vh); }
+  .coordinates-open .mentor-launch { display: block; }
 }
 
 #project-stage-list {
@@ -70,7 +65,4 @@
 .project-stage:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
-}
-#explorer[data-project-view="stages"] > :is(.explorerHeader, #fileSearch, #fileEmpty, #fileList) {
-  display: none !important;
 }

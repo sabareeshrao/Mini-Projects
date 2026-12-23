@@ -53,3 +53,8 @@ assert.deepEqual(Object.keys(snapshots).sort(),p.files.slice().sort());
 for(const [file,source] of Object.entries(snapshots))assert.equal(source,fs.readFileSync(path.join(__dirname,'../hello-rest-api/project',file),'utf8'),file);
 assert.equal(p.steps.filter(s=>s.command).length,4);
 console.log('Verified 30 development steps plus a separate final confidence checklist step, all 5 final source snapshots, all mentor entries, relationships and terminal demonstrations.');
+
+const markup=fs.readFileSync(path.join(__dirname,'../hello-rest-api/index.html'),'utf8');
+const explorerMarkup=markup.slice(markup.indexOf('<aside id="explorer"'),markup.indexOf('<div id="explorerSplitter"'));
+assert.ok(explorerMarkup.includes('id="fileList"')&&!explorerMarkup.includes('id="project-stages"')&&!explorerMarkup.includes('id="show-stages"'));
+assert.ok(markup.indexOf('id="mentorBtn"')<markup.indexOf('id="project-stages"')&&markup.indexOf('id="project-stages"')<markup.indexOf('id="coordinateExtension"'));
