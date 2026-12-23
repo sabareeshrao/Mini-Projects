@@ -15,3 +15,5 @@ Build projects for absolute beginners and recently graduated learners. Assume no
 - Every introduction must include a compact project metadata table: difficulty, programming language/version, framework/version, build tool, API/protocol, testing, tools and infrastructure (only entries applicable to that project). Give a short plain-language purpose for every technology, then clarify prerequisites and local execution.
 
 - Finish every mentor explanation, including the introduction and terminal steps, with one beginner-level interview question and a direct, concise answer tied to the just-taught concept. Keep the question and answer at the bottom, after the overview and all code chips. Avoid repetition and advanced topics not yet taught.
+
+- Add a dedicated last replay step after implementation and testing: an interactive learning and confidence checklist of concrete, project-specific skills phrased as “I can…”. Keep checks learner-controlled, persist them locally if possible, link back to the relevant teaching steps, and label the count as self-assessment rather than measured mastery. The step must be separate from the ordinary code/test replay.

@@ -23,3 +23,17 @@
 .mini-intro .mini-metadata tbody th{font-weight:500;color:#bdbdbd}
 .mini-intro .mini-metadata tbody td:nth-child(2){color:#f6a052;font-weight:500}
 @media(max-width:620px){.mini-intro .mini-metadata th,.mini-intro .mini-metadata td{padding:5px 6px;font-size:11px}}
+
+/* Final review step only; existing editor and mentor shell are unchanged. */
+.mini-confidence-list{font:inherit;white-space:normal;max-width:100%;color:#ddd}
+.mini-confidence-summary{display:grid;gap:6px;border-bottom:1px solid #343434;padding:0 0 10px;margin-bottom:2px;font-size:12px}
+.mini-confidence-summary strong{font-weight:600;color:#f6a052}
+.mini-confidence-summary progress{width:100%;height:5px;accent-color:#f6a052}
+.mini-confidence-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #262626;justify-content:space-between}
+.mini-confidence-row label{display:flex;align-items:flex-start;gap:9px;flex:1;line-height:1.45;cursor:pointer;color:#e0e0e0;font-size:.96em}
+.mini-confidence-row input{flex:none;appearance:auto;width:16px;height:16px;margin:3px 0 0;accent-color:#f6a052;cursor:pointer}
+.mini-confidence-row .mini-confidence-link,.mini-intro .mini-confidence-row .mini-confidence-link,#mentorPanel .mini-confidence-row .mini-confidence-link{color:#f6a052;font-size:11px;font-weight:400;min-width:0;min-height:0;border:none;background:transparent;white-space:nowrap;padding:3px 0;text-decoration:underline;cursor:pointer}
+.mini-confidence-note{font-size:12px;color:#aaa!important;margin-top:12px!important;max-width:none}
+#mentorPanel .mini-confidence-row{flex-direction:column;gap:1px}
+#mentorPanel .mini-confidence-row .mini-confidence-link{margin-left:25px}
+#mentorPanel .mentor-review-title{margin-top:18px}

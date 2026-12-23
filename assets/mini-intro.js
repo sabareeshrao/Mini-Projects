@@ -21,6 +21,33 @@
     const start=element('button','Start building →');start.onclick=()=>window.CODE_IDE.setStep(1);section.append(start,element('span','Or press the right arrow key.','mini-intro-hint'));
     editor.replaceChildren(section);editor.scrollTop=0;
   };
+  // Self-assessed confidence, not automatic completion or measured mastery.
+  const reviewKey=p.projectId+'.confidence-checklist.v1';
+  let confident=new Set();
+  try { const saved=JSON.parse(localStorage.getItem(reviewKey)||'[]');if(Array.isArray(saved))confident=new Set(saved.filter(id=>p.review?.items.some(item=>item.id===id))); } catch {}
+  function syncReview(){
+    document.querySelectorAll('[data-mini-confidence]').forEach(input=>{input.checked=confident.has(input.dataset.miniConfidence)});
+    document.querySelectorAll('[data-mini-confidence-count]').forEach(out=>{out.textContent=confident.size+' / '+p.review.items.length+' skills self-checked'});
+    document.querySelectorAll('[data-mini-confidence-progress]').forEach(bar=>{bar.value=confident.size});
+  }
+  window.createMiniChecklist = () => {
+    const section=element('section',null,'mini-confidence-list'),summary=element('div',null,'mini-confidence-summary');
+    const count=element('strong');count.dataset.miniConfidenceCount='';count.setAttribute('aria-live','polite');count.textContent=confident.size+' / '+p.review.items.length+' skills self-checked';
+    const progress=element('progress');progress.max=p.review.items.length;progress.value=confident.size;progress.dataset.miniConfidenceProgress='';progress.setAttribute('aria-label','Self-assessed confidence progress');
+    summary.append(count,progress);section.append(summary);
+    for(const item of p.review.items){
+      const row=element('div',null,'mini-confidence-row'), label=element('label'), input=element('input');input.type='checkbox';input.dataset.miniConfidence=item.id;input.checked=confident.has(item.id);
+      input.addEventListener('change',()=>{if(input.checked)confident.add(item.id);else confident.delete(item.id);try{localStorage.setItem(reviewKey,JSON.stringify([...confident]))}catch{}syncReview()});
+      label.append(input,element('span',item.label));const link=element('button',item.step===0?'Review intro':'Review step '+item.step,'mini-confidence-link');link.type='button';link.onclick=()=>window.CODE_IDE.setStep(item.step);row.append(label,link);section.append(row);
+    }
+    section.append(element('p','Your checks reflect your own confidence, not a measured assessment.','mini-confidence-note'));
+    return section;
+  };
+  window.renderMiniReview = editor => {
+    const section=element('section',null,'mini-intro mini-review');
+    section.append(element('h2',p.review.title),element('p',p.review.description),window.createMiniChecklist());
+    editor.replaceChildren(section);editor.scrollTop=0;
+  };
   let last=null;
   window.renderMiniTerminal = event => {
     const pane=document.getElementById('miniTerminal');

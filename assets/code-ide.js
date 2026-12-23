@@ -40,6 +40,7 @@ for(const path of paths){
 const blockLookup=new Map(blocks.map(b=>[b.id,b])),replayPhases=data.phases,plannedIds=replayPhases.flatMap(p=>p.ids),eventNumbers=new Map();
 if(plannedIds.length!==blocks.length||new Set(plannedIds).size!==blocks.length)throw Error('Invalid replay plan');
 for(const raw of data.events){
+ if(raw.kind==='review'){eventNumbers.set(raw.id,replay.length+1);replay.push({...raw,block:null});continue}
  const b=blockLookup.get(raw.blockId);if(!b)throw Error('Unknown replay block '+raw.blockId);
  if(!firstFileStep.has(raw.path)){firstFileStep.set(raw.path,replay.length+1);eventNumbers.set('file:'+raw.path,replay.length+1)}
  if(raw.kind==='block'){b.number=replay.length+1;eventNumbers.set(b.id,b.number)}
@@ -218,7 +219,7 @@ function revealSelectedNode(){
 function choose(b){if(!b)return;saveCurrentView();syncSelection(b,b.path,{inspect:true})}
 function setStep(n){
  saveCurrentView();trace=null;step=Math.max(0,Math.min(replay.length,Math.trunc(Number(n)||0)));tabs=tabs.filter(p=>firstFileStep.get(p)<=step);
- if(step){const event=replay[step-1];syncSelection(event.block||null,event.path,{replay:true})}else{tabs=[];scope=null;syncSelection(null,null,{replay:true})}
+ if(step){const event=replay[step-1];if(event.kind==='review'){scope=null;resetCamera()}syncSelection(event.block||null,event.path,{replay:true})}else{tabs=[];scope=null;syncSelection(null,null,{replay:true})}
 }
 function openFile(path,b=null){if(!Object.hasOwn(sources,path)||(!b&&firstFileStep.get(path)>step&&selected?.path!==path&&!connectionSequence().some(x=>x.path===path)))return;saveCurrentView();const target=b||((selected?.path===path)?selected:(connectionOrigin?connectionSequence().find(x=>x.path===path):null)||preferredBlock(path));syncSelection(target,path,{inspect:true})}
 function closeAllTabs(){if(!tabs.length)return;saveCurrentView();tabs=[];syncSelection(null,null,{reveal:false})}
@@ -257,7 +258,7 @@ function sourceIndentWidths(source,path){
  return {widths,unit};
 }
 function renderEditor(){
- if(!activePath){if(step===0)window.renderMiniIntroduction(editor);else editor.innerHTML='<div class="empty">Select a coordinate or open a file.</div>';$('editorPath').textContent=step===0?'Introduction':'';$('editorPath').title='';$('copyBlock').disabled=true;$('copyFile').disabled=true;lastRendered=null;editorLines=[];positionInlineCopy();return}
+ if(!activePath){const review=replay[step-1]?.kind==='review';if(step===0)window.renderMiniIntroduction(editor);else if(review)window.renderMiniReview(editor);else editor.innerHTML='<div class="empty">Select a coordinate or open a file.</div>';$('editorPath').textContent=step===0?'Introduction':review?'Learning and confidence checklist':'';$('editorPath').title='';$('copyBlock').disabled=true;$('copyFile').disabled=true;lastRendered=null;editorLines=[];positionInlineCopy();return}
  const preview=selected?.path===activePath&&selected.number>step?selected:null,shownAt=preview?preview.number:inspecting&&selected?selected.number:step,displaySource=buildStepwise?snapshotAt(activePath,shownAt):sources[activePath],mask=editorLineMask(activePath,shownAt,preview),renderKey=activePath+'\0'+displaySource;
  const builtCount=(byPath.get(activePath)||[]).filter(b=>b.number<=step).length,totalCount=(byPath.get(activePath)||[]).length;
  $('editorPath').textContent=activePath+(inspecting?' · Read only':'')+(buildStepwise?' · '+builtCount+'/'+totalCount+' blocks built'+(preview?' · Future preview':''):'');
@@ -367,7 +368,7 @@ function updateDomainChip(){
  if(chip.textContent!==label){chip.textContent=label;chip.title=label;chip.style.setProperty('--domain-chip-color',color);chip.style.setProperty('--domain-chip-border',color+'70');chip.style.setProperty('--domain-chip-bg',color+'12')}
  chip.hidden=false;
 }
-function refresh(record=true){$('stepNo').value=step;$('stepNo').title=step?domainTitle(replay[step-1].phase):'Introduction';$('total').textContent='/ '+replay.length;$('prev').disabled=step===0;$('next').disabled=step===replay.length;$('status').textContent=blocks.filter(b=>b.number<=step).length+' / '+blocks.length+' code blocks';$('selection').textContent=selected?base(selected.path)+' · '+selected.name+' · L'+selected.start+'–'+selected.end+(selected.number>step?' [future]':''):activePath?base(activePath)+(isEmptyIntroducedFile(activePath)?' · New file created · 0 blocks':' · File selected'):'What we are building';$('traceClear').hidden=!trace;$('progress').style.width=(100*step/Math.max(1,replay.length))+'%';$('scopeLabel').textContent=(scope?domainTitle(scope):'All domains')+(connectionEnabled?' · Connections':'');updateDomainToggle();updateConnectionControls();updateDomainChip();updateOverviewToggle();updateOrangeControls();window.renderMiniTerminal(replay[step-1]);if(record)navigateHistory()}
+function refresh(record=true){$('stepNo').value=step;$('stepNo').title=step?domainTitle(replay[step-1].phase):'Introduction';$('total').textContent='/ '+replay.length;$('prev').disabled=step===0;$('next').disabled=step===replay.length;$('status').textContent=blocks.filter(b=>b.number<=step).length+' / '+blocks.length+' code blocks';$('selection').textContent=selected?base(selected.path)+' · '+selected.name+' · L'+selected.start+'–'+selected.end+(selected.number>step?' [future]':''):activePath?base(activePath)+(isEmptyIntroducedFile(activePath)?' · New file created · 0 blocks':' · File selected'):replay[step-1]?.kind==='review'?'Learning and confidence checklist':'What we are building';$('traceClear').hidden=!trace;$('progress').style.width=(100*step/Math.max(1,replay.length))+'%';$('scopeLabel').textContent=(scope?domainTitle(scope):'All domains')+(connectionEnabled?' · Connections':'');updateDomainToggle();updateConnectionControls();updateDomainChip();updateOverviewToggle();updateOrangeControls();window.renderMiniTerminal(replay[step-1]);if(record)navigateHistory()}
 function resize(){const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);ctx.setTransform(d,0,0,d,0,0);invalidate()}
 
 function nodeType(b){if(b.kind==='type'){const match=excerpt(b).match(/\b(class|interface|enum|record)\s+[\w$]+/);return match?match[1][0].toUpperCase()+match[1].slice(1):'Type'}return ({method:'Function / method',field:'Field',package:'Package',import:'Imports',sql:'SQL',markup:'Template',config:'Config',initializer:'Initializer',declaration:'Declaration'})[b.kind]||'Code block'}

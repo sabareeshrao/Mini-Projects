@@ -922,5 +922,72 @@ globalThis.MINI_PROJECT = {
         ]
       ]
     }
+  },
+  "review": {
+    "id": 31,
+    "title": "Learning and confidence checklist",
+    "description": "Reflect on what you can explain or do without help. Check only the skills you feel confident about, and revisit any unchecked topics.",
+    "items": [
+      {
+        "id": "client-api",
+        "label": "I can explain what a backend API does and how a client sends a request.",
+        "step": 0
+      },
+      {
+        "id": "maven",
+        "label": "I can explain why a Java project uses Maven and pom.xml.",
+        "step": 1
+      },
+      {
+        "id": "dependencies",
+        "label": "I can describe how Spring Boot dependencies add web and testing support.",
+        "step": 6
+      },
+      {
+        "id": "java-structure",
+        "label": "I can identify a Java package, class and main method.",
+        "step": 9
+      },
+      {
+        "id": "spring-start",
+        "label": "I can explain how SpringApplication.run starts a Spring Boot application.",
+        "step": 12
+      },
+      {
+        "id": "rest-controller",
+        "label": "I can create a REST controller and map a GET request to a URL.",
+        "step": 14
+      },
+      {
+        "id": "parameters",
+        "label": "I can accept a query parameter and return a personalized greeting.",
+        "step": 17
+      },
+      {
+        "id": "configuration",
+        "label": "I can configure the application name and local server port.",
+        "step": 19
+      },
+      {
+        "id": "server",
+        "label": "I can start the application with Maven and send a GET request using curl.",
+        "step": 21
+      },
+      {
+        "id": "response",
+        "label": "I can identify an HTTP response body and explain status 200.",
+        "step": 22
+      },
+      {
+        "id": "automated-tests",
+        "label": "I can explain how JUnit and MockMvc test an API without a separate web server.",
+        "step": 26
+      },
+      {
+        "id": "test-run",
+        "label": "I can read API test assertions and run the automated tests with Maven.",
+        "step": 28
+      }
+    ]
   }
 };

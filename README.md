@@ -3,7 +3,7 @@ Beginner-first backend projects with the GradStudio original black/orange code r
 
 | Project | Stack | Replay | Source |
 |---|---|---|---|
-| Hello REST API | Java 17, Spring Boot, Maven, JUnit | [Introduction + 30 steps](https://sabareeshrao.github.io/Mini-Projects/hello-rest-api/#step=0) | [Runnable source](hello-rest-api/project/) |
+| Hello REST API | Java 17, Spring Boot, Maven, JUnit | [Introduction + 31 steps](https://sabareeshrao.github.io/Mini-Projects/hello-rest-api/#step=0) | [Runnable source](hello-rest-api/project/) |
 
 Start from the [project catalog](https://sabareeshrao.github.io/Mini-Projects/). The browser is a static guided replay; terminal transcripts are expected demonstrations, not executed commands. Java tests and actual HTTP smoke checks are configured in the verify workflow.
 
@@ -19,5 +19,6 @@ Start from the [project catalog](https://sabareeshrao.github.io/Mini-Projects/).
 - Keep projects small and independently runnable. Show real source snapshots and meaningful step groupings, no fake timestamps.
 - Terminal commands must be runnable and output must be labeled expected until verified; do not pretend that browser replay runs Java.
 - Keep cloud services, paid APIs, databases and frameworks out of the first projects unless genuinely necessary.
+- Finish with a separate learning and confidence checklist step. Learners self-check specific skills and can revisit the relevant lessons.
 - Preserve previous projects when adding a new one. Every project receives a separate folder, actual source, mentor explanations for every step, and verification.
 - Coordinate edges indicate recorded source relationships; don't confuse them with a traced runtime call graph.
