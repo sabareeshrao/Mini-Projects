@@ -878,7 +878,49 @@ globalThis.MINI_PROJECT = {
         "Start the local server and inspect responses",
         "Write tests that protect the expected behavior"
       ],
-      "prerequisites": "No Spring Boot experience needed. Follow the replay directly. Run the actual project locally with Java 17+ and Maven if you want to practice."
+      "prerequisites": "No Spring Boot experience needed. Follow the replay directly. Run the actual project locally with Java 17+ and Maven if you want to practice.",
+      "metadata": [
+        [
+          "Difficulty",
+          "Absolute beginner",
+          "No Spring Boot or HTTP experience required."
+        ],
+        [
+          "Programming language",
+          "Java 17",
+          "Write the backend logic."
+        ],
+        [
+          "Framework",
+          "Spring Boot 3.5.0",
+          "Start a local web server and handle requests."
+        ],
+        [
+          "Build tool",
+          "Maven",
+          "Download libraries and build the project."
+        ],
+        [
+          "API",
+          "REST / HTTP",
+          "Send a request and receive a response."
+        ],
+        [
+          "Testing",
+          "JUnit 5 + MockMvc",
+          "Check that the API works correctly."
+        ],
+        [
+          "Tools",
+          "Browser / curl",
+          "Try the API locally."
+        ],
+        [
+          "Infrastructure",
+          "Local only",
+          "No database, AWS or paid API needed."
+        ]
+      ]
     }
   }
 };

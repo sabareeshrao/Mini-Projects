@@ -11,3 +11,5 @@ Build projects for absolute beginners and recently graduated learners. Assume no
 
 - Every project must open with a proper introduction before the first source edit: real-world problem, final behavior, request/response or system flow, prerequisite concepts, and a short roadmap. Explain why each technology is used, clearly distinguish simulator from local execution, and include a dedicated intro mentor lesson. Do not count introduction as a coding step.
 - Plain Left and Right arrows must move replay steps even when the code editor, buttons, explorer, terminal, coordinate map or mentor has focus. Shift+arrows on the focused mentor handles move/resize the window instead.
+
+- Every introduction must include a compact project metadata table: difficulty, programming language/version, framework/version, build tool, API/protocol, testing, tools and infrastructure (only entries applicable to that project). Give a short plain-language purpose for every technology, then clarify prerequisites and local execution.

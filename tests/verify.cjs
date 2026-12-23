@@ -8,6 +8,8 @@ assert.equal(p.intro.id,0);
 assert.equal(p.intro.path,null);
 assert.ok(p.intro.mentor.join(" ").split(/\s+/).length<=100);
 assert.equal(p.intro.overview.examples.length,2);
+assert.ok(p.intro.overview.metadata.some(([category,value])=>category==="Programming language"&&value==="Java 17"));
+assert.ok(p.intro.overview.metadata.every(row=>row.length===3&&row.every(cell=>typeof cell==="string"&&cell.trim())));
 assert.equal(p.intro.overview.flow.length,4);
 assert.equal(p.intro.overview.roadmap.length,4);
 const snapshots={};
