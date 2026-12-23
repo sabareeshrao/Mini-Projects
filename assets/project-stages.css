@@ -13,11 +13,11 @@
 #project-stages .project-stages-heading {
   padding: 2px 4px 6px;
 }
+/* The map owns the available inspector space while Coordinates is open. */
 .coordinates-open #project-stages {
-  max-height: min(220px, 25vh);
+  display: none;
 }
 @media (max-width: 900px) {
-  .coordinates-open #project-stages { max-height: min(175px, 22vh); }
   .coordinates-open .mentor-launch { display: block; }
 }
 
