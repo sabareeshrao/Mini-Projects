@@ -138,3 +138,68 @@ jobs:
           check 400 -X POST -H 'Content-Type: application/json' -d '{"title":"   "}' "$base"
           check 400 -X POST -H 'Content-Type: application/json' -d '{}' "$base"
           echo "Task CRUD lifecycle, JSON, and error responses verified."
+  contact-management-api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: contact-management-api/project/pom.xml
+      - name: Run Java tests
+        working-directory: contact-management-api/project
+        run: mvn -B test
+      - name: Validate contact replay
+        run: node tests/verify-contacts.cjs
+      - name: Verify the contact lifecycle using real JVM
+        working-directory: contact-management-api/project
+        shell: bash
+        run: |
+          set -euo pipefail
+          mvn -B -DskipTests package
+          java -jar target/contact-management-api-0.0.1-SNAPSHOT.jar > /tmp/contacts-api.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat /tmp/contacts-api.log' EXIT
+          base=http://localhost:8083/contacts
+          phone=2025550101
+          url="$base/$phone"
+          ready=0
+          for i in {1..40}; do
+            if curl -fsS "$base" > /tmp/contact-body; then ready=1; break; fi
+            sleep 1
+          done
+          test "$ready" = 1
+          test "$(cat /tmp/contact-body)" = '[]'
+          check() {
+            expected_code=$1
+            shift
+            actual_code=$(curl -sS -o /tmp/contact-body -w '%{http_code}' "$@")
+            test "$actual_code" = "$expected_code"
+          }
+          contact='{"phone":"2025550101","name":"Ada"}'
+          updated='{"phone":"2025550101","name":"Ada Lovelace"}'
+          check 201 -X POST -H 'Content-Type: application/json' -d "$contact" "$base"
+          test "$(cat /tmp/contact-body)" = "$contact"
+          check 409 -X POST -H 'Content-Type: application/json' -d '{"phone":"2025550101","name":"Grace"}' "$base"
+          check 200 "$url"
+          test "$(cat /tmp/contact-body)" = "$contact"
+          check 200 "$base"
+          test "$(cat /tmp/contact-body)" = "[$contact]"
+          check 200 -X PATCH "$url?name=Ada%20Lovelace"
+          test "$(cat /tmp/contact-body)" = "$updated"
+          check 200 "$url"
+          test "$(cat /tmp/contact-body)" = "$updated"
+          check 400 -X POST -H 'Content-Type: application/json' -d '{"phone":"abc","name":"Test"}' "$base"
+          check 400 -X POST -H 'Content-Type: application/json' -d '{"phone":"2025550102","name":"   "}' "$base"
+          check 400 -X POST -H 'Content-Type: application/json' -d '{"phone":"2025550102"}' "$base"
+          check 400 -X PATCH "$url?name=%20"
+          check 404 -X PATCH "$base/2025550102?name=Missing"
+          check 204 -X DELETE "$url"
+          test ! -s /tmp/contact-body
+          check 404 "$url"
+          check 404 -X DELETE "$url"
+          check 200 "$base"
+          test "$(cat /tmp/contact-body)" = '[]'
+          echo "Contact CRUD, duplicate guards, validation, and real HTTP responses verified."

@@ -16,4 +16,10 @@
 <span class="active">    Task updated = <span class="kw">new</span> Task(
         previous.id(), previous.title(), true);</span>    tasks.put(id, updated);
     <span class="kw">return</span> updated;
-}</pre><div class="response">Expected: PATCH /tasks/1/complete → completed: true</div></div></article></section><footer>Browser replay is static and interactive. Run the included project in your own Java environment for live execution.</footer></main></body></html>
+}</pre><div class="response">Expected: PATCH /tasks/1/complete → completed: true</div></div></article><article class="project" style="margin-top:12px"><div><div class="tag">Beginner · Project 04</div><h3>Contact Management REST API</h3><p>Build an address book with unique phone keys, HashMap lookups, duplicate detection, name updates and deletion.</p><div class="stats">Introduction + 86 guided steps · Java 17 · Maven · No database or cloud account</div><a class="launch" href="contact-management-api/#step=0">Open simulator ↗</a></div><div class="preview" aria-label="Preview of storing a contact"><div class="preview-top">ContactController.java</div><pre><span class="kw">if</span> (contacts.containsKey(input.phone())) {
+    <span class="kw">throw new</span> ResponseStatusException(
+        HttpStatus.CONFLICT, <span class="str">"Phone already exists"</span>);
+}
+Contact contact = <span class="kw">new</span> Contact(
+    input.phone(), input.name().strip());
+<span class="active">contacts.put(contact.phone(), contact);</span><span class="kw">return</span> contact;</pre><div class="response">Expected: POST /contacts → 201 Created</div></div></article></section><footer>Browser replay is static and interactive. Run the included project in your own Java environment for live execution.</footer></main></body></html>
