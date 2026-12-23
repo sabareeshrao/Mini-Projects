@@ -27,6 +27,13 @@ if(Array.isArray(lesson.lines)){
  body.append(stack);
 }else{addText(body,"p",lesson.intro);for(const section of lesson.sections){addText(body,"h4",section.title);if(section.text)addText(body,"p",section.text);if(section.items){const ul=document.createElement("ul");for(const item of section.items)addText(ul,"li",item);body.append(ul)}}}}
 else{addText(body,"h3",step===0?"Ready to start?":"Explanation not added yet");addText(body,"p",step===0?"The first "+explainedSteps.length+" replay steps have mentor explanations. Start the build to learn the reason behind each change.":"Mentor narration currently covers steps "+firstStep+"–"+lastStep+". This step has not been written yet.");if(firstStep){const b=document.createElement("button");b.type="button";b.className="mentor-empty-action";b.textContent="Go to step "+firstStep;b.onclick=()=>{if($("playReplay").getAttribute("aria-pressed")==="true")$("playReplay").click();ide.setStep(firstStep);render(true)};body.append(b)}}
+if(lesson?.interview){
+ const interview=document.createElement("section");interview.className="mentor-interview";
+ addText(interview,"h4","Interview question");
+ const question=addText(interview,"p",lesson.interview.question);question.className="mentor-interview-question";
+ const answer=addText(interview,"p",lesson.interview.answer);answer.className="mentor-interview-answer";
+ body.append(interview);
+}
 body.scrollTop=0}
 function setOpen(open,from=null){if(from)opener=from;panel.hidden=!open;for(const b of launchers)b.setAttribute("aria-expanded",String(open));if(open){layout(geometry||defaultGeometry());render(true);$("mentorClose").focus({preventScroll:true})}else if(opener&&opener.getClientRects().length)opener.focus({preventScroll:true})}
 for(const b of launchers)b.addEventListener("click",()=>setOpen(panel.hidden,b));

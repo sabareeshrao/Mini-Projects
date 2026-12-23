@@ -41,3 +41,9 @@
 #mentorPanel .mentor-line-entry p{margin:5px 0 0;font-size:.96em;line-height:1.5;color:#e2e2e2}
 
 #mentorPanel .mentor-body .mentor-step-overview{margin:0 0 14px;line-height:1.55;color:#e2e2e2}
+
+/* One short interview Q&A at the end of the mentor content. */
+#mentorPanel .mentor-interview{margin-top:17px;padding-top:12px;border-top:1px solid #343434}
+#mentorPanel .mentor-interview h4{margin:0 0 7px;color:var(--accent);font-size:.86em}
+#mentorPanel .mentor-interview .mentor-interview-question{margin:0 0 5px;color:#f0f0f0;font-weight:600;line-height:1.45}
+#mentorPanel .mentor-interview .mentor-interview-answer{margin:0;line-height:1.5;color:#ddd;font-size:.96em}
