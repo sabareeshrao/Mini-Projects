@@ -1,4 +1,12 @@
 # Mini Projects — contribution rules
+
+## Required starting point for every AI contributor
+
+1. Read [PROJECT_CREATION_GUIDE.md](PROJECT_CREATION_GUIDE.md) before creating a new lesson. It contains the reference files, replay landmarks, data contracts and release checklist.
+2. Inspect these three approved reference implementations (the lesson format is mandatory, not just inspiration): [Hello REST API](hello-rest-api/) for beginner setup and GET; [Calculator REST API](calculator-api/) for operations and error handling; [Task Manager REST API](task-manager-api/) for multi-file CRUD, final output and review. Use the Task Manager page shell and current shared assets as the baseline.
+3. Add only the requested new project in its own directory; do not replace, copy old lesson content, or redesign the existing projects. Complete the guide’s verification and publishing checklist before reporting completion.
+
+## Teaching and UI rules
 Build projects for absolute beginners and recently graduated learners. Assume no prior knowledge of Spring Boot or HTTP; teach the necessary concepts before using them.
 - Keep one mini-project per directory with a runnable source tree, ordered replay data, static browser entry point, and test instructions.
 - Reuse the existing GradStudio Version 3 developer-demo workbench, with only the actual indented file hierarchy on the left; keep the stages list below Mentor Explanation on the right, circular coordinate canvas on the right, original highlighted lines and floating mentor. Use one-pixel visible draggable dividers with a usable pointer hit area. Do not redesign or replace it without explicit permission. Use pure black and orange only for accents; slim neutral scrollbars.
