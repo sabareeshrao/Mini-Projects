@@ -66,3 +66,17 @@ const markup=fs.readFileSync(path.join(__dirname,'../hello-rest-api/index.html')
 const explorerMarkup=markup.slice(markup.indexOf('<aside id="explorer"'),markup.indexOf('<div id="explorerSplitter"'));
 assert.ok(explorerMarkup.includes('id="fileList"')&&!explorerMarkup.includes('id="project-stages"')&&!explorerMarkup.includes('id="show-stages"'));
 assert.ok(markup.indexOf('id="mentorBtn"')<markup.indexOf('id="project-stages"')&&markup.indexOf('id="project-stages"')<markup.indexOf('id="coordinateExtension"'));
+
+// Execute the real playback functions with deterministic fake timers.
+const vm=require("node:vm");
+const engine=fs.readFileSync(path.join(__dirname,"../assets/code-ide.js"),"utf8");
+const playbackSource=engine.slice(engine.indexOf("const PLAY_INTERVAL_MS="),engine.indexOf("stepSlider.max=replay.length;"));
+assert.ok(playbackSource.includes("function startPlayback"));
+let pending=null;
+let sandbox={step:0,replay:Array(32),playTimer:null,playButton:{setAttribute(){},disabled:true},setInterval(fn,ms){assert.equal(ms,3000);pending=fn;return 1;},clearInterval(){pending=null;},setStep(n,fromPlayback){assert.equal(fromPlayback,true);sandbox.step=n;if(n===sandbox.replay.length)sandbox.stopPlayback();else sandbox.syncPlaybackButton();}};
+vm.createContext(sandbox);vm.runInContext(playbackSource,sandbox);
+sandbox.startPlayback();assert.equal(sandbox.step,1);assert.equal(sandbox.playButton.title,"Pause replay");
+pending();assert.equal(sandbox.step,2);sandbox.stopPlayback();assert.equal(pending,null);
+sandbox.step=31;sandbox.startPlayback();assert.equal(sandbox.step,32);assert.equal(sandbox.playTimer,null);assert.equal(sandbox.playButton.disabled,false);assert.equal(sandbox.playButton.title,"Replay from beginning");
+sandbox.startPlayback();assert.equal(sandbox.step,0);assert.equal(sandbox.playButton.title,"Pause replay");pending();assert.equal(sandbox.step,1);sandbox.stopPlayback();
+console.log("Verified immediate play, timed advancement, pause, stopping at the end, and restart playback.");

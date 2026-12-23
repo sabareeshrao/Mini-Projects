@@ -144,7 +144,7 @@ function restoreView(s){if(!s||s.tag!==historyTag)return false;s=migrateReplaySn
  renderTabs();renderEditor();renderConnections();renderFiles(true,true);if(s.selected===selected?.id)editor.scrollTop=finite(s.editorTop,0);editor.scrollLeft=finite(s.editorLeft,0);fileList.scrollTop=finite(s.filesTop,0);fileList.scrollLeft=finite(s.filesLeft,0);refresh(false);invalidate();draw();revealSelectedNode();historyKey=navKey();remember(viewSnapshot());return true
  }finally{restoringHistory=false}}
 function initializeHistory(){let saved=null;try{if(window.history.state?.tag===historyTag)saved=window.history.state;else{const raw=localStorage.getItem(resumeKey);if(raw)saved=JSON.parse(raw)}}catch{}const explicit=location.hash.match(/^#step=(\d+)$/);if(explicit&&Number(explicit[1])!==saved?.step)setStep(Number(explicit[1]));else if(!restoreView(saved))setStep(explicit?Number(explicit[1]):0);historyReady=true;historyKey=navKey();try{window.history.scrollRestoration='manual'}catch{}writeHistory(false);
- window.addEventListener('popstate',e=>{if(e.state?.tag===historyTag)restoreView(e.state)});
+ window.addEventListener('popstate',e=>{if(e.state?.tag===historyTag){stopPlayback();restoreView(e.state)}});
  window.addEventListener('pagehide',saveCurrentView);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveCurrentView()});
  editor.addEventListener('scroll',scheduleViewSave,{passive:true});fileList.addEventListener('scroll',scheduleViewSave,{passive:true})}
 
@@ -217,8 +217,8 @@ function revealSelectedNode(){
 
 // Read-only inspection never changes replay, even for legacy callers passing advance=true.
 function choose(b){if(!b)return;saveCurrentView();syncSelection(b,b.path,{inspect:true})}
-function setStep(n){
- saveCurrentView();trace=null;step=Math.max(0,Math.min(replay.length,Math.trunc(Number(n)||0)));tabs=tabs.filter(p=>firstFileStep.get(p)<=step);
+function setStep(n,fromPlayback=false){
+ if(!fromPlayback)stopPlayback();saveCurrentView();trace=null;step=Math.max(0,Math.min(replay.length,Math.trunc(Number(n)||0)));tabs=tabs.filter(p=>firstFileStep.get(p)<=step);
  if(step){const event=replay[step-1];if(event.kind==='review'||event.kind==='result'){scope=null;resetCamera()}syncSelection(event.block||null,event.path,{replay:true})}else{tabs=[];scope=null;syncSelection(null,null,{replay:true})}
 }
 function openFile(path,b=null){if(!Object.hasOwn(sources,path)||(!b&&firstFileStep.get(path)>step&&selected?.path!==path&&!connectionSequence().some(x=>x.path===path)))return;saveCurrentView();const target=b||((selected?.path===path)?selected:(connectionOrigin?connectionSequence().find(x=>x.path===path):null)||preferredBlock(path));syncSelection(target,path,{inspect:true})}
@@ -686,14 +686,25 @@ function setCoordinatesOpen(open){
 }
 coordinateButton.onclick=mobileCoordinates.onclick=()=>setCoordinatesOpen(!coordinatesOpen);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&coordinatesOpen&&!e.defaultPrevented){setCoordinatesOpen(false);(innerWidth<=900?mobileCoordinates:coordinateButton).focus()}});
-function stopPlayback(){if(playTimer!==null)clearInterval(playTimer);playTimer=null;playButton.textContent='▶';playButton.title='Play steps';playButton.setAttribute('aria-label','Play steps');playButton.setAttribute('aria-pressed','false')}
-function startPlayback(){if(playTimer!==null||step>=replay.length)return;playButton.textContent='Ⅱ';playButton.title='Pause replay';playButton.setAttribute('aria-label','Pause replay');playButton.setAttribute('aria-pressed','true');playTimer=setInterval(()=>{if(step>=replay.length){stopPlayback();return}setStep(step+1)},12000)}
+// Playback begins visibly on click, stops on manual navigation and can replay from the end.
+const PLAY_INTERVAL_MS=3000;
+function syncPlaybackButton(){
+ const playing=playTimer!==null, label=playing?'Pause replay':step>=replay.length?'Replay from beginning':'Play steps';
+ playButton.disabled=false;playButton.textContent=playing?'Ⅱ':'▶';playButton.title=label;playButton.setAttribute('aria-label',label);playButton.setAttribute('aria-pressed',String(playing));
+}
+function stopPlayback(){if(playTimer!==null)clearInterval(playTimer);playTimer=null;syncPlaybackButton()}
+function advancePlayback(){if(playTimer===null)return;if(step>=replay.length){stopPlayback();return}setStep(step+1,true)}
+function startPlayback(){
+ if(playTimer!==null)return;
+ playTimer=setInterval(advancePlayback,PLAY_INTERVAL_MS);syncPlaybackButton();
+ if(step>=replay.length)setStep(0,true);else advancePlayback();
+}
 playButton.onclick=()=>playTimer===null?startPlayback():stopPlayback();
 stepSlider.max=replay.length;stepSlider.oninput=()=>{stopPlayback();setStep(Number(stepSlider.value))};
 for(const id of ['prev','next','restart'])$(id).addEventListener('click',stopPlayback);
 $('stepNo').addEventListener('change',stopPlayback);
 window.addEventListener('pagehide',stopPlayback);
-function updateOrangeControls(){stepSlider.value=step;stepSlider.style.setProperty('--replay-progress',100*step/Math.max(1,replay.length)+'%');$('stepCount').textContent=step+' / '+replay.length;$('topStep').textContent='Step '+step+' / '+replay.length;$('detailStep').textContent='Step '+step;$('phaseTitle').textContent=step?replay[step-1].phase:'Introduction';$('stepNo').max=replay.length;playButton.disabled=step>=replay.length;if(playButton.disabled)stopPlayback()}
+function updateOrangeControls(){stepSlider.value=step;stepSlider.style.setProperty('--replay-progress',100*step/Math.max(1,replay.length)+'%');$('stepCount').textContent=step+' / '+replay.length;$('topStep').textContent='Step '+step+' / '+replay.length;$('detailStep').textContent='Step '+step;$('phaseTitle').textContent=step?replay[step-1].phase:'Introduction';$('stepNo').max=replay.length;if(step>=replay.length&&playTimer!==null)stopPlayback();else syncPlaybackButton()}
 $('splitter').addEventListener('keydown',e=>{if(!e.shiftKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();e.stopPropagation();const panel=$('replayDetails'),pct=100*panel.getBoundingClientRect().width/innerWidth+(e.key==='ArrowLeft'?2:-2);document.documentElement.style.setProperty('--map-width',Math.min(66,Math.max(25,pct))+'%')});
 
 new ResizeObserver(resize).observe(mapPane);resize();initializeHistory();requestAnimationFrame(tick);

@@ -19,3 +19,5 @@ Build projects for absolute beginners and recently graduated learners. Assume no
 - Add a dedicated last replay step after implementation and testing: an interactive learning and confidence checklist of concrete, project-specific skills phrased as “I can…”. Keep checks learner-controlled, persist them locally if possible, link back to the relevant teaching steps, and label the count as self-assessment rather than measured mastery. The step must be separate from the ordinary code/test replay.
 
 - Immediately before the final confidence checklist, include a separate visual final output step: show what the learner has actually built from the client/user viewpoint, including representative request/response or application behavior and test results. For backend-only projects, use honest static output previews; do not invent a frontend or portray Java as executing inside the browser.
+
+- Replay Play must visibly advance immediately on click, continue automatically at a readable interval, pause on demand or manual navigation, and restart from the beginning if pressed on the final step. Do not disable Play permanently at the end.
