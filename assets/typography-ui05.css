@@ -1,0 +1,44 @@
+:root {
+  --gs-font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --gs-action: #0066cc;
+  --gs-action-hover: #004f9f;
+}
+
+html body {
+  font-family: var(--gs-font-ui);
+}
+
+html body :is(h1, h2, h3, h4):not(:where(svg *, pre *, code *)) {
+  font-family: var(--gs-font-ui);
+  font-weight: 620;
+  letter-spacing: -.029em;
+}
+
+html body :is(button, input, select, textarea):not(:where(svg *, pre *, code *)) {
+  font-family: var(--gs-font-ui);
+}
+
+html body :is(.intro h1, .swiss-hero h1, .curriculum-top h2, #subject-title) {
+  font-weight: 620;
+  letter-spacing: -.039em;
+}
+
+html body .gs-studio h2 {
+  font-weight: 640;
+  letter-spacing: -.05em;
+}
+
+html body :is(.ai-jump, .eng-jump) .jump-track a {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #f3f5f7;
+  color: #303844;
+  font-family: var(--gs-font-ui);
+  font-weight: 520;
+}
+
+html body :is(.ai-jump, .eng-jump) .jump-track a:hover {
+  border-color: #d8e4f1;
+  background: #eaf2fb;
+  color: #164b80;
+}

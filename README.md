@@ -1,9 +1,9 @@
 # Mini Projects
-Beginner-first backend projects with the GradStudio-style black/orange code replay, step-by-step source snapshots, a right-side coordinate map, and floating mentor explanations.
+Beginner-first backend projects with the GradStudio original black/orange code replay, step-by-step source snapshots, a right-side coordinate map, and floating mentor explanations.
 
 | Project | Stack | Replay | Source |
 |---|---|---|---|
-| Hello REST API | Java 17, Spring Boot, Maven, JUnit | [15 steps](https://sabareeshrao.github.io/Mini-Projects/hello-rest-api/) | [Runnable source](hello-rest-api/project/) |
+| Hello REST API | Java 17, Spring Boot, Maven, JUnit | [Introduction + 30 steps](https://sabareeshrao.github.io/Mini-Projects/hello-rest-api/#step=0) | [Runnable source](hello-rest-api/project/) |
 
 Start from the [project catalog](https://sabareeshrao.github.io/Mini-Projects/). The browser is a static guided replay; terminal transcripts are expected demonstrations, not executed commands. Java tests and actual HTTP smoke checks are configured in the verify workflow.
 
@@ -14,9 +14,10 @@ Start from the [project catalog](https://sabareeshrao.github.io/Mini-Projects/).
 - `.github/workflows/`: Java verification and Pages deployment.
 
 ## Teaching requirements
+- Begin each project with a standalone introduction: what it solves, what the finished result looks like, basic concepts and how the learning journey works, before showing any code.
 - Teach new graduates: introduce terminology before using it; explain syntax, what changes, why it matters, how it executes, and a concrete comprehension check.
 - Keep projects small and independently runnable. Show real source snapshots and meaningful step groupings, no fake timestamps.
 - Terminal commands must be runnable and output must be labeled expected until verified; do not pretend that browser replay runs Java.
 - Keep cloud services, paid APIs, databases and frameworks out of the first projects unless genuinely necessary.
 - Preserve previous projects when adding a new one. Every project receives a separate folder, actual source, mentor explanations for every step, and verification.
-- Coordinate edges indicate explicit learning dependencies or source relationships; don't confuse them with a traced runtime call graph.
+- Coordinate edges indicate recorded source relationships; don't confuse them with a traced runtime call graph.

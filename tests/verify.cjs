@@ -3,11 +3,17 @@ const path=require('node:path');
 const assert=require('node:assert/strict');
 require('../hello-rest-api/data.js');
 const p=globalThis.MINI_PROJECT;
-assert.equal(p.steps.length,15);
+assert.equal(p.steps.length,30);
+assert.equal(p.intro.id,0);
+assert.equal(p.intro.path,null);
+assert.ok(p.intro.mentor.join(" ").split(/\s+/).length<=100);
+assert.equal(p.intro.overview.examples.length,2);
+assert.equal(p.intro.overview.flow.length,4);
+assert.equal(p.intro.overview.roadmap.length,4);
 const snapshots={};
 for(const [i,s] of p.steps.entries()){
   assert.equal(s.id,i+1);
-  assert.ok(s.mentor.length>=3 && s.mentor.join(' ').split(/\s+/).length>=150);
+  assert.ok(s.mentor.length===2 && s.mentor.join(' ').split(/\s+/).length>=35 && s.mentor.join(' ').split(/\s+/).length<=65);
   assert.ok(s.check.trim());
   for(const link of s.links)assert.ok(link>0&&link<s.id);
   if(s.snapshot!==null)snapshots[s.path]=s.snapshot;
@@ -19,4 +25,4 @@ for(const [i,s] of p.steps.entries()){
 assert.deepEqual(Object.keys(snapshots).sort(),p.files.slice().sort());
 for(const [file,source] of Object.entries(snapshots))assert.equal(source,fs.readFileSync(path.join(__dirname,'../hello-rest-api/project',file),'utf8'),file);
 assert.equal(p.steps.filter(s=>s.command).length,4);
-console.log('Verified all 15 steps, 5 final source snapshots, all mentor entries, relationships, and terminal demonstrations.');
+console.log('Verified all 30 steps, 5 final source snapshots, all mentor entries, relationships, and terminal demonstrations.');

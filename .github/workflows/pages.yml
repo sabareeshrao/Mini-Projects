@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -24,10 +25,21 @@ jobs:
           mkdir -p _site/hello-rest-api
           cp index.html _site/
           cp -r assets _site/
-          cp hello-rest-api/index.html hello-rest-api/data.js _site/hello-rest-api/
+          cp hello-rest-api/*.html hello-rest-api/*.js _site/hello-rest-api/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      - name: Wait for the Pages artifact to be discoverable
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in {1..12}; do
+            artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts[] | select(.name == "github-pages" and .expired == false) | .id' || true)
+            if [ -n "$artifact" ]; then echo "Pages artifact is discoverable."; exit 0; fi
+            sleep 5
+          done
+          echo "Pages artifact did not become discoverable." >&2
+          exit 1
       - uses: actions/deploy-pages@v4
         id: deployment

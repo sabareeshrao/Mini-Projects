@@ -17,110 +17,283 @@ globalThis.MINI_PROJECT = {
   "steps": [
     {
       "id": 1,
-      "title": "Create the Maven project",
-      "phase": "Project foundation",
+      "title": "Create pom.xml",
+      "phase": "Project foundations",
       "path": "pom.xml",
-      "snapshot": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n\n    <parent>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-starter-parent</artifactId>\n        <version>3.5.0</version>\n        <relativePath/>\n    </parent>\n\n    <groupId>com.gradstudio</groupId>\n    <artifactId>hello-rest-api</artifactId>\n    <version>0.0.1-SNAPSHOT</version>\n    <properties>\n        <java.version>17</java.version>\n    </properties>\n\n</project>\n",
+      "snapshot": "<project>\n</project>\n",
       "highlight": [
         [
           1,
-          19
+          2
         ]
       ],
-      "goal": "Understand the project's build configuration.",
+      "goal": "Meet the project configuration file.",
       "mentor": [
-        "Imagine we have an empty folder named hello-rest-api. Java needs more than a .java file to build a web application: we need to know which libraries to download, which Java version to target, and how to assemble the result. Maven is the build tool that manages those jobs. The pom.xml file is its project recipe; POM stands for Project Object Model. It is configuration, not executable Java.",
-        "XML uses paired opening and closing tags. The parent section points to Spring Boot's starter parent. Version 3.5.0 is deliberately pinned so that everyone sees the same project setup; it is not a claim that this is the newest version. The parent provides matching dependency versions and useful build defaults. relativePath is empty so Maven resolves that parent from its configured artifact repository rather than a neighboring local POM.",
-        "The groupId is our organization's package-style label, artifactId is this application's name, and the SNAPSHOT version marks an evolving development build. java.version tells the build to target Java 17. We have not started a server or added a web dependency yet. These are project instructions only."
+        "We start with one file, pom.xml. Maven uses it as a recipe for building a Java project. The opening and closing project tags mark where the recipe begins and ends.",
+        "This is XML, a text format for structured settings. It is not Java code yet. The recipe is incomplete, so we cannot run it. For now, notice the matching tags."
       ],
-      "check": "Point to artifactId and explain how it differs from an application URL.",
+      "check": "Which tag closes the project?",
       "links": [],
       "command": null,
-      "output": null
+      "output": null,
+      "focus": null
     },
     {
       "id": 2,
-      "title": "Add the web starter",
-      "phase": "Project foundation",
+      "title": "Declare the XML format",
+      "phase": "Project foundations",
       "path": "pom.xml",
-      "snapshot": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n\n    <parent>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-starter-parent</artifactId>\n        <version>3.5.0</version>\n        <relativePath/>\n    </parent>\n\n    <groupId>com.gradstudio</groupId>\n    <artifactId>hello-rest-api</artifactId>\n    <version>0.0.1-SNAPSHOT</version>\n    <properties>\n        <java.version>17</java.version>\n    </properties>\n\n    <dependencies>\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-web</artifactId>\n        </dependency>\n    </dependencies>\n</project>\n",
+      "snapshot": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n</project>\n",
       "highlight": [
         [
-          20,
-          25
+          1,
+          5
         ]
       ],
-      "goal": "Bring in the pieces needed to serve HTTP.",
+      "goal": "Tell Maven the kind of project file it is reading.",
       "mentor": [
-        "We now insert a dependencies section inside project, after the properties. A dependency is reusable code that somebody else has written and published. Without dependencies we would have to implement many low-level server and HTTP features ourselves. Spring Boot combines compatible libraries through starters, which are dependency bundles for common use cases.",
-        "spring-boot-starter-web supplies Spring MVC and, by default, an embedded servlet web server (Tomcat). Embedded means the server can run as part of our Java application rather than requiring a separate Tomcat installation. Maven follows the dependency's own dependencies as well; these are called transitive dependencies. Notice that no version is specified for the starter. The Spring Boot parent in Step 1 manages that version consistently.",
-        "An HTTP request is a message from a client to a server, usually containing a method and a path. For example GET /hello asks the server for information at that address. Adding the starter makes handling this possible, but it does not create the address by itself. That comes later when we write a controller. The first real Maven build may need internet access to download these libraries; the browser replay itself needs no Maven installation."
+        "We add standard XML and Maven format information above the closing project tag. These lines identify the file format, its namespaces and the Maven model version.",
+        "Think of them as the printed format on an application form. You do not need to memorize the long URLs. We will use a generated Maven template in real projects."
       ],
-      "check": "Why do we use the web starter instead of writing an HTTP server from scratch?",
+      "check": "Are these lines Java instructions or configuration?",
       "links": [
         1
       ],
       "command": null,
-      "output": null
+      "output": null,
+      "focus": null
     },
     {
       "id": 3,
-      "title": "Add test support and build plugin",
-      "phase": "Project foundation",
+      "title": "Name the project",
+      "phase": "Project foundations",
       "path": "pom.xml",
-      "snapshot": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n\n    <parent>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-starter-parent</artifactId>\n        <version>3.5.0</version>\n        <relativePath/>\n    </parent>\n\n    <groupId>com.gradstudio</groupId>\n    <artifactId>hello-rest-api</artifactId>\n    <version>0.0.1-SNAPSHOT</version>\n    <properties>\n        <java.version>17</java.version>\n    </properties>\n\n    <dependencies>\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-web</artifactId>\n        </dependency>\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-test</artifactId>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.springframework.boot</groupId>\n                <artifactId>spring-boot-maven-plugin</artifactId>\n            </plugin>\n        </plugins>\n    </build>\n</project>\n",
+      "snapshot": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n\n    <groupId>com.gradstudio</groupId>\n    <artifactId>hello-rest-api</artifactId>\n    <version>0.0.1-SNAPSHOT</version>\n</project>\n",
+      "highlight": [
+        [
+          7,
+          9
+        ]
+      ],
+      "goal": "Give our project an identity.",
+      "mentor": [
+        "groupId is a group name, artifactId is the name of this project, and version identifies this build. We choose hello-rest-api because that is what we are making.",
+        "Maven uses these values when it builds or shares the application. A SNAPSHOT means a version still being developed. None of these settings creates a web endpoint."
+      ],
+      "check": "What is our application artifact name?",
+      "links": [
+        2
+      ],
+      "command": null,
+      "output": null,
+      "focus": null
+    },
+    {
+      "id": 4,
+      "title": "Choose Spring Boot",
+      "phase": "Project foundations",
+      "path": "pom.xml",
+      "snapshot": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n\n    <parent>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-starter-parent</artifactId>\n        <version>3.5.0</version>\n        <relativePath/>\n    </parent>\n\n    <groupId>com.gradstudio</groupId>\n    <artifactId>hello-rest-api</artifactId>\n    <version>0.0.1-SNAPSHOT</version>\n</project>\n",
+      "highlight": [
+        [
+          7,
+          12
+        ]
+      ],
+      "goal": "Select a Spring Boot parent version.",
+      "mentor": [
+        "We tell Maven to use Spring Boot’s starter parent. It supplies a set of compatible library versions and build defaults. The version is pinned so our sample builds consistently.",
+        "A parent is shared configuration: rather than typing every library version ourselves, we inherit a tested set. We have chosen version 3.5.0 for this lesson, not necessarily the latest."
+      ],
+      "check": "Why is a parent useful?",
+      "links": [
+        3
+      ],
+      "command": null,
+      "output": null,
+      "focus": null
+    },
+    {
+      "id": 5,
+      "title": "Set Java version",
+      "phase": "Project foundations",
+      "path": "pom.xml",
+      "snapshot": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n\n    <parent>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-starter-parent</artifactId>\n        <version>3.5.0</version>\n        <relativePath/>\n    </parent>\n\n    <groupId>com.gradstudio</groupId>\n    <artifactId>hello-rest-api</artifactId>\n    <version>0.0.1-SNAPSHOT</version>\n    <properties>\n        <java.version>17</java.version>\n    </properties>\n\n</project>\n",
+      "highlight": [
+        [
+          17,
+          19
+        ]
+      ],
+      "goal": "Choose which Java version to target.",
+      "mentor": [
+        "Java 17 is the language/runtime target for this project. The java.version property communicates that choice to the Maven build.",
+        "A property is a named setting. A matching local Java installation is needed to run the app, but you do not need to install anything to follow this browser replay."
+      ],
+      "check": "Which number is the Java target?",
+      "links": [
+        4
+      ],
+      "command": null,
+      "output": null,
+      "focus": null
+    },
+    {
+      "id": 6,
+      "title": "Add the web starter",
+      "phase": "Project foundations",
+      "path": "pom.xml",
+      "snapshot": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n\n    <parent>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-starter-parent</artifactId>\n        <version>3.5.0</version>\n        <relativePath/>\n    </parent>\n\n    <groupId>com.gradstudio</groupId>\n    <artifactId>hello-rest-api</artifactId>\n    <version>0.0.1-SNAPSHOT</version>\n    <properties>\n        <java.version>17</java.version>\n    </properties>\n\n    <dependencies>\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-web</artifactId>\n        </dependency>\n    </dependencies>\n\n</project>\n",
+      "highlight": [
+        [
+          21,
+          26
+        ]
+      ],
+      "goal": "Bring in web-server support.",
+      "mentor": [
+        "A dependency is reusable code we can include. spring-boot-starter-web brings in Spring MVC and an embedded web server, so our Java program can receive HTTP requests.",
+        "We are not writing the entire server ourselves. Maven downloads the required libraries when we build. Next we prepare a way to test and run the app."
+      ],
+      "check": "What does the web starter add?",
+      "links": [
+        4,
+        5
+      ],
+      "command": null,
+      "output": null,
+      "focus": null
+    },
+    {
+      "id": 7,
+      "title": "Add the test starter",
+      "phase": "Project foundations",
+      "path": "pom.xml",
+      "snapshot": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n\n    <parent>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-starter-parent</artifactId>\n        <version>3.5.0</version>\n        <relativePath/>\n    </parent>\n\n    <groupId>com.gradstudio</groupId>\n    <artifactId>hello-rest-api</artifactId>\n    <version>0.0.1-SNAPSHOT</version>\n    <properties>\n        <java.version>17</java.version>\n    </properties>\n\n    <dependencies>\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-web</artifactId>\n        </dependency>\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-test</artifactId>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n\n</project>\n",
       "highlight": [
         [
           26,
           30
-        ],
+        ]
+      ],
+      "goal": "Prepare automated tests.",
+      "mentor": [
+        "The test starter supplies tools for checking our code later. The scope test means these libraries are used for tests, not normal application runtime.",
+        "A test compares what our program does with what we expect. We will write two small tests after learning the endpoint."
+      ],
+      "check": "What is the purpose of test scope?",
+      "links": [
+        6
+      ],
+      "command": null,
+      "output": null,
+      "focus": null
+    },
+    {
+      "id": 8,
+      "title": "Add the Spring Boot build plugin",
+      "phase": "Project foundations",
+      "path": "pom.xml",
+      "snapshot": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n\n    <parent>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-starter-parent</artifactId>\n        <version>3.5.0</version>\n        <relativePath/>\n    </parent>\n\n    <groupId>com.gradstudio</groupId>\n    <artifactId>hello-rest-api</artifactId>\n    <version>0.0.1-SNAPSHOT</version>\n    <properties>\n        <java.version>17</java.version>\n    </properties>\n\n    <dependencies>\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-web</artifactId>\n        </dependency>\n        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-test</artifactId>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.springframework.boot</groupId>\n                <artifactId>spring-boot-maven-plugin</artifactId>\n            </plugin>\n        </plugins>\n    </build>\n</project>\n",
+      "highlight": [
         [
           33,
           40
         ]
       ],
-      "goal": "Prepare repeatable builds and future automated checks.",
+      "goal": "Enable Maven to run and package the app.",
       "mentor": [
-        "Two new pieces finish the initial POM. First, spring-boot-starter-test brings in common testing tools, including JUnit and Spring's test support. A test is a small program that checks whether our application behaves as expected. We won't write those tests until the endpoint works, but we declare the dependency now so Maven can resolve it with the rest of the project.",
-        "scope test is important: Maven makes these libraries available for compiling and running tests, rather than treating them as normal production dependencies. The web starter has no explicit scope, so it is available to the main application. This separation keeps testing tools out of the normal runtime classpath.",
-        "The build section adds spring-boot-maven-plugin. Dependencies provide classes we can import; a Maven plugin performs build tasks. This plugin supports spring-boot:run and packages the application into an executable JAR when Maven packages it. We can later launch that JAR with java -jar. The POM is now complete, but there is still no Java entry point. We have assembled a set of tools; the next step is telling Java where our program begins."
+        "A plugin is a task Maven can perform. The Spring Boot Maven plugin lets us use the command mvn spring-boot:run and package the application as a runnable file.",
+        "We have completed the recipe. There is still no Java program to run. In the next stage we will start creating the actual Java class."
       ],
-      "check": "Identify the difference between a dependency and a build plugin.",
+      "check": "Does this plugin contain our greeting logic?",
       "links": [
-        2
+        7
       ],
       "command": null,
-      "output": null
+      "output": null,
+      "focus": null
     },
     {
-      "id": 4,
-      "title": "Declare the Spring Boot application",
-      "phase": "Application startup",
+      "id": 9,
+      "title": "Create the application file",
+      "phase": "Start the application",
       "path": "src/main/java/com/gradstudio/hello/HelloApplication.java",
-      "snapshot": "package com.gradstudio.hello;\n\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\n\n@SpringBootApplication\npublic class HelloApplication {\n\n}\n",
+      "snapshot": "package com.gradstudio.hello;\n",
       "highlight": [
         [
           1,
+          1
+        ]
+      ],
+      "goal": "Understand packages before writing a class.",
+      "mentor": [
+        "We create HelloApplication.java in src/main/java/com/gradstudio/hello. The package statement tells Java which group this file belongs to.",
+        "Packages organize classes and prevent naming confusion. The folder names match the package. We have created a file but not yet declared a class."
+      ],
+      "check": "Why does the folder include com/gradstudio/hello?",
+      "links": [
+        8
+      ],
+      "command": null,
+      "output": null,
+      "focus": null
+    },
+    {
+      "id": 10,
+      "title": "Declare the application class",
+      "phase": "Start the application",
+      "path": "src/main/java/com/gradstudio/hello/HelloApplication.java",
+      "snapshot": "package com.gradstudio.hello;\n\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\n\n@SpringBootApplication\npublic class HelloApplication {\n}\n",
+      "highlight": [
+        [
+          3,
           7
         ]
       ],
-      "goal": "Create the Java class that represents the application.",
+      "goal": "Introduce the class and first annotation.",
       "mentor": [
-        "Now we move into src/main/java, the standard Maven directory for application Java code. The folders com/gradstudio/hello match the package declaration. A package is a namespace: it organizes classes and helps Java distinguish classes that might otherwise have the same name. The source file name matches the public class name HelloApplication.",
-        "An import lets us refer to a class from another package by its short name. SpringBootApplication is a Spring Boot annotation. An annotation begins with @ and adds metadata that a framework can inspect. Here it marks our primary configuration class and enables Spring Boot's auto-configuration and component scanning. Auto-configuration chooses relevant defaults based on available dependencies; scanning searches the package of this class and its subpackages for Spring components.",
-        "The braces after public class form the class body. It is empty for the moment. A class is a definition that can contain fields and methods; public permits access from outside its package. We are not manually instantiating a server or a controller here. We have simply declared the main application configuration. There is no main method yet, so this intermediate snapshot is not a launchable program."
+        "A class is a named container for Java code. HelloApplication is our application class. @SpringBootApplication is an annotation—a marker Spring Boot reads. import lets us use its short name.",
+        "This marker enables Spring Boot setup and component discovery, but the class has no entry point yet. The braces enclose the class body."
       ],
-      "check": "Why should our controller be in this package or a subpackage?",
+      "check": "What does the @ symbol indicate?",
       "links": [
-        2
+        9,
+        6
       ],
       "command": null,
-      "output": null
+      "output": null,
+      "focus": null
     },
     {
-      "id": 5,
-      "title": "Write the main method",
-      "phase": "Application startup",
+      "id": 11,
+      "title": "Create the main method",
+      "phase": "Start the application",
+      "path": "src/main/java/com/gradstudio/hello/HelloApplication.java",
+      "snapshot": "package com.gradstudio.hello;\n\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\n\n@SpringBootApplication\npublic class HelloApplication {\n\n    public static void main(String[] args) {\n    }\n}\n",
+      "highlight": [
+        [
+          8,
+          9
+        ]
+      ],
+      "goal": "Find the entry point Java recognizes.",
+      "mentor": [
+        "main is where Java starts execution. static means it can be called without creating an object; void means it returns no value. String[] args holds command-line arguments.",
+        "This empty method gives Java a starting point. It does nothing yet, so no web server will launch until we tell Spring Boot to start."
+      ],
+      "check": "Which method does Java start with?",
+      "links": [
+        10
+      ],
+      "command": null,
+      "output": null,
+      "focus": null
+    },
+    {
+      "id": 12,
+      "title": "Start Spring Boot",
+      "phase": "Start the application",
       "path": "src/main/java/com/gradstudio/hello/HelloApplication.java",
       "snapshot": "package com.gradstudio.hello;\n\nimport org.springframework.boot.SpringApplication;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\n\n@SpringBootApplication\npublic class HelloApplication {\n\n    public static void main(String[] args) {\n        SpringApplication.run(HelloApplication.class, args);\n    }\n}\n",
       "highlight": [
@@ -129,53 +302,103 @@ globalThis.MINI_PROJECT = {
           3
         ],
         [
-          8,
-          10
+          9,
+          9
         ]
       ],
-      "goal": "Understand how Java starts Spring Boot.",
+      "goal": "Tell the framework to launch.",
       "mentor": [
-        "Every ordinary Java application needs an entry point. public static void main(String[] args) is the standard method Java looks for when starting this class. public allows the launcher to access it; static means the method belongs to the class rather than needing an object instance; void means it does not return a result. String[] args is an array of command-line arguments supplied by the launcher.",
-        "Inside main, SpringApplication.run(HelloApplication.class, args) hands control to Spring Boot. HelloApplication.class is a class literal identifying our configuration class, not a new object. The args array passes along startup options. Spring Boot creates an application context, an environment that manages application components, reads configuration, and starts the embedded server when the web dependencies are present.",
-        "Notice how much work this single statement coordinates. Our code does not implement thread handling or network sockets; Spring Boot provides that infrastructure. At this point running the app would start a web server, but we have not registered /hello yet. A server being alive does not mean every URL is supported. In later steps we'll connect a Java method to a specific HTTP request."
+        "We import SpringApplication and call SpringApplication.run inside main. HelloApplication.class tells Spring which application configuration to use. args passes along startup arguments.",
+        "Spring Boot starts its web server because we included the web starter. We have not created a URL yet, so the server has nothing custom to say."
       ],
-      "check": "Which line is responsible for handing startup to Spring Boot?",
+      "check": "Which line starts Spring Boot?",
       "links": [
-        4,
-        2
+        11,
+        6
       ],
       "command": null,
-      "output": null
+      "output": null,
+      "focus": null
     },
     {
-      "id": 6,
-      "title": "Create the REST controller",
-      "phase": "First endpoint",
+      "id": 13,
+      "title": "Create the controller file",
+      "phase": "Create the first endpoint",
+      "path": "src/main/java/com/gradstudio/hello/HelloController.java",
+      "snapshot": "package com.gradstudio.hello;\n",
+      "highlight": [
+        [
+          1,
+          1
+        ]
+      ],
+      "goal": "Give the web request handler its own file.",
+      "mentor": [
+        "We create HelloController.java in the same package. A controller is the part of a backend that receives web requests and supplies a response.",
+        "Keeping it next to HelloApplication lets Spring discover it automatically. We use a separate class so the startup code and request logic have distinct jobs."
+      ],
+      "check": "Which class starts the app and which will receive requests?",
+      "links": [
+        12
+      ],
+      "command": null,
+      "output": null,
+      "focus": null
+    },
+    {
+      "id": 14,
+      "title": "Mark it as a REST controller",
+      "phase": "Create the first endpoint",
       "path": "src/main/java/com/gradstudio/hello/HelloController.java",
       "snapshot": "package com.gradstudio.hello;\n\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\npublic class HelloController {\n}\n",
       "highlight": [
         [
-          1,
+          3,
           7
         ]
       ],
-      "goal": "Create a component that will handle incoming web requests.",
+      "goal": "Register a web-facing Java class.",
       "mentor": [
-        "We add HelloController.java next to HelloApplication.java. It uses the same package com.gradstudio.hello, which means the component scanning configured by @SpringBootApplication can discover it. This relationship is why placing files in the right package matters: a class outside the scanning scope might not become a managed component automatically.",
-        "The annotation @RestController tells Spring MVC that this class is a controller whose methods return response data. A REST controller is a web entry point. It receives incoming requests and hands back information or a result; for this tiny project we need no service layer, repository, database, or separate frontend. In larger applications controllers often delegate business logic, but adding unnecessary layers here would obscure the basic idea.",
-        "Spring creates and manages an instance of the controller as a bean, rather than requiring us to call new HelloController() in main. The class is currently empty, so it is recognized as a controller but has no request mapping. Creating the class alone will not make GET /hello work. We will add its first method next. Think of the class as the place where we register handlers for relevant web paths."
+        "@RestController marks the class for Spring MVC. Spring can then discover and manage the controller. The import names the annotation so Java can find it.",
+        "It means the return value of mapped methods becomes response data. We have no mapped method yet. Next we will write a normal Java method that returns a greeting."
       ],
-      "check": "What would happen if we wrote a normal Java class without the controller annotation?",
+      "check": "Does an empty controller have an endpoint?",
       "links": [
-        5
+        13
       ],
       "command": null,
-      "output": null
+      "output": null,
+      "focus": null
     },
     {
-      "id": 7,
-      "title": "Map GET /hello",
-      "phase": "First endpoint",
+      "id": 15,
+      "title": "Return a greeting",
+      "phase": "Create the first endpoint",
+      "path": "src/main/java/com/gradstudio/hello/HelloController.java",
+      "snapshot": "package com.gradstudio.hello;\n\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\npublic class HelloController {\n\n    public String hello() {\n        return \"Hello, World!\";\n    }\n}\n",
+      "highlight": [
+        [
+          8,
+          10
+        ]
+      ],
+      "goal": "Write a simple Java method first.",
+      "mentor": [
+        "This method is called hello and returns a String, which is text. The empty parentheses mean it takes no input. return sends the value back to the caller.",
+        "The text inside quotes is a string literal. At the moment this is just a method in a controller; it has no HTTP address until we attach a mapping."
+      ],
+      "check": "What is the returned text?",
+      "links": [
+        14
+      ],
+      "command": null,
+      "output": null,
+      "focus": null
+    },
+    {
+      "id": 16,
+      "title": "Give the method a URL",
+      "phase": "Create the first endpoint",
       "path": "src/main/java/com/gradstudio/hello/HelloController.java",
       "snapshot": "package com.gradstudio.hello;\n\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\npublic class HelloController {\n\n    @GetMapping(\"/hello\")\n    public String hello() {\n        return \"Hello, World!\";\n    }\n}\n",
       "highlight": [
@@ -185,135 +408,158 @@ globalThis.MINI_PROJECT = {
         ],
         [
           9,
-          12
+          9
         ]
       ],
-      "goal": "Connect an HTTP path to a Java method.",
+      "goal": "Map an HTTP GET request to the method.",
       "mentor": [
-        "We introduce @GetMapping(\"/hello\") directly above the hello method and import GetMapping. This annotation connects an HTTP GET request at the /hello path to this method. GET is normally used to retrieve information. We don't have an HTML page or frontend button; entering the URL in a browser or sending a GET request is sufficient.",
-        "public String hello() declares a publicly accessible method named hello that receives no arguments and returns a String. The method name is a Java identifier; the URL path comes from the annotation, so Java method names and URL paths need not match. return \"Hello, World!\" ends this method invocation with a fixed greeting. The quotes delimit a Java string literal and are not part of the text returned.",
-        "Because the class has @RestController, Spring writes the returned String as the response body rather than interpreting it as a template name. A message converter handles that conversion. A normal successful request gets HTTP status 200. The method does not run when the class is merely loaded: it runs when Spring dispatches an incoming matching request. We now have our first working endpoint in source, although we haven't run the final application yet."
+        "@GetMapping(\"/hello\") tells Spring that a GET request to the /hello path should call this method. GET is an HTTP method used to retrieve information.",
+        "A browser or curl can send GET /hello. Spring routes the request to hello and writes the returned greeting into the response. The method name is not the URL—the annotation sets the path."
       ],
-      "check": "If we rename the Java method to greet but leave @GetMapping unchanged, what URL should still work?",
+      "check": "Which part sets the URL?",
       "links": [
-        6
+        15
       ],
       "command": null,
-      "output": null
+      "output": null,
+      "focus": null
     },
     {
-      "id": 8,
-      "title": "Accept a name from the URL",
-      "phase": "First endpoint",
+      "id": 17,
+      "title": "Accept a name as input",
+      "phase": "Create the first endpoint",
       "path": "src/main/java/com/gradstudio/hello/HelloController.java",
-      "snapshot": "package com.gradstudio.hello;\n\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RequestParam;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\npublic class HelloController {\n\n    @GetMapping(\"/hello\")\n    public String hello(\n            @RequestParam(name = \"name\", defaultValue = \"World\") String name) {\n        return \"Hello, \" + name + \"!\";\n    }\n}\n",
+      "snapshot": "package com.gradstudio.hello;\n\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RequestParam;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\npublic class HelloController {\n\n    @GetMapping(\"/hello\")\n    public String hello(\n            @RequestParam(name = \"name\", defaultValue = \"World\") String name) {\n        return \"Hello, World!\";\n    }\n}\n",
       "highlight": [
         [
           4,
           4
         ],
         [
-          10,
+          11,
+          12
+        ]
+      ],
+      "goal": "Understand query parameters.",
+      "mentor": [
+        "A query parameter is input included after ? in a URL. For /hello?name=Sam, the name parameter has the value Sam. @RequestParam connects it to our Java String parameter.",
+        "defaultValue = \"World\" supplies World when no name is provided. We now receive the input, but the return statement still says Hello, World!. We will use the value next."
+      ],
+      "check": "What value reaches the method for ?name=Sam?",
+      "links": [
+        16
+      ],
+      "command": null,
+      "output": null,
+      "focus": null
+    },
+    {
+      "id": 18,
+      "title": "Use the name in the response",
+      "phase": "Create the first endpoint",
+      "path": "src/main/java/com/gradstudio/hello/HelloController.java",
+      "snapshot": "package com.gradstudio.hello;\n\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RequestParam;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\npublic class HelloController {\n\n    @GetMapping(\"/hello\")\n    public String hello(\n            @RequestParam(name = \"name\", defaultValue = \"World\") String name) {\n        return \"Hello, \" + name + \"!\";\n    }\n}\n",
+      "highlight": [
+        [
+          13,
           13
         ]
       ],
-      "goal": "Make one endpoint respond to different input.",
+      "goal": "Combine text with the client input.",
       "mentor": [
-        "Instead of creating a separate endpoint for every possible name, we update the existing hello method. The new annotation @RequestParam tells Spring to bind an HTTP query parameter to a Java method parameter. The Java parameter name is a String; name = \"name\" explicitly names the HTTP parameter. With defaultValue = \"World\", requests with no name (or an empty value) can still produce a useful greeting. We add the RequestParam import so Java recognizes the annotation.",
-        "A URL like /hello?name=Sam has a path /hello and a query string name=Sam. The question mark separates the path from query data. Spring still selects the exact same GET mapping, then binds Sam to the argument before invoking the method. The default greeting is unchanged for requests without a name. We have modified the existing method rather than creating an overlapping mapping.",
-        "The expression \"Hello, \" + name + \"!\" uses Java string concatenation. The plus operators join text together from left to right. For name Sam, the expression becomes Hello, Sam! and that is the response body. No database stores names and no external API is called. Every input is processed independently. Client values should be treated as untrusted in real applications; this beginner endpoint returns plain text and does not use the value to execute commands or construct HTML."
+        "The + operator joins strings. If name is Sam, \"Hello, \" + name + \"!\" becomes Hello, Sam!. No name defaults to World, so the earlier greeting still works.",
+        "We now have one method that handles different names. It does not save information in a database or call a cloud service."
       ],
-      "check": "Predict the response for GET /hello?name=Alex before testing it.",
+      "check": "Predict the result for ?name=Alex.",
       "links": [
-        7
+        17
       ],
       "command": null,
-      "output": null
+      "output": null,
+      "focus": null
     },
     {
-      "id": 9,
-      "title": "Configure the application",
-      "phase": "Configuration",
+      "id": 19,
+      "title": "Name the running application",
+      "phase": "Configure and run",
+      "path": "src/main/resources/application.properties",
+      "snapshot": "spring.application.name=hello-rest-api\n",
+      "highlight": [
+        [
+          1,
+          1
+        ]
+      ],
+      "goal": "Separate settings from Java code.",
+      "mentor": [
+        "application.properties is a settings file under src/main/resources. Spring Boot reads it when the app starts. A property has a name, an equals sign and a value.",
+        "spring.application.name identifies this running app. It does not change the URL or rename our Java class."
+      ],
+      "check": "Is this Java code or a setting?",
+      "links": [
+        12
+      ],
+      "command": null,
+      "output": null,
+      "focus": null
+    },
+    {
+      "id": 20,
+      "title": "Choose port 8080",
+      "phase": "Configure and run",
       "path": "src/main/resources/application.properties",
       "snapshot": "spring.application.name=hello-rest-api\nserver.port=8080\n",
       "highlight": [
         [
-          1,
+          2,
           2
         ]
       ],
-      "goal": "Separate settings from Java source.",
+      "goal": "Learn what a server port is.",
       "mentor": [
-        "This file lives under src/main/resources. Maven treats this directory as application resources rather than Java code. Spring Boot automatically reads application.properties from the application classpath during startup. A properties file uses key=value lines, so these are settings rather than Java variables, methods or annotation declarations.",
-        "spring.application.name gives our application a recognizable name that can be used in logging and operational contexts. It does not change the HTTP path, the Java package, or Maven artifactId. server.port=8080 tells the embedded server to listen on TCP port 8080. A port is a numbered endpoint that lets a machine distinguish network services. localhost refers to the local computer running the application.",
-        "When a request goes to http://localhost:8080/hello, the browser uses HTTP to contact the server on that port and asks for the /hello path. If another program already uses 8080, startup can fail; we may change the property or use a different port at launch, then adjust client URLs accordingly. In a real deployed system, environment-specific configuration can override these settings. No secret keys or credentials belong in this sample file. We are ready to launch our app."
+        "server.port=8080 tells the web server where to listen. Think of a port as a numbered door on your computer. localhost means this computer.",
+        "The complete URL is http://localhost:8080/hello. The port finds the server; the path finds our greeting method. If 8080 is busy, we can choose a different port."
       ],
-      "check": "Which file would you edit if you wanted the server to use port 8081?",
+      "check": "Which number is the port?",
       "links": [
-        5,
-        8
+        19,
+        16
       ],
       "command": null,
-      "output": null
+      "output": null,
+      "focus": null
     },
     {
-      "id": 10,
-      "title": "Start the local server",
-      "phase": "Run and observe",
+      "id": 21,
+      "title": "Run the server",
+      "phase": "Configure and run",
       "path": "src/main/java/com/gradstudio/hello/HelloApplication.java",
       "snapshot": null,
       "highlight": [
         [
-          8,
-          10
+          9,
+          9
         ]
       ],
-      "goal": "Run the completed application using Maven.",
+      "goal": "Start the backend in a terminal.",
       "mentor": [
-        "We are moving from writing code to executing it. A real terminal is a text interface that lets us run commands; in this replay, the terminal shows the command and a labeled expected result, not a live JVM. On a computer with Java 17 or newer and Maven installed, open the project directory containing pom.xml and enter mvn spring-boot:run. The mvn command launches Maven and spring-boot:run asks the Spring Boot plugin to run the main application.",
-        "Maven resolves the declared dependencies, compiles Java source, then launches Spring Boot. Spring creates its application context, discovers HelloController, registers the GET mapping, reads server.port and starts Tomcat. Look for startup messages identifying the port and indicating that HelloApplication has started. Exact log timestamps, versions and process IDs vary, so the preview intentionally avoids pretending that a particular log was captured.",
-        "The server stays running while it listens for requests. Don't wait for the command prompt to return before testing; open a separate terminal or use a browser. If you see an error instead, check your Java version, that you are in the folder with pom.xml, dependency download connectivity and port availability. No AWS account or paid service participates in startup. Use Ctrl+C in the real server terminal to stop it when finished."
+        "In a real terminal, open the folder containing pom.xml and run mvn spring-boot:run. Maven builds Java and asks Spring Boot to start.",
+        "The server keeps running so it can receive requests. Use another terminal for requests; stop the server with Ctrl+C. This preview shows expected terminal behavior, not live execution."
       ],
-      "check": "Why do we use a second terminal to send requests while the first one is running?",
+      "check": "Why do we need a second terminal?",
       "links": [
-        3,
-        5,
-        8,
-        9
+        12,
+        18,
+        20
       ],
       "command": "mvn spring-boot:run",
-      "output": "Expected: Maven compiles the project.\nExpected: Spring Boot starts HelloApplication.\nExpected: embedded Tomcat listens on port 8080.\nServer remains running; log details vary."
+      "output": "Expected: Spring Boot starts HelloApplication.\nEmbedded Tomcat listens on port 8080.\nServer stays running.",
+      "focus": 12
     },
     {
-      "id": 11,
-      "title": "Send your first HTTP request",
-      "phase": "Run and observe",
-      "path": "src/main/java/com/gradstudio/hello/HelloController.java",
-      "snapshot": null,
-      "highlight": [
-        [
-          9,
-          13
-        ]
-      ],
-      "goal": "Observe the default greeting and HTTP status.",
-      "mentor": [
-        "Now we act as a client instead of a server developer. In a separate terminal, curl sends an HTTP request to an address. The command uses -sS to hide curl's progress meter while still showing errors. -w supplies a small output format: after printing the response body, curl adds a newline and the HTTP status code. These are curl options, not Java syntax.",
-        "The scheme http tells curl what protocol to use; localhost is this machine; 8080 is our server port; and /hello is the path that Spring mapped. We have not supplied a name parameter. Spring therefore uses the defaultValue World, invokes hello with that value and receives the concatenated string. In a successful run the body is Hello, World! and the status is 200 (OK).",
-        "Status and body are different pieces of an HTTP response. The status tells a client whether the request succeeded, while the body contains the actual content. Our preview shows expected output for this source and request, not a claim of a live browser request to your own computer. If the server is not running, curl will report a connection error instead of status 200. If you use a wrong path, Spring normally returns 404. You can also open the URL in your browser while the real server is running."
-      ],
-      "check": "Explain the difference between the HTTP status and the response body.",
-      "links": [
-        8,
-        10
-      ],
-      "command": "curl -sS -w '\\nHTTP %{http_code}\\n' http://localhost:8080/hello",
-      "output": "Hello, World!\nHTTP 200"
-    },
-    {
-      "id": 12,
-      "title": "Send a request with a name",
-      "phase": "Run and observe",
+      "id": 22,
+      "title": "Send a GET request",
+      "phase": "Configure and run",
       "path": "src/main/java/com/gradstudio/hello/HelloController.java",
       "snapshot": null,
       "highlight": [
@@ -322,54 +568,136 @@ globalThis.MINI_PROJECT = {
           13
         ]
       ],
-      "goal": "Trace a client-supplied value into Java.",
+      "goal": "Read the default response.",
       "mentor": [
-        "This time the client appends ?name=Sam to the URL. The path is still /hello, so Spring selects the same method as in Step 11. The difference is the query parameter; it arrives as text in the HTTP request rather than being hard-coded in our Java program. Quoting the URL in the shell is a good habit because query strings can contain special shell characters.",
-        "Spring looks at @RequestParam and binds the value Sam to the String name argument. Because a value is present, the default World is not used. The return expression joins Hello, a space, Sam and an exclamation mark. The response body becomes Hello, Sam! while the normal successful status remains 200. This is a complete request-response cycle: client sends input, framework routes and binds it, our method calculates output, and the server sends a response.",
-        "Different clients can call the endpoint with other names without modifying or recompiling Java. That is the value of exposing a parameterized API. Try reasoning about ?name=Alex or a missing query parameter before looking at the response. More complex input may require URL encoding; our example uses a simple name. There is still no persistent data: after a request finishes, nothing in this method stores the name for later calls."
+        "curl is a command-line client for sending requests. We send a GET request to localhost on port 8080 at /hello. We did not send a name.",
+        "Spring uses World, runs our method, and sends the expected body Hello, World! plus status 200 (success). The body is the content; the status tells us the outcome."
       ],
-      "check": "Predict the result for ?name=Jordan. Does that require a new controller?",
+      "check": "What does status 200 mean?",
       "links": [
-        8,
-        10,
-        11
+        21,
+        18
       ],
-      "command": "curl -sS -w '\\nHTTP %{http_code}\\n' 'http://localhost:8080/hello?name=Sam'",
-      "output": "Hello, Sam!\nHTTP 200"
+      "command": "curl -sS -w '\\nHTTP %{http_code}\\n' http://localhost:8080/hello",
+      "output": "Hello, World!\nHTTP 200",
+      "focus": 18
     },
     {
-      "id": 13,
-      "title": "Set up the endpoint test class",
-      "phase": "Automated verification",
+      "id": 23,
+      "title": "Send a name in the request",
+      "phase": "Configure and run",
+      "path": "src/main/java/com/gradstudio/hello/HelloController.java",
+      "snapshot": null,
+      "highlight": [
+        [
+          12,
+          13
+        ]
+      ],
+      "goal": "Observe the personalized response.",
+      "mentor": [
+        "This URL adds ?name=Sam, so the parameter name contains Sam. Spring still selects the very same hello method.",
+        "Our method uses that input to return Hello, Sam!. We did not need a separate URL mapping or Java method for every name. That is why parameters are useful."
+      ],
+      "check": "What response would name=Jordan produce?",
+      "links": [
+        22
+      ],
+      "command": "curl -sS -w '\\nHTTP %{http_code}\\n' 'http://localhost:8080/hello?name=Sam'",
+      "output": "Hello, Sam!\nHTTP 200",
+      "focus": 18
+    },
+    {
+      "id": 24,
+      "title": "Create a test file",
+      "phase": "Test the endpoint",
       "path": "src/test/java/com/gradstudio/hello/HelloControllerTest.java",
-      "snapshot": "package com.gradstudio.hello;\n\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;\nimport org.springframework.boot.test.context.SpringBootTest;\nimport org.springframework.test.web.servlet.MockMvc;\n\n\n@SpringBootTest\n@AutoConfigureMockMvc\nclass HelloControllerTest {\n\n    @Autowired\n    private MockMvc mvc;\n\n}\n",
+      "snapshot": "package com.gradstudio.hello;\n",
       "highlight": [
         [
           1,
-          15
+          1
         ]
       ],
-      "goal": "Prepare a web test without running a separate server.",
+      "goal": "Introduce automated testing.",
       "mentor": [
-        "We already checked the intended behavior with HTTP requests. Manual checking is useful, but repeating those checks by hand after every code change becomes error prone. Automated tests encode the expected result so that a computer can check it repeatedly. Maven expects test sources under src/test/java. The test class uses our existing package so Spring can find the application configuration.",
-        "@SpringBootTest loads the real Spring application context for testing. With its default mock web environment, this does not require starting Tomcat on port 8080. @AutoConfigureMockMvc configures a MockMvc object, which lets us exercise the Spring MVC request-processing chain without sending network traffic to a separately running server.",
-        "@Autowired asks Spring to supply the managed MockMvc instance to the mvc field. private limits direct access to this class; MockMvc is the type and mvc is our field name. Dependency injection means the framework supplies the object instead of our test constructing it manually. We are using a test-specific helper, not writing another REST endpoint. This class currently has no test methods, so just having the annotations does not establish that either greeting works. We'll add concrete assertions in the next step."
+        "Tests live under src/test/java instead of src/main/java. We create HelloControllerTest.java in the same package.",
+        "A test is a small program that automatically checks our application. We will reproduce the two requests from the terminal and check their results for mistakes."
       ],
-      "check": "What advantage does MockMvc have when no server is already running?",
+      "check": "Why keep tests separate from main code?",
       "links": [
-        3,
-        5,
-        8
+        7,
+        23
       ],
       "command": null,
-      "output": null
+      "output": null,
+      "focus": null
     },
     {
-      "id": 14,
-      "title": "Write two behavior tests",
-      "phase": "Automated verification",
+      "id": 25,
+      "title": "Load Spring for testing",
+      "phase": "Test the endpoint",
       "path": "src/test/java/com/gradstudio/hello/HelloControllerTest.java",
-      "snapshot": "package com.gradstudio.hello;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;\nimport org.springframework.boot.test.context.SpringBootTest;\nimport org.springframework.test.web.servlet.MockMvc;\n\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;\n\n@SpringBootTest\n@AutoConfigureMockMvc\nclass HelloControllerTest {\n\n    @Autowired\n    private MockMvc mvc;\n\n    @Test\n    void greetsWorldByDefault() throws Exception {\n        mvc.perform(get(\"/hello\"))\n                .andExpect(status().isOk())\n                .andExpect(content().string(\"Hello, World!\"));\n    }\n\n    @Test\n    void greetsProvidedName() throws Exception {\n        mvc.perform(get(\"/hello\").param(\"name\", \"Sam\"))\n                .andExpect(status().isOk())\n                .andExpect(content().string(\"Hello, Sam!\"));\n    }\n}\n",
+      "snapshot": "package com.gradstudio.hello;\n\nimport org.springframework.boot.test.context.SpringBootTest;\n\n@SpringBootTest\nclass HelloControllerTest {\n}\n",
+      "highlight": [
+        [
+          3,
+          7
+        ]
+      ],
+      "goal": "Prepare the framework test environment.",
+      "mentor": [
+        "@SpringBootTest asks Spring Boot to load our application configuration during a test. The class name tells us that this file tests the hello controller.",
+        "This lets us check the controller as Spring uses it, rather than testing an unrelated string expression. The class is empty for now."
+      ],
+      "check": "What does @SpringBootTest prepare?",
+      "links": [
+        24,
+        10
+      ],
+      "command": null,
+      "output": null,
+      "focus": null
+    },
+    {
+      "id": 26,
+      "title": "Add MockMvc",
+      "phase": "Test the endpoint",
+      "path": "src/test/java/com/gradstudio/hello/HelloControllerTest.java",
+      "snapshot": "package com.gradstudio.hello;\n\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;\nimport org.springframework.boot.test.context.SpringBootTest;\nimport org.springframework.test.web.servlet.MockMvc;\n\n@SpringBootTest\n@AutoConfigureMockMvc\nclass HelloControllerTest {\n\n    @Autowired\n    private MockMvc mvc;\n}\n",
+      "highlight": [
+        [
+          3,
+          6
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "goal": "Prepare a test client that needs no live server.",
+      "mentor": [
+        "MockMvc lets a test simulate HTTP requests through Spring MVC. @AutoConfigureMockMvc prepares it. @Autowired asks Spring to supply the test client in the mvc field.",
+        "We can use mvc to check the real controller without starting a separate server on port 8080. This makes automated checks easier to run."
+      ],
+      "check": "What is MockMvc used for?",
+      "links": [
+        25
+      ],
+      "command": null,
+      "output": null,
+      "focus": null
+    },
+    {
+      "id": 27,
+      "title": "Import assertion tools",
+      "phase": "Test the endpoint",
+      "path": "src/test/java/com/gradstudio/hello/HelloControllerTest.java",
+      "snapshot": "package com.gradstudio.hello;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;\nimport org.springframework.boot.test.context.SpringBootTest;\nimport org.springframework.test.web.servlet.MockMvc;\n\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;\n\n@SpringBootTest\n@AutoConfigureMockMvc\nclass HelloControllerTest {\n\n    @Autowired\n    private MockMvc mvc;\n\n}\n",
       "highlight": [
         [
           3,
@@ -378,51 +706,175 @@ globalThis.MINI_PROJECT = {
         [
           9,
           11
-        ],
+        ]
+      ],
+      "goal": "Get the tools to write a test.",
+      "mentor": [
+        "JUnit supplies @Test, which marks a method to run as a test. The static imports let us use get(), status() and content() directly.",
+        "These methods help construct a request and check the response. Next we will place those tools together into a tiny test method."
+      ],
+      "check": "Which annotation tells JUnit a test should run?",
+      "links": [
+        26
+      ],
+      "command": null,
+      "output": null,
+      "focus": null
+    },
+    {
+      "id": 28,
+      "title": "Test the default greeting",
+      "phase": "Test the endpoint",
+      "path": "src/test/java/com/gradstudio/hello/HelloControllerTest.java",
+      "snapshot": "package com.gradstudio.hello;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;\nimport org.springframework.boot.test.context.SpringBootTest;\nimport org.springframework.test.web.servlet.MockMvc;\n\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;\n\n@SpringBootTest\n@AutoConfigureMockMvc\nclass HelloControllerTest {\n\n    @Autowired\n    private MockMvc mvc;\n\n    @Test\n    void greetsWorldByDefault() throws Exception {\n        mvc.perform(get(\"/hello\"))\n                .andExpect(status().isOk())\n                .andExpect(content().string(\"Hello, World!\"));\n    }\n\n}\n",
+      "highlight": [
         [
           20,
+          25
+        ]
+      ],
+      "goal": "Assert status and response body.",
+      "mentor": [
+        "mvc.perform(get(\"/hello\")) simulates a GET request. andExpect(status().isOk()) checks for status 200. The next andExpect checks the exact text Hello, World!.",
+        "A test fails if the request does not work or the greeting is different. This protects the default behavior when we change code later."
+      ],
+      "check": "Why check both status and content?",
+      "links": [
+        27,
+        22,
+        18
+      ],
+      "command": null,
+      "output": null,
+      "focus": null
+    },
+    {
+      "id": 29,
+      "title": "Test the name parameter",
+      "phase": "Test the endpoint",
+      "path": "src/test/java/com/gradstudio/hello/HelloControllerTest.java",
+      "snapshot": "package com.gradstudio.hello;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;\nimport org.springframework.boot.test.context.SpringBootTest;\nimport org.springframework.test.web.servlet.MockMvc;\n\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;\n\n@SpringBootTest\n@AutoConfigureMockMvc\nclass HelloControllerTest {\n\n    @Autowired\n    private MockMvc mvc;\n\n    @Test\n    void greetsWorldByDefault() throws Exception {\n        mvc.perform(get(\"/hello\"))\n                .andExpect(status().isOk())\n                .andExpect(content().string(\"Hello, World!\"));\n    }\n\n    @Test\n    void greetsProvidedName() throws Exception {\n        mvc.perform(get(\"/hello\").param(\"name\", \"Sam\"))\n                .andExpect(status().isOk())\n                .andExpect(content().string(\"Hello, Sam!\"));\n    }\n}\n",
+      "highlight": [
+        [
+          27,
           32
         ]
       ],
-      "goal": "Verify both default behavior and provided input.",
+      "goal": "Protect the personalized greeting.",
       "mentor": [
-        "Each @Test marks a method for JUnit to run. Both methods return void: the testing framework decides pass or fail from whether the method completes successfully and its assertions hold. throws Exception permits checked exceptions from MockMvc's perform call to propagate to JUnit, which would then mark the test as failed.",
-        "The first method calls mvc.perform(get(\"/hello\")). The static import lets us use get directly; it constructs a mock GET request. The chained andExpect calls specify two separate checks: status().isOk() requires status 200; content().string(\"Hello, World!\") compares the response body to the exact expected string. If routing fails, the status check catches it. If the server responds with incorrect content, the content check catches that even when status 200 is returned.",
-        "The second test appends .param(\"name\", \"Sam\") to the request builder and expects Hello, Sam!. This checks request parameter binding, the greeting construction, and the framework response. Both tests use the actual controller registered by Spring; we are not merely asserting that a hard-coded string equals itself. These two tests do not prove security, performance, every possible input or network deployment. They cover the two intentional behaviors of this mini-project. If you later change the greeting unexpectedly, the tests should alert you."
+        "This test uses .param(\"name\", \"Sam\") to include a name. It still checks for 200, but now expects Hello, Sam!.",
+        "If we accidentally change our controller to always return Hello, World!, the first test may pass but this second test fails. Together the tests cover both intended cases."
       ],
-      "check": "What would fail if the endpoint always returned Hello, World! regardless of input?",
+      "check": "Which test fails if the controller ignores name?",
       "links": [
-        13,
-        8
+        28,
+        23
       ],
       "command": null,
-      "output": null
+      "output": null,
+      "focus": null
     },
     {
-      "id": 15,
-      "title": "Run tests and finish",
-      "phase": "Automated verification",
+      "id": 30,
+      "title": "Run both tests",
+      "phase": "Test the endpoint",
       "path": "src/test/java/com/gradstudio/hello/HelloControllerTest.java",
       "snapshot": null,
       "highlight": [
         [
-          20,
+          27,
           32
         ]
       ],
-      "goal": "Understand what a passing build actually proves.",
+      "goal": "Finish by verifying the backend.",
       "mentor": [
-        "From the directory containing pom.xml, run mvn test. Maven resolves the test dependencies, compiles application and test sources, and invokes its test runner. JUnit discovers our two @Test methods, while Spring initializes the application context and MockMvc for them. These tests don't need a live server on port 8080, though you can stop your separate server with Ctrl+C if you're done manually trying it.",
-        "In the intended successful result, both tests run with zero failures or errors and Maven reports BUILD SUCCESS. The visible transcript is an expected output summary; the repository includes an automated workflow to run the actual Java tests and perform real HTTP smoke checks. A compilation problem would fail before our tests can check a response, while a wrong route or wrong greeting would normally fail an assertion. Read the reported error rather than assuming all problems are the same.",
-        "Let's connect the pieces one last time: pom.xml declares dependencies and builds; HelloApplication starts the framework; HelloController maps client input to text; application.properties sets the port; HelloControllerTest protects the two expected outcomes. We have built a complete tiny backend, not a production application. The next mini-project can introduce more request parameters, error handling and business logic only after this request-response workflow feels familiar."
+        "mvn test asks Maven to compile the code and run the JUnit tests. Both should pass if the controller returns the intended greetings. The repository workflow verifies them separately.",
+        "You have completed a real request-response backend: project configuration, server startup, endpoint, input, response and tests. The browser terminal shows expected output; the actual Java program runs locally or in CI."
       ],
-      "check": "Explain the entire journey from curl GET /hello?name=Sam to Hello, Sam! in your own words.",
+      "check": "Explain the request journey in one sentence.",
       "links": [
-        3,
-        14
+        29
       ],
       "command": "mvn test",
-      "output": "Expected result (run in your own terminal or see CI):\nTests run: 2, Failures: 0, Errors: 0, Skipped: 0\nBUILD SUCCESS"
+      "output": "Expected: Tests run: 2, Failures: 0, Errors: 0\nBUILD SUCCESS",
+      "focus": 29
     }
-  ]
+  ],
+  "intro": {
+    "id": 0,
+    "title": "Introduction — let's build our first backend",
+    "phase": "Before you write code",
+    "path": null,
+    "snapshot": null,
+    "highlight": [],
+    "goal": "Understand the application, its purpose and the request-response journey before creating any files.",
+    "mentor": [
+      "Imagine a website wants to greet a visitor. A frontend sends a request to a backend, the program that handles it. We will write a small backend that returns a greeting. No database or cloud account is needed.",
+      "An API is how programs communicate. Our first API receives GET /hello and sends back Hello, World! When the client sends a name, it responds with that name. We will learn Java, Spring Boot and Maven a little at a time."
+    ],
+    "check": "Before continuing, explain in your own words: what sends the request, what receives it, and what information travels back?",
+    "links": [],
+    "command": null,
+    "output": null,
+    "overview": {
+      "kicker": "YOUR FIRST BACKEND PROJECT",
+      "headline": "Build an API that says hello.",
+      "description": "Imagine a website wants to greet a visitor. We will build a tiny backend that receives a request and sends back a greeting. This is the smallest useful API.",
+      "flow": [
+        {
+          "label": "Client",
+          "detail": "Browser / curl"
+        },
+        {
+          "label": "HTTP request",
+          "detail": "GET /hello"
+        },
+        {
+          "label": "Java backend",
+          "detail": "Spring Boot"
+        },
+        {
+          "label": "Response",
+          "detail": "200 · Hello, World!"
+        }
+      ],
+      "examples": [
+        {
+          "request": "GET /hello",
+          "status": "200 OK",
+          "body": "Hello, World!"
+        },
+        {
+          "request": "GET /hello?name=Sam",
+          "status": "200 OK",
+          "body": "Hello, Sam!"
+        }
+      ],
+      "concepts": [
+        {
+          "name": "Backend",
+          "description": "The server-side program that handles input and returns a result."
+        },
+        {
+          "name": "API & HTTP",
+          "description": "An agreed interface for requests and responses. GET asks for information."
+        },
+        {
+          "name": "Java & Spring Boot",
+          "description": "Java writes the logic; Spring Boot provides the web server and request routing."
+        },
+        {
+          "name": "Maven & JUnit",
+          "description": "Maven builds the project; JUnit helps us test the behavior."
+        }
+      ],
+      "roadmap": [
+        "Create the Maven project and Java entry point",
+        "Connect a URL to a method and accept input",
+        "Start the local server and inspect responses",
+        "Write tests that protect the expected behavior"
+      ],
+      "prerequisites": "No Spring Boot experience needed. Follow the replay directly. Run the actual project locally with Java 17+ and Maven if you want to practice."
+    }
+  }
 };
