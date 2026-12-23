@@ -1,4 +1,4 @@
-globalThis.MINI_PROJECT ={
+globalThis.MINI_PROJECT={
   "title": "Hello REST API",
   "projectId": "hello-rest-api",
   "stack": [
@@ -17,7 +17,185 @@ globalThis.MINI_PROJECT ={
   "steps": [
     {
       "id": 1,
-      "title": "Create pom.xml",
+      "title": "Find your current directory",
+      "phase": "Project foundations",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "Find your current directory",
+      "mentor": [
+        "Before creating anything, open a terminal in a location where you keep your practice projects. Check the current directory so you know exactly where commands will operate."
+      ],
+      "check": "What does pwd stand for?",
+      "links": [],
+      "command": "pwd",
+      "output": "Expected: a path to the folder you opened in your terminal.",
+      "focus": null,
+      "eventId": "terminal:1"
+    },
+    {
+      "id": 2,
+      "title": "Create the project directory",
+      "phase": "Project foundations",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "Create the project directory",
+      "mentor": [
+        "Now create one folder dedicated to this project. Start in a parent directory where this name does not already exist, so you do not mix different builds."
+      ],
+      "check": "What does mkdir do?",
+      "links": [
+        1
+      ],
+      "command": "mkdir hello-rest-api",
+      "output": "Expected: no output on successful creation.",
+      "focus": null,
+      "eventId": "terminal:2"
+    },
+    {
+      "id": 3,
+      "title": "Enter the project directory",
+      "phase": "Project foundations",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "Enter the project directory",
+      "mentor": [
+        "The project folder now exists, but our terminal is still in its parent folder. Move into the new directory before creating the Maven file or Java folders."
+      ],
+      "check": "Why must you change directory before creating project files?",
+      "links": [
+        2
+      ],
+      "command": "cd hello-rest-api",
+      "output": "Expected: no output; the current directory changes.",
+      "focus": null,
+      "eventId": "terminal:3"
+    },
+    {
+      "id": 4,
+      "title": "Confirm you entered the correct folder",
+      "phase": "Project foundations",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "Confirm you entered the correct folder",
+      "mentor": [
+        "Before continuing, check our location again. This habit helps beginners avoid creating source files in the wrong place and makes the meaning of relative paths easier to understand."
+      ],
+      "check": "What is a relative file path?",
+      "links": [
+        3
+      ],
+      "command": "pwd",
+      "output": "Expected: the displayed path ends in /hello-rest-api.",
+      "focus": null,
+      "eventId": "terminal:4"
+    },
+    {
+      "id": 5,
+      "title": "Verify Java is available",
+      "phase": "Project foundations",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "Verify Java is available",
+      "mentor": [
+        "Our Java application needs a JDK. Check that the java command is available and reports the expected version before any attempt to build or run the project."
+      ],
+      "check": "Why check your Java version before building?",
+      "links": [
+        4
+      ],
+      "command": "java -version",
+      "output": "Expected: installed Java version information. Use Java 17 for this tutorial.",
+      "focus": null,
+      "eventId": "terminal:5"
+    },
+    {
+      "id": 6,
+      "title": "Verify Maven is available",
+      "phase": "Project foundations",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "Verify Maven is available",
+      "mentor": [
+        "Maven will download dependencies and compile our project later. Verify that the mvn command works and that it uses Java 17, instead of discovering configuration problems during a build."
+      ],
+      "check": "What does mvn -version help you verify?",
+      "links": [
+        5
+      ],
+      "command": "mvn -version",
+      "output": "Expected: Apache Maven version and its Java runtime details.",
+      "focus": null,
+      "eventId": "terminal:6"
+    },
+    {
+      "id": 7,
+      "title": "Open the working folder in your editor",
+      "phase": "Project foundations",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "Open the working folder in your editor",
+      "mentor": [
+        "We will write the source inside the project we just entered. If the VS Code command is installed, open this current folder directly; an editor menu works too."
+      ],
+      "check": "What does the dot mean in code .?",
+      "links": [
+        6
+      ],
+      "command": "code .",
+      "output": "Expected: VS Code opens this directory if its command-line launcher is installed. Otherwise use File > Open Folder.",
+      "focus": null,
+      "eventId": "terminal:7"
+    },
+    {
+      "id": 8,
+      "title": "Create empty pom.xml",
+      "phase": "Project foundations",
+      "path": "pom.xml",
+      "snapshot": "",
+      "highlight": [],
+      "goal": "Create empty pom.xml",
+      "mentor": [
+        "We have the correct parent directory ready for pom.xml. Create the empty file from the terminal, then save the source in the editor when its code step arrives."
+      ],
+      "check": "What does touch do for pom.xml?",
+      "links": [
+        7
+      ],
+      "command": "touch pom.xml",
+      "output": "Expected: an empty pom.xml file is created in the project.",
+      "focus": null,
+      "eventId": "file:pom.xml"
+    },
+    {
+      "id": 9,
+      "title": "List files in the project",
+      "phase": "Project foundations",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "List files in the project",
+      "mentor": [
+        "We just created pom.xml but have not written code yet. List the current directory to verify the file is present and learn how to inspect project contents."
+      ],
+      "check": "What does ls show?",
+      "links": [
+        8
+      ],
+      "command": "ls",
+      "output": "Expected:\npom.xml",
+      "focus": null,
+      "eventId": "terminal:9"
+    },
+    {
+      "id": 10,
+      "title": "Write the first Maven XML tags",
       "phase": "Project foundations",
       "path": "pom.xml",
       "snapshot": "<project>\n</project>\n",
@@ -27,19 +205,39 @@ globalThis.MINI_PROJECT ={
           2
         ]
       ],
-      "goal": "Meet the project configuration file.",
+      "goal": "Write the first Maven XML tags",
       "mentor": [
-        "We start with one file, pom.xml. Maven uses it as a recipe for building a Java project. The opening and closing project tags mark where the recipe begins and ends.",
-        "This is XML, a text format for structured settings. It is not Java code yet. The recipe is incomplete, so we cannot run it. For now, notice the matching tags."
+        "The empty pom.xml file exists in our project. Write its first opening and closing project tags so Maven configuration has a definite structure for the next steps."
       ],
       "check": "Which tag closes the project?",
       "links": [],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:1"
     },
     {
-      "id": 2,
+      "id": 11,
+      "title": "Read the saved Maven file",
+      "phase": "Project foundations",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "Read the saved Maven file",
+      "mentor": [
+        "Once the first XML tags are typed and saved, use the terminal to read the file back. This checks that the editor really saved the expected source."
+      ],
+      "check": "What does cat do when given a text file?",
+      "links": [
+        10
+      ],
+      "command": "cat pom.xml",
+      "output": "Expected:\n<project>\n</project>",
+      "focus": null,
+      "eventId": "terminal:10"
+    },
+    {
+      "id": 12,
       "title": "Declare the XML format",
       "phase": "Project foundations",
       "path": "pom.xml",
@@ -57,14 +255,15 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "Are these lines Java instructions or configuration?",
       "links": [
-        1
+        10
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:2"
     },
     {
-      "id": 3,
+      "id": 13,
       "title": "Name the project",
       "phase": "Project foundations",
       "path": "pom.xml",
@@ -82,14 +281,15 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "What is our application artifact name?",
       "links": [
-        2
+        12
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:3"
     },
     {
-      "id": 4,
+      "id": 14,
       "title": "Choose Spring Boot",
       "phase": "Project foundations",
       "path": "pom.xml",
@@ -107,14 +307,15 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "Why is a parent useful?",
       "links": [
-        3
+        13
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:4"
     },
     {
-      "id": 5,
+      "id": 15,
       "title": "Set Java version",
       "phase": "Project foundations",
       "path": "pom.xml",
@@ -132,14 +333,15 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "Which number is the Java target?",
       "links": [
-        4
+        14
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:5"
     },
     {
-      "id": 6,
+      "id": 16,
       "title": "Add the web starter",
       "phase": "Project foundations",
       "path": "pom.xml",
@@ -157,15 +359,16 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "What does the web starter add?",
       "links": [
-        4,
-        5
+        14,
+        15
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:6"
     },
     {
-      "id": 7,
+      "id": 17,
       "title": "Add the test starter",
       "phase": "Project foundations",
       "path": "pom.xml",
@@ -183,14 +386,15 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "What is the purpose of test scope?",
       "links": [
-        6
+        16
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:7"
     },
     {
-      "id": 8,
+      "id": 18,
       "title": "Add the Spring Boot build plugin",
       "phase": "Project foundations",
       "path": "pom.xml",
@@ -208,15 +412,56 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "Does this plugin contain our greeting logic?",
       "links": [
-        7
+        17
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:8"
     },
     {
-      "id": 9,
-      "title": "Create the application file",
+      "id": 19,
+      "title": "Create Java source folders",
+      "phase": "Start the application",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "Create Java source folders",
+      "mentor": [
+        "The Java source belongs inside the Maven folder tree. Create src/main/java/com/gradstudio/hello now, including missing parent directories, so the next file has the correct location."
+      ],
+      "check": "What does mkdir -p do for HelloApplication.java?",
+      "links": [
+        18
+      ],
+      "command": "mkdir -p src/main/java/com/gradstudio/hello",
+      "output": "Expected: no output; the entire folder path exists.",
+      "focus": null,
+      "eventId": "terminal:11"
+    },
+    {
+      "id": 20,
+      "title": "Create empty HelloApplication.java",
+      "phase": "Start the application",
+      "path": "src/main/java/com/gradstudio/hello/HelloApplication.java",
+      "snapshot": "",
+      "highlight": [],
+      "goal": "Create empty HelloApplication.java",
+      "mentor": [
+        "We have the correct parent directory ready for HelloApplication.java. Create the empty file from the terminal, then save the source in the editor when its code step arrives."
+      ],
+      "check": "What does touch do for HelloApplication.java?",
+      "links": [
+        19
+      ],
+      "command": "touch src/main/java/com/gradstudio/hello/HelloApplication.java",
+      "output": "Expected: an empty HelloApplication.java file is created in the project.",
+      "focus": null,
+      "eventId": "file:src/main/java/com/gradstudio/hello/HelloApplication.java"
+    },
+    {
+      "id": 21,
+      "title": "Write the package declaration in HelloApplication.java",
       "phase": "Start the application",
       "path": "src/main/java/com/gradstudio/hello/HelloApplication.java",
       "snapshot": "package com.gradstudio.hello;\n",
@@ -226,21 +471,21 @@ globalThis.MINI_PROJECT ={
           1
         ]
       ],
-      "goal": "Understand packages before writing a class.",
+      "goal": "Write the package declaration in HelloApplication.java",
       "mentor": [
-        "We create HelloApplication.java in src/main/java/com/gradstudio/hello. The package statement tells Java which group this file belongs to.",
-        "Packages organize classes and prevent naming confusion. The folder names match the package. We have created a file but not yet declared a class."
+        "The empty HelloApplication.java file now exists in the expected folder. Add the package declaration first, so Java knows the named group this source file belongs to."
       ],
       "check": "Why does the folder include com/gradstudio/hello?",
       "links": [
-        8
+        18
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:9"
     },
     {
-      "id": 10,
+      "id": 22,
       "title": "Declare the application class",
       "phase": "Start the application",
       "path": "src/main/java/com/gradstudio/hello/HelloApplication.java",
@@ -258,15 +503,16 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "What does the @ symbol indicate?",
       "links": [
-        9,
-        6
+        21,
+        16
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:10"
     },
     {
-      "id": 11,
+      "id": 23,
       "title": "Create the main method",
       "phase": "Start the application",
       "path": "src/main/java/com/gradstudio/hello/HelloApplication.java",
@@ -284,14 +530,15 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "Which method does Java start with?",
       "links": [
-        10
+        22
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:11"
     },
     {
-      "id": 12,
+      "id": 24,
       "title": "Start Spring Boot",
       "phase": "Start the application",
       "path": "src/main/java/com/gradstudio/hello/HelloApplication.java",
@@ -313,16 +560,37 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "Which line starts Spring Boot?",
       "links": [
-        11,
-        6
+        23,
+        16
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:12"
     },
     {
-      "id": 13,
-      "title": "Create the controller file",
+      "id": 25,
+      "title": "Create empty HelloController.java",
+      "phase": "Create the first endpoint",
+      "path": "src/main/java/com/gradstudio/hello/HelloController.java",
+      "snapshot": "",
+      "highlight": [],
+      "goal": "Create empty HelloController.java",
+      "mentor": [
+        "We have the correct parent directory ready for HelloController.java. Create the empty file from the terminal, then save the source in the editor when its code step arrives."
+      ],
+      "check": "What does touch do for HelloController.java?",
+      "links": [
+        24
+      ],
+      "command": "touch src/main/java/com/gradstudio/hello/HelloController.java",
+      "output": "Expected: an empty HelloController.java file is created in the project.",
+      "focus": null,
+      "eventId": "file:src/main/java/com/gradstudio/hello/HelloController.java"
+    },
+    {
+      "id": 26,
+      "title": "Write the package declaration in HelloController.java",
       "phase": "Create the first endpoint",
       "path": "src/main/java/com/gradstudio/hello/HelloController.java",
       "snapshot": "package com.gradstudio.hello;\n",
@@ -332,21 +600,21 @@ globalThis.MINI_PROJECT ={
           1
         ]
       ],
-      "goal": "Give the web request handler its own file.",
+      "goal": "Write the package declaration in HelloController.java",
       "mentor": [
-        "We create HelloController.java in the same package. A controller is the part of a backend that receives web requests and supplies a response.",
-        "Keeping it next to HelloApplication lets Spring discover it automatically. We use a separate class so the startup code and request logic have distinct jobs."
+        "The empty HelloController.java file now exists in the expected folder. Add the package declaration first, so Java knows the named group this source file belongs to."
       ],
       "check": "Which class starts the app and which will receive requests?",
       "links": [
-        12
+        24
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:13"
     },
     {
-      "id": 14,
+      "id": 27,
       "title": "Mark it as a REST controller",
       "phase": "Create the first endpoint",
       "path": "src/main/java/com/gradstudio/hello/HelloController.java",
@@ -364,14 +632,15 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "Does an empty controller have an endpoint?",
       "links": [
-        13
+        26
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:14"
     },
     {
-      "id": 15,
+      "id": 28,
       "title": "Return a greeting",
       "phase": "Create the first endpoint",
       "path": "src/main/java/com/gradstudio/hello/HelloController.java",
@@ -389,14 +658,15 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "What is the returned text?",
       "links": [
-        14
+        27
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:15"
     },
     {
-      "id": 16,
+      "id": 29,
       "title": "Give the method a URL",
       "phase": "Create the first endpoint",
       "path": "src/main/java/com/gradstudio/hello/HelloController.java",
@@ -418,14 +688,15 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "Which part sets the URL?",
       "links": [
-        15
+        28
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:16"
     },
     {
-      "id": 17,
+      "id": 30,
       "title": "Accept a name as input",
       "phase": "Create the first endpoint",
       "path": "src/main/java/com/gradstudio/hello/HelloController.java",
@@ -447,14 +718,15 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "What value reaches the method for ?name=Sam?",
       "links": [
-        16
+        29
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:17"
     },
     {
-      "id": 18,
+      "id": 31,
       "title": "Use the name in the response",
       "phase": "Create the first endpoint",
       "path": "src/main/java/com/gradstudio/hello/HelloController.java",
@@ -472,14 +744,55 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "Predict the result for ?name=Alex.",
       "links": [
-        17
+        30
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:18"
     },
     {
-      "id": 19,
+      "id": 32,
+      "title": "Create resource folder",
+      "phase": "Configure and run",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "Create resource folder",
+      "mentor": [
+        "The application settings belongs inside the Maven folder tree. Create src/main/resources now, including missing parent directories, so the next file has the correct location."
+      ],
+      "check": "What does mkdir -p do for application.properties?",
+      "links": [
+        31
+      ],
+      "command": "mkdir -p src/main/resources",
+      "output": "Expected: no output; the entire folder path exists.",
+      "focus": null,
+      "eventId": "terminal:14"
+    },
+    {
+      "id": 33,
+      "title": "Create empty application.properties",
+      "phase": "Configure and run",
+      "path": "src/main/resources/application.properties",
+      "snapshot": "",
+      "highlight": [],
+      "goal": "Create empty application.properties",
+      "mentor": [
+        "We have the correct parent directory ready for application.properties. Create the empty file from the terminal, then save the source in the editor when its code step arrives."
+      ],
+      "check": "What does touch do for application.properties?",
+      "links": [
+        32
+      ],
+      "command": "touch src/main/resources/application.properties",
+      "output": "Expected: an empty application.properties file is created in the project.",
+      "focus": null,
+      "eventId": "file:src/main/resources/application.properties"
+    },
+    {
+      "id": 34,
       "title": "Name the running application",
       "phase": "Configure and run",
       "path": "src/main/resources/application.properties",
@@ -497,14 +810,15 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "Is this Java code or a setting?",
       "links": [
-        12
+        24
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:19"
     },
     {
-      "id": 20,
+      "id": 35,
       "title": "Choose port 8080",
       "phase": "Configure and run",
       "path": "src/main/resources/application.properties",
@@ -522,15 +836,16 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "Which number is the port?",
       "links": [
-        19,
-        16
+        34,
+        29
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:20"
     },
     {
-      "id": 21,
+      "id": 36,
       "title": "Run the server",
       "phase": "Configure and run",
       "path": "src/main/java/com/gradstudio/hello/HelloApplication.java",
@@ -548,16 +863,17 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "Why do we need a second terminal?",
       "links": [
-        12,
-        18,
-        20
+        24,
+        31,
+        35
       ],
       "command": "mvn spring-boot:run",
-      "output": "Expected: Spring Boot starts HelloApplication.\nEmbedded Tomcat listens on port 8080.\nServer stays running.",
-      "focus": 12
+      "output": "Expected: Spring Boot starts HelloApplication.\nEmbedded Tomcat listens on port 8080.\nServer stays running.\nUse a second terminal for requests. Press Ctrl+C in the server terminal when finished.",
+      "focus": 24,
+      "eventId": "step:21"
     },
     {
-      "id": 22,
+      "id": 37,
       "title": "Send a GET request",
       "phase": "Configure and run",
       "path": "src/main/java/com/gradstudio/hello/HelloController.java",
@@ -575,15 +891,16 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "What does status 200 mean?",
       "links": [
-        21,
-        18
+        36,
+        31
       ],
       "command": "curl -sS -w '\\nHTTP %{http_code}\\n' http://localhost:8080/hello",
       "output": "Hello, World!\nHTTP 200",
-      "focus": 18
+      "focus": 31,
+      "eventId": "step:22"
     },
     {
-      "id": 23,
+      "id": 38,
       "title": "Send a name in the request",
       "phase": "Configure and run",
       "path": "src/main/java/com/gradstudio/hello/HelloController.java",
@@ -601,15 +918,56 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "What response would name=Jordan produce?",
       "links": [
-        22
+        37
       ],
       "command": "curl -sS -w '\\nHTTP %{http_code}\\n' 'http://localhost:8080/hello?name=Sam'",
       "output": "Hello, Sam!\nHTTP 200",
-      "focus": 18
+      "focus": 31,
+      "eventId": "step:23"
     },
     {
-      "id": 24,
-      "title": "Create a test file",
+      "id": 39,
+      "title": "Create Java test folders",
+      "phase": "Test the endpoint",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "Create Java test folders",
+      "mentor": [
+        "The test source belongs inside the Maven folder tree. Create src/test/java/com/gradstudio/hello now, including missing parent directories, so the next file has the correct location."
+      ],
+      "check": "What does mkdir -p do for HelloControllerTest.java?",
+      "links": [
+        38
+      ],
+      "command": "mkdir -p src/test/java/com/gradstudio/hello",
+      "output": "Expected: no output; the entire folder path exists.",
+      "focus": null,
+      "eventId": "terminal:16"
+    },
+    {
+      "id": 40,
+      "title": "Create empty HelloControllerTest.java",
+      "phase": "Test the endpoint",
+      "path": "src/test/java/com/gradstudio/hello/HelloControllerTest.java",
+      "snapshot": "",
+      "highlight": [],
+      "goal": "Create empty HelloControllerTest.java",
+      "mentor": [
+        "We have the correct parent directory ready for HelloControllerTest.java. Create the empty file from the terminal, then save the source in the editor when its code step arrives."
+      ],
+      "check": "What does touch do for HelloControllerTest.java?",
+      "links": [
+        39
+      ],
+      "command": "touch src/test/java/com/gradstudio/hello/HelloControllerTest.java",
+      "output": "Expected: an empty HelloControllerTest.java file is created in the project.",
+      "focus": null,
+      "eventId": "file:src/test/java/com/gradstudio/hello/HelloControllerTest.java"
+    },
+    {
+      "id": 41,
+      "title": "Write the package declaration in HelloControllerTest.java",
       "phase": "Test the endpoint",
       "path": "src/test/java/com/gradstudio/hello/HelloControllerTest.java",
       "snapshot": "package com.gradstudio.hello;\n",
@@ -619,22 +977,42 @@ globalThis.MINI_PROJECT ={
           1
         ]
       ],
-      "goal": "Introduce automated testing.",
+      "goal": "Write the package declaration in HelloControllerTest.java",
       "mentor": [
-        "Tests live under src/test/java instead of src/main/java. We create HelloControllerTest.java in the same package.",
-        "A test is a small program that automatically checks our application. We will reproduce the two requests from the terminal and check their results for mistakes."
+        "The empty HelloControllerTest.java file now exists in the expected folder. Add the package declaration first, so Java knows the named group this source file belongs to."
       ],
       "check": "Why keep tests separate from main code?",
       "links": [
-        7,
-        23
+        17,
+        38
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:24"
     },
     {
-      "id": 25,
+      "id": 42,
+      "title": "Inspect the Java source files",
+      "phase": "Test the endpoint",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "Inspect the Java source files",
+      "mentor": [
+        "Our application and test source trees are now present. Use find to inspect every regular file beneath src, confirming the hierarchy Maven will use for its build."
+      ],
+      "check": "What does find src -type f select?",
+      "links": [
+        41
+      ],
+      "command": "find src -type f",
+      "output": "Expected file paths (order may vary):\nsrc/main/java/com/gradstudio/hello/HelloApplication.java\nsrc/main/java/com/gradstudio/hello/HelloController.java\nsrc/main/resources/application.properties\nsrc/test/java/com/gradstudio/hello/HelloControllerTest.java",
+      "focus": null,
+      "eventId": "terminal:18"
+    },
+    {
+      "id": 43,
       "title": "Load Spring for testing",
       "phase": "Test the endpoint",
       "path": "src/test/java/com/gradstudio/hello/HelloControllerTest.java",
@@ -652,15 +1030,16 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "What does @SpringBootTest prepare?",
       "links": [
-        24,
-        10
+        41,
+        22
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:25"
     },
     {
-      "id": 26,
+      "id": 44,
       "title": "Add MockMvc",
       "phase": "Test the endpoint",
       "path": "src/test/java/com/gradstudio/hello/HelloControllerTest.java",
@@ -690,14 +1069,15 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "What is MockMvc used for?",
       "links": [
-        25
+        43
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:26"
     },
     {
-      "id": 27,
+      "id": 45,
       "title": "Import assertion tools",
       "phase": "Test the endpoint",
       "path": "src/test/java/com/gradstudio/hello/HelloControllerTest.java",
@@ -719,14 +1099,15 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "Which annotation tells JUnit a test should run?",
       "links": [
-        26
+        44
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:27"
     },
     {
-      "id": 28,
+      "id": 46,
       "title": "Test the default greeting",
       "phase": "Test the endpoint",
       "path": "src/test/java/com/gradstudio/hello/HelloControllerTest.java",
@@ -744,16 +1125,17 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "Why check both status and content?",
       "links": [
-        27,
-        22,
-        18
+        45,
+        37,
+        31
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:28"
     },
     {
-      "id": 29,
+      "id": 47,
       "title": "Test the name parameter",
       "phase": "Test the endpoint",
       "path": "src/test/java/com/gradstudio/hello/HelloControllerTest.java",
@@ -771,15 +1153,16 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "Which test fails if the controller ignores name?",
       "links": [
-        28,
-        23
+        46,
+        38
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:29"
     },
     {
-      "id": 30,
+      "id": 48,
       "title": "Run both tests",
       "phase": "Test the endpoint",
       "path": "src/test/java/com/gradstudio/hello/HelloControllerTest.java",
@@ -797,11 +1180,12 @@ globalThis.MINI_PROJECT ={
       ],
       "check": "Explain the request journey in one sentence.",
       "links": [
-        29
+        47
       ],
       "command": "mvn test",
       "output": "Expected: Tests run: 2, Failures: 0, Errors: 0\nBUILD SUCCESS",
-      "focus": 29
+      "focus": 47,
+      "eventId": "step:30"
     }
   ],
   "intro": {
@@ -873,12 +1257,13 @@ globalThis.MINI_PROJECT ={
         }
       ],
       "roadmap": [
+        "Practice terminal navigation, create directories and files, and verify the tools",
         "Create the Maven project and Java entry point",
         "Connect a URL to a method and accept input",
         "Start the local server and inspect responses",
         "Write tests that protect the expected behavior"
       ],
-      "prerequisites": "No Spring Boot experience needed. Follow the replay directly. Run the actual project locally with Java 17+ and Maven if you want to practice.",
+      "prerequisites": "No Spring Boot experience needed. Follow the replay directly. Run the actual project locally with Java 17+ and Maven if you want to practice. For terminal steps, use Bash (Git Bash on Windows, macOS or Linux). Start in a fresh directory; VS Code command-line launcher is optional. Save each code edit before reading or running the file.",
       "metadata": [
         [
           "Difficulty",
@@ -919,15 +1304,25 @@ globalThis.MINI_PROJECT ={
           "Infrastructure",
           "Local only",
           "No database, AWS or paid API needed."
+        ],
+        [
+          "Terminal",
+          "Bash / Git Bash",
+          "Learn pwd, mkdir, cd, touch, ls, cat and find."
         ]
       ]
     }
   },
   "review": {
-    "id": 32,
+    "id": 50,
     "title": "Learning and confidence checklist",
     "description": "Reflect on what you can explain or do without help. Check only the skills you feel confident about, and revisit any unchecked topics.",
     "items": [
+      {
+        "id": "terminal-basics",
+        "label": "I can locate my working directory, create project folders and files, and verify them from a terminal.",
+        "step": 2
+      },
       {
         "id": "client-api",
         "label": "I can explain what a backend API does and how a client sends a request.",
@@ -936,62 +1331,62 @@ globalThis.MINI_PROJECT ={
       {
         "id": "maven",
         "label": "I can explain why a Java project uses Maven and pom.xml.",
-        "step": 1
+        "step": 10
       },
       {
         "id": "dependencies",
         "label": "I can describe how Spring Boot dependencies add web and testing support.",
-        "step": 6
+        "step": 16
       },
       {
         "id": "java-structure",
         "label": "I can identify a Java package, class and main method.",
-        "step": 9
+        "step": 21
       },
       {
         "id": "spring-start",
         "label": "I can explain how SpringApplication.run starts a Spring Boot application.",
-        "step": 12
+        "step": 24
       },
       {
         "id": "rest-controller",
         "label": "I can create a REST controller and map a GET request to a URL.",
-        "step": 14
+        "step": 27
       },
       {
         "id": "parameters",
         "label": "I can accept a query parameter and return a personalized greeting.",
-        "step": 17
+        "step": 30
       },
       {
         "id": "configuration",
         "label": "I can configure the application name and local server port.",
-        "step": 19
+        "step": 34
       },
       {
         "id": "server",
         "label": "I can start the application with Maven and send a GET request using curl.",
-        "step": 21
+        "step": 36
       },
       {
         "id": "response",
         "label": "I can identify an HTTP response body and explain status 200.",
-        "step": 22
+        "step": 37
       },
       {
         "id": "automated-tests",
         "label": "I can explain how JUnit and MockMvc test an API without a separate web server.",
-        "step": 26
+        "step": 44
       },
       {
         "id": "test-run",
         "label": "I can read API test assertions and run the automated tests with Maven.",
-        "step": 28
+        "step": 46
       }
     ]
   },
   "result": {
-    "id": 31,
+    "id": 49,
     "title": "Your finished backend in action",
     "description": "You built a Java backend that receives an HTTP request and returns a greeting. Here is what the client sees when it calls your finished API.",
     "examples": [
@@ -1001,7 +1396,7 @@ globalThis.MINI_PROJECT ={
         "method": "GET",
         "status": "200 OK",
         "body": "Hello, World!",
-        "step": 22
+        "step": 37
       },
       {
         "title": "Personalized greeting",
@@ -1009,7 +1404,7 @@ globalThis.MINI_PROJECT ={
         "method": "GET",
         "status": "200 OK",
         "body": "Hello, Sam!",
-        "step": 23
+        "step": 38
       }
     ],
     "tests": {
@@ -1018,7 +1413,7 @@ globalThis.MINI_PROJECT ={
       "failures": 0,
       "errors": 0,
       "result": "BUILD SUCCESS",
-      "step": 30
+      "step": 48
     },
     "note": "These are the expected responses and test output demonstrated in the replay. To reproduce them, run the actual Java project locally."
   }

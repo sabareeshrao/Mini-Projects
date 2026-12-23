@@ -17,7 +17,185 @@ globalThis.MINI_PROJECT={
   "steps": [
     {
       "id": 1,
-      "title": "Create pom.xml",
+      "title": "Find your current directory",
+      "phase": "Project foundations",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "Find your current directory",
+      "mentor": [
+        "Before creating anything, open a terminal in a location where you keep your practice projects. Check the current directory so you know exactly where commands will operate."
+      ],
+      "check": "What does pwd stand for?",
+      "links": [],
+      "command": "pwd",
+      "output": "Expected: a path to the folder you opened in your terminal.",
+      "focus": null,
+      "eventId": "terminal:1"
+    },
+    {
+      "id": 2,
+      "title": "Create the project directory",
+      "phase": "Project foundations",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "Create the project directory",
+      "mentor": [
+        "Now create one folder dedicated to this project. Start in a parent directory where this name does not already exist, so you do not mix different builds."
+      ],
+      "check": "What does mkdir do?",
+      "links": [
+        1
+      ],
+      "command": "mkdir calculator-api",
+      "output": "Expected: no output on successful creation.",
+      "focus": null,
+      "eventId": "terminal:2"
+    },
+    {
+      "id": 3,
+      "title": "Enter the project directory",
+      "phase": "Project foundations",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "Enter the project directory",
+      "mentor": [
+        "The project folder now exists, but our terminal is still in its parent folder. Move into the new directory before creating the Maven file or Java folders."
+      ],
+      "check": "Why must you change directory before creating project files?",
+      "links": [
+        2
+      ],
+      "command": "cd calculator-api",
+      "output": "Expected: no output; the current directory changes.",
+      "focus": null,
+      "eventId": "terminal:3"
+    },
+    {
+      "id": 4,
+      "title": "Confirm you entered the correct folder",
+      "phase": "Project foundations",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "Confirm you entered the correct folder",
+      "mentor": [
+        "Before continuing, check our location again. This habit helps beginners avoid creating source files in the wrong place and makes the meaning of relative paths easier to understand."
+      ],
+      "check": "What is a relative file path?",
+      "links": [
+        3
+      ],
+      "command": "pwd",
+      "output": "Expected: the displayed path ends in /calculator-api.",
+      "focus": null,
+      "eventId": "terminal:4"
+    },
+    {
+      "id": 5,
+      "title": "Verify Java is available",
+      "phase": "Project foundations",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "Verify Java is available",
+      "mentor": [
+        "Our Java application needs a JDK. Check that the java command is available and reports the expected version before any attempt to build or run the project."
+      ],
+      "check": "Why check your Java version before building?",
+      "links": [
+        4
+      ],
+      "command": "java -version",
+      "output": "Expected: installed Java version information. Use Java 17 for this tutorial.",
+      "focus": null,
+      "eventId": "terminal:5"
+    },
+    {
+      "id": 6,
+      "title": "Verify Maven is available",
+      "phase": "Project foundations",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "Verify Maven is available",
+      "mentor": [
+        "Maven will download dependencies and compile our project later. Verify that the mvn command works and that it uses Java 17, instead of discovering configuration problems during a build."
+      ],
+      "check": "What does mvn -version help you verify?",
+      "links": [
+        5
+      ],
+      "command": "mvn -version",
+      "output": "Expected: Apache Maven version and its Java runtime details.",
+      "focus": null,
+      "eventId": "terminal:6"
+    },
+    {
+      "id": 7,
+      "title": "Open the working folder in your editor",
+      "phase": "Project foundations",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "Open the working folder in your editor",
+      "mentor": [
+        "We will write the source inside the project we just entered. If the VS Code command is installed, open this current folder directly; an editor menu works too."
+      ],
+      "check": "What does the dot mean in code .?",
+      "links": [
+        6
+      ],
+      "command": "code .",
+      "output": "Expected: VS Code opens this directory if its command-line launcher is installed. Otherwise use File > Open Folder.",
+      "focus": null,
+      "eventId": "terminal:7"
+    },
+    {
+      "id": 8,
+      "title": "Create empty pom.xml",
+      "phase": "Project foundations",
+      "path": "pom.xml",
+      "snapshot": "",
+      "highlight": [],
+      "goal": "Create empty pom.xml",
+      "mentor": [
+        "We have the correct parent directory ready for pom.xml. Create the empty file from the terminal, then save the source in the editor when its code step arrives."
+      ],
+      "check": "What does touch do for pom.xml?",
+      "links": [
+        7
+      ],
+      "command": "touch pom.xml",
+      "output": "Expected: an empty pom.xml file is created in the project.",
+      "focus": null,
+      "eventId": "file:pom.xml"
+    },
+    {
+      "id": 9,
+      "title": "List files in the project",
+      "phase": "Project foundations",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "List files in the project",
+      "mentor": [
+        "We just created pom.xml but have not written code yet. List the current directory to verify the file is present and learn how to inspect project contents."
+      ],
+      "check": "What does ls show?",
+      "links": [
+        8
+      ],
+      "command": "ls",
+      "output": "Expected:\npom.xml",
+      "focus": null,
+      "eventId": "terminal:9"
+    },
+    {
+      "id": 10,
+      "title": "Write the first Maven XML tags",
       "phase": "Project foundations",
       "path": "pom.xml",
       "snapshot": "<project>\n</project>\n",
@@ -27,19 +205,39 @@ globalThis.MINI_PROJECT={
           2
         ]
       ],
-      "goal": "Meet the project configuration file.",
+      "goal": "Write the first Maven XML tags",
       "mentor": [
-        "We start with one file, pom.xml. Maven uses it as a recipe for building a Java project. The opening and closing project tags mark where the recipe begins and ends.",
-        "This is XML, a text format for structured settings. It is not Java code yet. The recipe is incomplete, so we cannot run it. For now, notice the matching tags."
+        "The empty pom.xml file exists in our project. Write its first opening and closing project tags so Maven configuration has a definite structure for the next steps."
       ],
       "check": "Which tag closes the project?",
       "links": [],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:1"
     },
     {
-      "id": 2,
+      "id": 11,
+      "title": "Read the saved Maven file",
+      "phase": "Project foundations",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "Read the saved Maven file",
+      "mentor": [
+        "Once the first XML tags are typed and saved, use the terminal to read the file back. This checks that the editor really saved the expected source."
+      ],
+      "check": "What does cat do when given a text file?",
+      "links": [
+        10
+      ],
+      "command": "cat pom.xml",
+      "output": "Expected:\n<project>\n</project>",
+      "focus": null,
+      "eventId": "terminal:10"
+    },
+    {
+      "id": 12,
       "title": "Declare the XML format",
       "phase": "Project foundations",
       "path": "pom.xml",
@@ -57,14 +255,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "Are these lines Java instructions or configuration?",
       "links": [
-        1
+        10
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:2"
     },
     {
-      "id": 3,
+      "id": 13,
       "title": "Name the project",
       "phase": "Project foundations",
       "path": "pom.xml",
@@ -82,14 +281,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "What is our application artifact name?",
       "links": [
-        2
+        12
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:3"
     },
     {
-      "id": 4,
+      "id": 14,
       "title": "Choose Spring Boot",
       "phase": "Project foundations",
       "path": "pom.xml",
@@ -107,14 +307,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "Why is a parent useful?",
       "links": [
-        3
+        13
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:4"
     },
     {
-      "id": 5,
+      "id": 15,
       "title": "Set Java version",
       "phase": "Project foundations",
       "path": "pom.xml",
@@ -132,14 +333,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "Which number is the Java target?",
       "links": [
-        4
+        14
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:5"
     },
     {
-      "id": 6,
+      "id": 16,
       "title": "Add the web starter",
       "phase": "Project foundations",
       "path": "pom.xml",
@@ -157,15 +359,16 @@ globalThis.MINI_PROJECT={
       ],
       "check": "What does the web starter add?",
       "links": [
-        4,
-        5
+        14,
+        15
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:6"
     },
     {
-      "id": 7,
+      "id": 17,
       "title": "Add the test starter",
       "phase": "Project foundations",
       "path": "pom.xml",
@@ -183,14 +386,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "What is the purpose of test scope?",
       "links": [
-        6
+        16
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:7"
     },
     {
-      "id": 8,
+      "id": 18,
       "title": "Add the Spring Boot build plugin",
       "phase": "Project foundations",
       "path": "pom.xml",
@@ -208,15 +412,56 @@ globalThis.MINI_PROJECT={
       ],
       "check": "Does this plugin contain our greeting logic?",
       "links": [
-        7
+        17
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:8"
     },
     {
-      "id": 9,
-      "title": "Create the application file",
+      "id": 19,
+      "title": "Create Java source folders",
+      "phase": "Start the application",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "Create Java source folders",
+      "mentor": [
+        "The Java source belongs inside the Maven folder tree. Create src/main/java/com/gradstudio/calculator now, including missing parent directories, so the next file has the correct location."
+      ],
+      "check": "What does mkdir -p do for CalculatorApplication.java?",
+      "links": [
+        18
+      ],
+      "command": "mkdir -p src/main/java/com/gradstudio/calculator",
+      "output": "Expected: no output; the entire folder path exists.",
+      "focus": null,
+      "eventId": "terminal:11"
+    },
+    {
+      "id": 20,
+      "title": "Create empty CalculatorApplication.java",
+      "phase": "Start the application",
+      "path": "src/main/java/com/gradstudio/calculator/CalculatorApplication.java",
+      "snapshot": "",
+      "highlight": [],
+      "goal": "Create empty CalculatorApplication.java",
+      "mentor": [
+        "We have the correct parent directory ready for CalculatorApplication.java. Create the empty file from the terminal, then save the source in the editor when its code step arrives."
+      ],
+      "check": "What does touch do for CalculatorApplication.java?",
+      "links": [
+        19
+      ],
+      "command": "touch src/main/java/com/gradstudio/calculator/CalculatorApplication.java",
+      "output": "Expected: an empty CalculatorApplication.java file is created in the project.",
+      "focus": null,
+      "eventId": "file:src/main/java/com/gradstudio/calculator/CalculatorApplication.java"
+    },
+    {
+      "id": 21,
+      "title": "Write the package declaration in CalculatorApplication.java",
       "phase": "Start the application",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorApplication.java",
       "snapshot": "package com.gradstudio.calculator;\n",
@@ -226,21 +471,21 @@ globalThis.MINI_PROJECT={
           1
         ]
       ],
-      "goal": "Understand packages before writing a class.",
+      "goal": "Write the package declaration in CalculatorApplication.java",
       "mentor": [
-        "We create CalculatorApplication.java in src/main/java/com/gradstudio/calculator. The package statement tells Java which group this file belongs to.",
-        "Packages organize classes and prevent naming confusion. The folder names match the package. We have created a file but not yet declared a class."
+        "The empty CalculatorApplication.java file now exists in the expected folder. Add the package declaration first, so Java knows the named group this source file belongs to."
       ],
       "check": "Why does the folder include com/gradstudio/calculator?",
       "links": [
-        8
+        18
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:9"
     },
     {
-      "id": 10,
+      "id": 22,
       "title": "Declare the application class",
       "phase": "Start the application",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorApplication.java",
@@ -258,15 +503,16 @@ globalThis.MINI_PROJECT={
       ],
       "check": "What does the @ symbol indicate?",
       "links": [
-        9,
-        6
+        21,
+        16
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:10"
     },
     {
-      "id": 11,
+      "id": 23,
       "title": "Create the main method",
       "phase": "Start the application",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorApplication.java",
@@ -284,14 +530,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "Which method does Java start with?",
       "links": [
-        10
+        22
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:11"
     },
     {
-      "id": 12,
+      "id": 24,
       "title": "Start Spring Boot",
       "phase": "Start the application",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorApplication.java",
@@ -313,16 +560,37 @@ globalThis.MINI_PROJECT={
       ],
       "check": "Which line starts Spring Boot?",
       "links": [
-        11,
-        6
+        23,
+        16
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:12"
     },
     {
-      "id": 13,
-      "title": "Create the calculator controller file",
+      "id": 25,
+      "title": "Create empty CalculatorController.java",
+      "phase": "Build the calculator",
+      "path": "src/main/java/com/gradstudio/calculator/CalculatorController.java",
+      "snapshot": "",
+      "highlight": [],
+      "goal": "Create empty CalculatorController.java",
+      "mentor": [
+        "We have the correct parent directory ready for CalculatorController.java. Create the empty file from the terminal, then save the source in the editor when its code step arrives."
+      ],
+      "check": "What does touch do for CalculatorController.java?",
+      "links": [
+        24
+      ],
+      "command": "touch src/main/java/com/gradstudio/calculator/CalculatorController.java",
+      "output": "Expected: an empty CalculatorController.java file is created in the project.",
+      "focus": null,
+      "eventId": "file:src/main/java/com/gradstudio/calculator/CalculatorController.java"
+    },
+    {
+      "id": 26,
+      "title": "Write the package declaration in CalculatorController.java",
       "phase": "Build the calculator",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorController.java",
       "snapshot": "package com.gradstudio.calculator;\n",
@@ -332,20 +600,21 @@ globalThis.MINI_PROJECT={
           1
         ]
       ],
-      "goal": "Create the calculator controller file",
+      "goal": "Write the package declaration in CalculatorController.java",
       "mentor": [
-        "Our Java entry point is ready. We will now give calculation logic its own file, so the application starter and HTTP request handler have separate responsibilities."
+        "The empty CalculatorController.java file now exists in the expected folder. Add the package declaration first, so Java knows the named group this source file belongs to."
       ],
       "check": "Why keep calculations in a controller instead of main?",
       "links": [
-        12
+        24
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:13"
     },
     {
-      "id": 14,
+      "id": 27,
       "title": "Register a REST controller",
       "phase": "Build the calculator",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorController.java",
@@ -362,14 +631,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "What makes a class a REST controller in Spring?",
       "links": [
-        13
+        26
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:14"
     },
     {
-      "id": 15,
+      "id": 28,
       "title": "Create a starter calculation method",
       "phase": "Build the calculator",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorController.java",
@@ -386,14 +656,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "Why use double instead of int for a calculator result?",
       "links": [
-        14
+        27
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:15"
     },
     {
-      "id": 16,
+      "id": 29,
       "title": "Expose the /calculate endpoint",
       "phase": "Build the calculator",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorController.java",
@@ -414,14 +685,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "What is an endpoint URL path?",
       "links": [
-        15
+        28
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:16"
     },
     {
-      "id": 17,
+      "id": 30,
       "title": "Accept two numeric inputs",
       "phase": "Build the calculator",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorController.java",
@@ -442,14 +714,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "What is a required query parameter?",
       "links": [
-        16
+        29
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:17"
     },
     {
-      "id": 18,
+      "id": 31,
       "title": "Add the first two numbers",
       "phase": "Build the calculator",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorController.java",
@@ -466,14 +739,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "What does the + operator do with two double values?",
       "links": [
-        17
+        30
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:18"
     },
     {
-      "id": 19,
+      "id": 32,
       "title": "Accept the operation name",
       "phase": "Build the calculator",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorController.java",
@@ -490,14 +764,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "Why pass the operation as a query parameter?",
       "links": [
-        18
+        31
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:19"
     },
     {
-      "id": 20,
+      "id": 33,
       "title": "Prepare helpful HTTP errors",
       "phase": "Build the calculator",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorController.java",
@@ -518,14 +793,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "What is HTTP status 400?",
       "links": [
-        19
+        32
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:20"
     },
     {
-      "id": 21,
+      "id": 34,
       "title": "Choose the operation with switch",
       "phase": "Build the calculator",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorController.java",
@@ -542,14 +818,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "What is a switch expression in Java?",
       "links": [
-        20
+        33
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:21"
     },
     {
-      "id": 22,
+      "id": 35,
       "title": "Add the subtraction operation",
       "phase": "Build the calculator",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorController.java",
@@ -566,14 +843,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "Why does operand order matter in subtraction?",
       "links": [
-        21
+        34
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:22"
     },
     {
-      "id": 23,
+      "id": 36,
       "title": "Add the multiplication operation",
       "phase": "Build the calculator",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorController.java",
@@ -590,14 +868,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "Which Java operator multiplies two numbers?",
       "links": [
-        22
+        35
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:23"
     },
     {
-      "id": 24,
+      "id": 37,
       "title": "Create a division helper",
       "phase": "Build the calculator",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorController.java",
@@ -614,14 +893,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "Why use a private helper method?",
       "links": [
-        23
+        36
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:24"
     },
     {
-      "id": 25,
+      "id": 38,
       "title": "Reject division by zero",
       "phase": "Build the calculator",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorController.java",
@@ -638,14 +918,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "Why must a calculator check for division by zero?",
       "links": [
-        24
+        37
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:25"
     },
     {
-      "id": 26,
+      "id": 39,
       "title": "Connect division to the switch",
       "phase": "Build the calculator",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorController.java",
@@ -662,14 +943,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "How does a method call help reuse code?",
       "links": [
-        25
+        38
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:26"
     },
     {
-      "id": 27,
+      "id": 40,
       "title": "Validate the numeric inputs",
       "phase": "Build the calculator",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorController.java",
@@ -686,14 +968,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "What does Double.isFinite check?",
       "links": [
-        26
+        39
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:27"
     },
     {
-      "id": 28,
+      "id": 41,
       "title": "Store the calculated result",
       "phase": "Build the calculator",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorController.java",
@@ -710,14 +993,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "Why store a result in a variable before returning it?",
       "links": [
-        27
+        40
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:28"
     },
     {
-      "id": 29,
+      "id": 42,
       "title": "Validate and return the final result",
       "phase": "Build the calculator",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorController.java",
@@ -734,14 +1018,55 @@ globalThis.MINI_PROJECT={
       ],
       "check": "Can finite double inputs produce infinity?",
       "links": [
-        28
+        41
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:29"
     },
     {
-      "id": 30,
+      "id": 43,
+      "title": "Create resource folder",
+      "phase": "Configure and run",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "Create resource folder",
+      "mentor": [
+        "The application settings belongs inside the Maven folder tree. Create src/main/resources now, including missing parent directories, so the next file has the correct location."
+      ],
+      "check": "What does mkdir -p do for application.properties?",
+      "links": [
+        42
+      ],
+      "command": "mkdir -p src/main/resources",
+      "output": "Expected: no output; the entire folder path exists.",
+      "focus": null,
+      "eventId": "terminal:14"
+    },
+    {
+      "id": 44,
+      "title": "Create empty application.properties",
+      "phase": "Configure and run",
+      "path": "src/main/resources/application.properties",
+      "snapshot": "",
+      "highlight": [],
+      "goal": "Create empty application.properties",
+      "mentor": [
+        "We have the correct parent directory ready for application.properties. Create the empty file from the terminal, then save the source in the editor when its code step arrives."
+      ],
+      "check": "What does touch do for application.properties?",
+      "links": [
+        43
+      ],
+      "command": "touch src/main/resources/application.properties",
+      "output": "Expected: an empty application.properties file is created in the project.",
+      "focus": null,
+      "eventId": "file:src/main/resources/application.properties"
+    },
+    {
+      "id": 45,
       "title": "Name the calculator application",
       "phase": "Configure and run",
       "path": "src/main/resources/application.properties",
@@ -758,14 +1083,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "What is a Spring Boot application property?",
       "links": [
-        29
+        42
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:30"
     },
     {
-      "id": 31,
+      "id": 46,
       "title": "Choose local port 8081",
       "phase": "Configure and run",
       "path": "src/main/resources/application.properties",
@@ -782,14 +1108,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "Can two applications listen on the same port at the same time?",
       "links": [
-        30
+        45
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:31"
     },
     {
-      "id": 32,
+      "id": 47,
       "title": "Start the calculator server",
       "phase": "Configure and run",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorApplication.java",
@@ -810,14 +1137,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "Where should you run mvn spring-boot:run?",
       "links": [
-        12
+        24
       ],
       "command": "mvn spring-boot:run",
-      "output": "Expected: Spring Boot starts CalculatorApplication.\nEmbedded Tomcat listens on port 8081.\nServer stays running.",
-      "focus": 12
+      "output": "Expected: Spring Boot starts CalculatorApplication.\nEmbedded Tomcat listens on port 8081.\nServer stays running.\nUse a second terminal for requests. Press Ctrl+C in the server terminal when finished.",
+      "focus": 24,
+      "eventId": "step:32"
     },
     {
-      "id": 33,
+      "id": 48,
       "title": "Test addition",
       "phase": "Configure and run",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorController.java",
@@ -834,14 +1162,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "What does a successful numeric API response contain?",
       "links": [
-        21
+        34
       ],
       "command": "curl -sS -w '\\nHTTP %{http_code}\\n' 'http://localhost:8081/calculate?operation=add&a=8&b=2'",
       "output": "10.0\nHTTP 200",
-      "focus": 21
+      "focus": 34,
+      "eventId": "step:33"
     },
     {
-      "id": 34,
+      "id": 49,
       "title": "Test subtraction",
       "phase": "Configure and run",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorController.java",
@@ -858,14 +1187,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "How does a server distinguish two requests to the same path?",
       "links": [
-        22
+        35
       ],
       "command": "curl -sS -w '\\nHTTP %{http_code}\\n' 'http://localhost:8081/calculate?operation=subtract&a=8&b=2'",
       "output": "6.0\nHTTP 200",
-      "focus": 22
+      "focus": 35,
+      "eventId": "step:34"
     },
     {
-      "id": 35,
+      "id": 50,
       "title": "Test multiplication",
       "phase": "Configure and run",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorController.java",
@@ -882,14 +1212,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "Why should a test use distinguishable expected outputs?",
       "links": [
-        23
+        36
       ],
       "command": "curl -sS -w '\\nHTTP %{http_code}\\n' 'http://localhost:8081/calculate?operation=multiply&a=8&b=2'",
       "output": "16.0\nHTTP 200",
-      "focus": 23
+      "focus": 36,
+      "eventId": "step:35"
     },
     {
-      "id": 36,
+      "id": 51,
       "title": "Test decimal division",
       "phase": "Configure and run",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorController.java",
@@ -906,14 +1237,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "Why does 7 divided by 2 return 3.5 here?",
       "links": [
-        26
+        39
       ],
       "command": "curl -sS -w '\\nHTTP %{http_code}\\n' 'http://localhost:8081/calculate?operation=divide&a=7&b=2'",
       "output": "3.5\nHTTP 200",
-      "focus": 26
+      "focus": 39,
+      "eventId": "step:36"
     },
     {
-      "id": 37,
+      "id": 52,
       "title": "Check a rejected calculation",
       "phase": "Configure and run",
       "path": "src/main/java/com/gradstudio/calculator/CalculatorController.java",
@@ -930,15 +1262,56 @@ globalThis.MINI_PROJECT={
       ],
       "check": "What is the difference between HTTP 200 and 400?",
       "links": [
-        25
+        38
       ],
       "command": "curl -sS -o /dev/null -w 'HTTP %{http_code}\\n' 'http://localhost:8081/calculate?operation=divide&a=7&b=0'",
       "output": "HTTP 400",
-      "focus": 25
+      "focus": 38,
+      "eventId": "step:37"
     },
     {
-      "id": 38,
-      "title": "Create the calculator test file",
+      "id": 53,
+      "title": "Create Java test folders",
+      "phase": "Verify the calculator",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "Create Java test folders",
+      "mentor": [
+        "The test source belongs inside the Maven folder tree. Create src/test/java/com/gradstudio/calculator now, including missing parent directories, so the next file has the correct location."
+      ],
+      "check": "What does mkdir -p do for CalculatorControllerTest.java?",
+      "links": [
+        52
+      ],
+      "command": "mkdir -p src/test/java/com/gradstudio/calculator",
+      "output": "Expected: no output; the entire folder path exists.",
+      "focus": null,
+      "eventId": "terminal:16"
+    },
+    {
+      "id": 54,
+      "title": "Create empty CalculatorControllerTest.java",
+      "phase": "Verify the calculator",
+      "path": "src/test/java/com/gradstudio/calculator/CalculatorControllerTest.java",
+      "snapshot": "",
+      "highlight": [],
+      "goal": "Create empty CalculatorControllerTest.java",
+      "mentor": [
+        "We have the correct parent directory ready for CalculatorControllerTest.java. Create the empty file from the terminal, then save the source in the editor when its code step arrives."
+      ],
+      "check": "What does touch do for CalculatorControllerTest.java?",
+      "links": [
+        53
+      ],
+      "command": "touch src/test/java/com/gradstudio/calculator/CalculatorControllerTest.java",
+      "output": "Expected: an empty CalculatorControllerTest.java file is created in the project.",
+      "focus": null,
+      "eventId": "file:src/test/java/com/gradstudio/calculator/CalculatorControllerTest.java"
+    },
+    {
+      "id": 55,
+      "title": "Write the package declaration in CalculatorControllerTest.java",
       "phase": "Verify the calculator",
       "path": "src/test/java/com/gradstudio/calculator/CalculatorControllerTest.java",
       "snapshot": "package com.gradstudio.calculator;\n",
@@ -948,20 +1321,41 @@ globalThis.MINI_PROJECT={
           1
         ]
       ],
-      "goal": "Create the calculator test file",
+      "goal": "Write the package declaration in CalculatorControllerTest.java",
       "mentor": [
-        "Manual requests are helpful, but we need repeatable checks as the project grows. We will place the calculator tests in the test source tree within the application package."
+        "The empty CalculatorControllerTest.java file now exists in the expected folder. Add the package declaration first, so Java knows the named group this source file belongs to."
       ],
       "check": "Why use automated tests after manual API checks?",
       "links": [
-        37
+        52
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:38"
     },
     {
-      "id": 39,
+      "id": 56,
+      "title": "Inspect the Java source files",
+      "phase": "Verify the calculator",
+      "path": null,
+      "snapshot": null,
+      "highlight": [],
+      "goal": "Inspect the Java source files",
+      "mentor": [
+        "Our application and test source trees are now present. Use find to inspect every regular file beneath src, confirming the hierarchy Maven will use for its build."
+      ],
+      "check": "What does find src -type f select?",
+      "links": [
+        55
+      ],
+      "command": "find src -type f",
+      "output": "Expected file paths (order may vary):\nsrc/main/java/com/gradstudio/calculator/CalculatorApplication.java\nsrc/main/java/com/gradstudio/calculator/CalculatorController.java\nsrc/main/resources/application.properties\nsrc/test/java/com/gradstudio/calculator/CalculatorControllerTest.java",
+      "focus": null,
+      "eventId": "terminal:18"
+    },
+    {
+      "id": 57,
       "title": "Load Spring for the tests",
       "phase": "Verify the calculator",
       "path": "src/test/java/com/gradstudio/calculator/CalculatorControllerTest.java",
@@ -978,14 +1372,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "What does @SpringBootTest provide?",
       "links": [
-        38
+        55
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:39"
     },
     {
-      "id": 40,
+      "id": 58,
       "title": "Prepare the MockMvc test client",
       "phase": "Verify the calculator",
       "path": "src/test/java/com/gradstudio/calculator/CalculatorControllerTest.java",
@@ -1014,14 +1409,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "What is MockMvc useful for?",
       "links": [
-        39
+        57
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:40"
     },
     {
-      "id": 41,
+      "id": 59,
       "title": "Import the test assertions",
       "phase": "Verify the calculator",
       "path": "src/test/java/com/gradstudio/calculator/CalculatorControllerTest.java",
@@ -1042,14 +1438,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "What is an assertion in a test?",
       "links": [
-        40
+        58
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:41"
     },
     {
-      "id": 42,
+      "id": 60,
       "title": "Verify addition automatically",
       "phase": "Verify the calculator",
       "path": "src/test/java/com/gradstudio/calculator/CalculatorControllerTest.java",
@@ -1066,14 +1463,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "What does status().isOk() check?",
       "links": [
-        41
+        59
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:42"
     },
     {
-      "id": 43,
+      "id": 61,
       "title": "Verify subtraction automatically",
       "phase": "Verify the calculator",
       "path": "src/test/java/com/gradstudio/calculator/CalculatorControllerTest.java",
@@ -1090,14 +1488,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "Why test subtraction separately from addition?",
       "links": [
-        42
+        60
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:43"
     },
     {
-      "id": 44,
+      "id": 62,
       "title": "Verify multiplication automatically",
       "phase": "Verify the calculator",
       "path": "src/test/java/com/gradstudio/calculator/CalculatorControllerTest.java",
@@ -1114,14 +1513,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "What is a regression test?",
       "links": [
-        43
+        61
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:44"
     },
     {
-      "id": 45,
+      "id": 63,
       "title": "Verify decimal division",
       "phase": "Verify the calculator",
       "path": "src/test/java/com/gradstudio/calculator/CalculatorControllerTest.java",
@@ -1138,14 +1538,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "Why test a fractional division result?",
       "links": [
-        44
+        62
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:45"
     },
     {
-      "id": 46,
+      "id": 64,
       "title": "Verify division-by-zero rejection",
       "phase": "Verify the calculator",
       "path": "src/test/java/com/gradstudio/calculator/CalculatorControllerTest.java",
@@ -1162,14 +1563,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "What is a negative test case?",
       "links": [
-        45
+        63
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:46"
     },
     {
-      "id": 47,
+      "id": 65,
       "title": "Verify unknown-operation rejection",
       "phase": "Verify the calculator",
       "path": "src/test/java/com/gradstudio/calculator/CalculatorControllerTest.java",
@@ -1186,14 +1588,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "Why is a default switch case important?",
       "links": [
-        46
+        64
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:47"
     },
     {
-      "id": 48,
+      "id": 66,
       "title": "Verify nonnumeric input rejection",
       "phase": "Verify the calculator",
       "path": "src/test/java/com/gradstudio/calculator/CalculatorControllerTest.java",
@@ -1210,14 +1613,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "What happens when Spring cannot convert a query parameter to double?",
       "links": [
-        47
+        65
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:48"
     },
     {
-      "id": 49,
+      "id": 67,
       "title": "Verify missing parameter rejection",
       "phase": "Verify the calculator",
       "path": "src/test/java/com/gradstudio/calculator/CalculatorControllerTest.java",
@@ -1234,14 +1638,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "What happens if a required @RequestParam is missing?",
       "links": [
-        48
+        66
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:49"
     },
     {
-      "id": 50,
+      "id": 68,
       "title": "Verify nonfinite input rejection",
       "phase": "Verify the calculator",
       "path": "src/test/java/com/gradstudio/calculator/CalculatorControllerTest.java",
@@ -1258,14 +1663,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "What does NaN stand for?",
       "links": [
-        49
+        67
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:50"
     },
     {
-      "id": 51,
+      "id": 69,
       "title": "Verify out-of-range results",
       "phase": "Verify the calculator",
       "path": "src/test/java/com/gradstudio/calculator/CalculatorControllerTest.java",
@@ -1282,14 +1688,15 @@ globalThis.MINI_PROJECT={
       ],
       "check": "What is floating-point overflow?",
       "links": [
-        50
+        68
       ],
       "command": null,
       "output": null,
-      "focus": null
+      "focus": null,
+      "eventId": "step:51"
     },
     {
-      "id": 52,
+      "id": 70,
       "title": "Run the complete calculator tests",
       "phase": "Verify the calculator",
       "path": "src/test/java/com/gradstudio/calculator/CalculatorControllerTest.java",
@@ -1306,11 +1713,12 @@ globalThis.MINI_PROJECT={
       ],
       "check": "Why run the complete test suite before finishing?",
       "links": [
-        51
+        69
       ],
       "command": "mvn test",
       "output": "Expected: Tests run: 10, Failures: 0, Errors: 0\nBUILD SUCCESS",
-      "focus": 51
+      "focus": 69,
+      "eventId": "step:52"
     }
   ],
   "intro": {
@@ -1372,6 +1780,11 @@ globalThis.MINI_PROJECT={
           "Infrastructure",
           "Local only · port 8081",
           "No cloud, external API, or database."
+        ],
+        [
+          "Terminal",
+          "Bash / Git Bash",
+          "Learn pwd, mkdir, cd, touch, ls, cat and find."
         ]
       ],
       "flow": [
@@ -1404,8 +1817,9 @@ globalThis.MINI_PROJECT={
           "body": "3.5"
         }
       ],
-      "prerequisites": "Familiarity with the first Hello REST API mini-project helps but is not required. Follow setup, develop calculations and validation, run local requests, then verify tests. For live practice, use Java 17+ and Maven. Values use Java double, not exact financial decimal arithmetic.",
+      "prerequisites": "Familiarity with the first Hello REST API mini-project helps but is not required. Follow setup, develop calculations and validation, run local requests, then verify tests. For live practice, use Java 17+ and Maven. Values use Java double, not exact financial decimal arithmetic. For terminal steps, use Bash (Git Bash on Windows, macOS or Linux). Start in a fresh directory; VS Code command-line launcher is optional. Save each code edit before reading or running the file.",
       "roadmap": [
+        "Practice terminal navigation, create directories and files, and verify the tools",
         "Configure Maven and the Spring Boot entry point",
         "Build and validate calculator operations",
         "Run local requests, verify responses and errors",
@@ -1432,7 +1846,7 @@ globalThis.MINI_PROJECT={
     }
   },
   "result": {
-    "id": 53,
+    "id": 71,
     "title": "Your finished calculator in action",
     "description": "You built a single endpoint that handles four arithmetic operations and rejects invalid requests. Compare the expected responses to see exactly what the finished backend delivers.",
     "examples": [
@@ -1442,7 +1856,7 @@ globalThis.MINI_PROJECT={
         "method": "GET",
         "status": "200 OK",
         "body": "10.0",
-        "step": 33
+        "step": 48
       },
       {
         "title": "Subtraction",
@@ -1450,7 +1864,7 @@ globalThis.MINI_PROJECT={
         "method": "GET",
         "status": "200 OK",
         "body": "6.0",
-        "step": 34
+        "step": 49
       },
       {
         "title": "Multiplication",
@@ -1458,7 +1872,7 @@ globalThis.MINI_PROJECT={
         "method": "GET",
         "status": "200 OK",
         "body": "16.0",
-        "step": 35
+        "step": 50
       },
       {
         "title": "Decimal division",
@@ -1466,7 +1880,7 @@ globalThis.MINI_PROJECT={
         "method": "GET",
         "status": "200 OK",
         "body": "3.5",
-        "step": 36
+        "step": 51
       },
       {
         "title": "Division by zero",
@@ -1475,7 +1889,7 @@ globalThis.MINI_PROJECT={
         "status": "400 Bad Request",
         "body": "HTTP 400",
         "bodyLabel": "Status output (body omitted)",
-        "step": 37
+        "step": 52
       }
     ],
     "tests": {
@@ -1484,74 +1898,79 @@ globalThis.MINI_PROJECT={
       "failures": 0,
       "errors": 0,
       "result": "BUILD SUCCESS",
-      "step": 52
+      "step": 70
     },
     "note": "These are the expected API responses and test output from the replay. Run the Java project locally to reproduce them. This page is not a live calculator server."
   },
   "review": {
-    "id": 54,
+    "id": 72,
     "title": "Learning and confidence checklist",
     "description": "Check the skills you feel you can explain or reproduce without help. Revisit unchecked topics using the review links.",
     "items": [
       {
+        "id": "terminal-basics",
+        "label": "I can locate my working directory, create project folders and files, and verify them from a terminal.",
+        "step": 2
+      },
+      {
         "id": "structure",
         "label": "I can explain Maven dependencies and the Spring Boot application entry point.",
-        "step": 1
+        "step": 10
       },
       {
         "id": "controller",
         "label": "I can create a REST controller with a GET endpoint.",
-        "step": 14
+        "step": 27
       },
       {
         "id": "params",
         "label": "I can accept named query parameters and two numeric inputs.",
-        "step": 17
+        "step": 30
       },
       {
         "id": "double",
         "label": "I can explain why double supports fractional calculations.",
-        "step": 15
+        "step": 28
       },
       {
         "id": "switch",
         "label": "I can use a switch expression to select an operation.",
-        "step": 21
+        "step": 34
       },
       {
         "id": "arithmetic",
         "label": "I can add, subtract, multiply and divide two numbers.",
-        "step": 22
+        "step": 35
       },
       {
         "id": "zero",
         "label": "I can prevent division by zero using an if condition.",
-        "step": 25
+        "step": 38
       },
       {
         "id": "errors",
         "label": "I can reject unsupported operations using HTTP 400.",
-        "step": 20
+        "step": 33
       },
       {
         "id": "finite",
         "label": "I can explain why nonfinite inputs and results need validation.",
-        "step": 27
+        "step": 40
       },
       {
         "id": "local",
         "label": "I can launch the calculator on port 8081 and send an HTTP request.",
-        "step": 32
+        "step": 47
       },
       {
         "id": "testing",
         "label": "I can use MockMvc to test API success and error responses.",
-        "step": 40
+        "step": 58
       },
       {
         "id": "suite",
         "label": "I can run Maven tests and interpret the passing test summary.",
-        "step": 52
+        "step": 70
       }
     ]
   }

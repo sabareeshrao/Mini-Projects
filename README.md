@@ -3,8 +3,9 @@ Beginner-first backend projects with the GradStudio original black/orange code r
 
 | Project | Stack | Replay | Source |
 |---|---|---|---|
-| Hello REST API | Java 17, Spring Boot, Maven, JUnit | [Introduction + 32 steps](https://sabareeshrao.github.io/Mini-Projects/hello-rest-api/#step=0) | [Runnable source](hello-rest-api/project/) |
-| Calculator REST API | Java 17, Spring Boot, Maven, JUnit | [Introduction + 54 steps](https://sabareeshrao.github.io/Mini-Projects/calculator-api/#step=0) | [Runnable source](calculator-api/project/) |
+| Hello REST API | Java 17, Spring Boot, Maven, JUnit | [Introduction + 50 steps](https://sabareeshrao.github.io/Mini-Projects/hello-rest-api/#step=0) | [Runnable source](hello-rest-api/project/) |
+| Calculator REST API | Java 17, Spring Boot, Maven, JUnit | [Introduction + 72 steps](https://sabareeshrao.github.io/Mini-Projects/calculator-api/#step=0) | [Runnable source](calculator-api/project/) |
+| Task Manager REST API | Java 17, Spring Boot, Maven, JUnit | [Introduction + 83 steps](https://sabareeshrao.github.io/Mini-Projects/task-manager-api/#step=0) | [Runnable source](task-manager-api/project/) |
 
 Start from the [project catalog](https://sabareeshrao.github.io/Mini-Projects/). The browser is a static guided replay; terminal transcripts are expected demonstrations, not executed commands. Java tests and actual HTTP smoke checks are configured in the verify workflow.
 
@@ -12,6 +13,7 @@ Start from the [project catalog](https://sabareeshrao.github.io/Mini-Projects/).
 - `assets/`: reusable black/orange replay shell, controls, hierarchy, terminal and coordinate map.
 - `hello-rest-api/`: lesson data, simulator page and actual Maven source project.
 - `calculator-api/`: four-operation calculator lesson and runnable Maven project.
+- `task-manager-api/`: CRUD task manager lesson, in-memory storage and runnable Maven project.
 - `tests/`: replay integrity checking.
 - `.github/workflows/`: Java verification and Pages deployment.
 

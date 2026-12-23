@@ -33,14 +33,22 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!legendPanel.hidden
 
 
 
-const blocks=[],byPath=new Map(),replay=[],firstFileStep=new Map(),oldReplayEvents=[];
+const blocks=[],byPath=new Map(),replay=[],firstFileStep=new Map(),firstFolderStep=new Map(),oldReplayEvents=[];
 for(const path of paths){
  const bs=manifest[path].blocks.map(raw=>({...raw,path,id:raw.id||path+'#L'+raw.start+'-L'+raw.end,number:0,commentOrigin:'Code-derived explanation'}));
  blocks.push(...bs);byPath.set(path,bs);oldReplayEvents.push('file:'+path,...bs.map(b=>b.id))
 }
 const blockLookup=new Map(blocks.map(b=>[b.id,b])),replayPhases=data.phases,plannedIds=replayPhases.flatMap(p=>p.ids),eventNumbers=new Map();
 if(plannedIds.length!==blocks.length||new Set(plannedIds).size!==blocks.length)throw Error('Invalid replay plan');
+let rootFirstStep=0;
 for(const raw of data.events){
+ const nextNumber=replay.length+1;
+ if(raw.root)rootFirstStep=nextNumber;
+ if(raw.folder){const pieces=raw.folder.split('/');for(let i=1;i<=pieces.length;i++){const folder=pieces.slice(0,i).join('/')+'/';if(!firstFolderStep.has(folder))firstFolderStep.set(folder,nextNumber)}}
+ if(raw.kind==='setup'||raw.kind==='file'){
+  if(raw.kind==='file'){if(!byPath.has(raw.path))throw Error('Unknown creation path '+raw.path);if(firstFileStep.has(raw.path))throw Error('Duplicate file creation '+raw.path);firstFileStep.set(raw.path,nextNumber);eventNumbers.set('file:'+raw.path,nextNumber)}
+  eventNumbers.set(raw.id,nextNumber);replay.push({...raw,block:null});continue
+ }
  if(raw.kind==='review'||raw.kind==='result'){eventNumbers.set(raw.id,replay.length+1);replay.push({...raw,block:null});continue}
  const b=blockLookup.get(raw.blockId);if(!b)throw Error('Unknown replay block '+raw.blockId);
  if(!firstFileStep.has(raw.path)){firstFileStep.set(raw.path,replay.length+1);eventNumbers.set('file:'+raw.path,replay.length+1)}
@@ -73,7 +81,7 @@ function highlightPython(s,path=''){let triple=null;return String(s).split('\n')
  if((m=rest.match(/^\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/))){add(m[0],'number');continue}
  if((m=rest.match(/^[A-Za-z_]\w*/))){const v=m[0];add(v,pyKeywords.has(v)?'keyword':/^\s*\(/.test(rest.slice(v.length))?'function':'');continue}add(rest[0])}return out})}
 
-const jsKeywords=new Set('package public private protected boolean int long double float char byte short throws final abstract interface implements synchronized native transient enum instanceof async await break case catch class const continue debugger default delete do else export extends false finally for from function get if import in instanceof let new null of return set static super switch this throw true try typeof undefined var void while with yield'.split(' '));
+const jsKeywords=new Set('package public private protected boolean int long double float char byte short throws final abstract interface implements synchronized native transient enum record instanceof async await break case catch class const continue debugger default delete do else export extends false finally for from function get if import in instanceof let new null of return set static super switch this throw true try typeof undefined var void while with yield'.split(' '));
 function highlight(s,path=''){
  if(path.endsWith('.py'))return highlightPython(s,path);
  if(path.endsWith('.xml'))return String(s).split('\n').map(line=>{const tokens=line.split(/(<[^>]*>)/g);return tokens.map((part,i)=>i%2?'<span class="keyword">'+esc(part).replace(/&quot;[^&]*&quot;/g,m=>'<span class="string">'+m+'</span>')+'</span>':esc(part)).join('')});
@@ -259,12 +267,12 @@ function sourceIndentWidths(source,path){
  return {widths,unit};
 }
 function renderEditor(){
- if(!activePath){const review=replay[step-1]?.kind==='review',result=replay[step-1]?.kind==='result';if(step===0)window.renderMiniIntroduction(editor);else if(review)window.renderMiniReview(editor);else if(result)window.renderMiniResult(editor);else editor.innerHTML='<div class="empty">Select a coordinate or open a file.</div>';$('editorPath').textContent=step===0?'Introduction':review?'Learning and confidence checklist':result?'Final project output':'';$('editorPath').title='';$('copyBlock').disabled=true;$('copyFile').disabled=true;lastRendered=null;editorLines=[];positionInlineCopy();return}
+ if(!activePath){const review=replay[step-1]?.kind==='review',result=replay[step-1]?.kind==='result';if(step===0)window.renderMiniIntroduction(editor);else if(review)window.renderMiniReview(editor);else if(result)window.renderMiniResult(editor);else if(replay[step-1]?.kind==='setup')editor.innerHTML='<div class="empty"><strong>'+esc(replay[step-1].title)+'</strong><span>Follow the command in the terminal below.</span></div>';else editor.innerHTML='<div class="empty">Select a coordinate or open a file.</div>';$('editorPath').textContent=step===0?'Introduction':review?'Learning and confidence checklist':result?'Final project output':replay[step-1]?.kind==='setup'?'Terminal · '+replay[step-1].title:'';$('editorPath').title='';$('copyBlock').disabled=true;$('copyFile').disabled=true;lastRendered=null;editorLines=[];positionInlineCopy();return}
  const preview=selected?.path===activePath&&selected.number>step?selected:null,shownAt=preview?preview.number:inspecting&&selected?selected.number:step,displaySource=buildStepwise?snapshotAt(activePath,shownAt):sources[activePath],mask=editorLineMask(activePath,shownAt,preview),renderKey=activePath+'\0'+displaySource;
  const builtCount=(byPath.get(activePath)||[]).filter(b=>b.number<=step).length,totalCount=(byPath.get(activePath)||[]).length;
  $('editorPath').textContent=activePath+(inspecting?' · Read only':'')+(buildStepwise?' · '+builtCount+'/'+totalCount+' blocks built'+(preview?' · Future preview':''):'');
  $('editorPath').title=activePath+(buildStepwise?' — Actual source as written at this step. Future previews are read-only.':' — Full original source');
- if(!selected&&isEmptyIntroducedFile(activePath)){if(lastRendered!==null||!editor.querySelector('.fileCreatedEmpty')){editor.innerHTML='<div class="empty fileCreatedEmpty"><strong>New file created</strong><span class="newFileName">'+esc(base(activePath))+'</span><span>0 code blocks — press Next to add the first block.</span></div>';editorLines=[];lastRendered=null;editor.scrollTop=0;editor.scrollLeft=0}$('copyFile').disabled=true;$('copyBlock').disabled=true;positionInlineCopy();return}
+ if(!selected&&isEmptyIntroducedFile(activePath)){if(lastRendered!==null||!editor.querySelector('.fileCreatedEmpty')){editor.innerHTML='<div class="empty fileCreatedEmpty"><strong>New file created</strong><span class="newFileName">'+esc(base(activePath))+'</span><span>0 code blocks — continue to the first code edit.</span></div>';editorLines=[];lastRendered=null;editor.scrollTop=0;editor.scrollLeft=0}$('copyFile').disabled=true;$('copyBlock').disabled=true;positionInlineCopy();return}
  $('copyFile').disabled=buildStepwise&&!mask.includes(1);$('copyBlock').disabled=!selected||selected.path!==activePath;
  if(lastRendered!==renderKey){const lines=highlight(displaySource,activePath),indent=sourceIndentWidths(displaySource,activePath);editor.innerHTML=lines.map((line,i)=>'<div class="line" data-line="'+(i+1)+'"><span class="gutter">'+(i+1)+'</span><span class="source" style="--indent-width:'+indent.widths[i]+'ch;--indent-step:'+indent.unit+'ch">'+(line||' ')+'</span></div>').join('');editorLines=[...editor.querySelectorAll('.line')];lastRendered=renderKey;editor.scrollTop=0;for(const line of editorLines)line.addEventListener('click',()=>{if(line.hidden)return;const n=Number(line.dataset.line),b=(byPath.get(activePath)||[]).filter(x=>x.number<=shownAt).findLast(x=>x.highlight.some(([a,z])=>a<=n&&z>=n));if(b)choose(b,false)})}
  for(const line of editorLines){const n=Number(line.dataset.line),hide=buildStepwise&&!mask[n-1],isSelected=!!selected&&selected.path===activePath&&selected.highlight.some(([a,z])=>n>=a&&n<=z)&&(buildStepwise||snapshotAt(activePath,selected.number)===sources[activePath]);if(line.hidden!==hide)line.hidden=hide;line.classList.toggle('selected',isSelected);line.classList.toggle('futureLine',isSelected&&selected.number>step)}
@@ -316,10 +324,11 @@ projectRoot=document.createElement('details');projectRoot.className='projectRoot
 const rootBody=childrenHost(0);projectRoot.append(folderSummary(projectId,0,true),rootBody);fileList.append(projectRoot);walk(tree,rootBody,1);
 const root=projectRoot;root.addEventListener('toggle',()=>{if(projectRoot!==root)return;if(root.open)expandedFolders.delete(ROOT_COLLAPSED);else expandedFolders.add(ROOT_COLLAPSED);scheduleViewSave()});
 fileList.scrollTop=top;fileList.scrollLeft=left}
-const visibleFolders=new Set();let introduced=0,shown=0;
+const visibleFolders=new Set();const currentFolder=replay[step-1]?.folder;for(const [prefix,at] of firstFolderStep){if(at<=step&&(!q||prefix.toLowerCase().includes(q)))visibleFolders.add(prefix)}let introduced=0,shown=0;
 for(const [path,row] of treeRows){const built=firstFileStep.get(path)<=step,isPreview=!built&&path===activePath,show=(built||isPreview)&&(!q||path.toLowerCase().includes(q)||path===activePath);if(built)introduced++;if(row.hidden===show)row.hidden=!show;row.classList.toggle('futureFile',isPreview);const label=row.querySelector('.fileLabel');if(label){const text=base(path)+(isPreview?' [future]':'');if(label.textContent!==text)label.textContent=text}if(show){shown++;const parts=path.split('/');for(let i=1;i<parts.length;i++)visibleFolders.add(parts.slice(0,i).join('/')+'/')}}
 updateFileDomainRuns();
-for(const [prefix,d] of treeFolders){const show=visibleFolders.has(prefix);if(d.hidden===show)d.hidden=!show;if(show&&q&&!d.open)d.open=true}
+for(const [prefix,d] of treeFolders){const show=visibleFolders.has(prefix);if(d.hidden===show)d.hidden=!show;if(show&&(q||currentFolder&&(currentFolder+'/').startsWith(prefix))&&!d.open)d.open=true}
+if(projectRoot)projectRoot.hidden=step<rootFirstStep;
 $('fileProgress').textContent=introduced+' / '+paths.length+' files introduced';$('fileEmpty').hidden=shown!==0;$('fileEmpty').textContent=q?'No introduced files match your search.':'Files appear at their dedicated creation step.';
 if(restoreFolders){if(projectRoot)projectRoot.open=!!q||!expandedFolders.has(ROOT_COLLAPSED);for(const [prefix,d] of treeFolders)d.open=!!q||(!expandedFolders.has('!'+prefix)&&(prefix.split('/').filter(Boolean).length<=2||expandedFolders.has(prefix)||!!activePath&&activePath.startsWith(prefix)))}
 if(projectRoot&&(q||(changed&&!restoreFolders&&activePath))&&!projectRoot.open)projectRoot.open=true;
@@ -369,7 +378,7 @@ function updateDomainChip(){
  if(chip.textContent!==label){chip.textContent=label;chip.title=label;chip.style.setProperty('--domain-chip-color',color);chip.style.setProperty('--domain-chip-border',color+'70');chip.style.setProperty('--domain-chip-bg',color+'12')}
  chip.hidden=false;
 }
-function refresh(record=true){$('stepNo').value=step;$('stepNo').title=step?domainTitle(replay[step-1].phase):'Introduction';$('total').textContent='/ '+replay.length;$('prev').disabled=step===0;$('next').disabled=step===replay.length;$('status').textContent=blocks.filter(b=>b.number<=step).length+' / '+blocks.length+' code blocks';$('selection').textContent=selected?base(selected.path)+' · '+selected.name+' · L'+selected.start+'–'+selected.end+(selected.number>step?' [future]':''):activePath?base(activePath)+(isEmptyIntroducedFile(activePath)?' · New file created · 0 blocks':' · File selected'):replay[step-1]?.kind==='review'?'Learning and confidence checklist':replay[step-1]?.kind==='result'?'Final project output':'What we are building';$('traceClear').hidden=!trace;$('progress').style.width=(100*step/Math.max(1,replay.length))+'%';$('scopeLabel').textContent=(scope?domainTitle(scope):'All domains')+(connectionEnabled?' · Connections':'');updateDomainToggle();updateConnectionControls();updateDomainChip();updateOverviewToggle();updateOrangeControls();window.renderMiniTerminal(replay[step-1]);if(record)navigateHistory()}
+function refresh(record=true){$('stepNo').value=step;$('stepNo').title=step?domainTitle(replay[step-1].phase):'Introduction';$('total').textContent='/ '+replay.length;$('prev').disabled=step===0;$('next').disabled=step===replay.length;$('status').textContent=blocks.filter(b=>b.number<=step).length+' / '+blocks.length+' code blocks';$('selection').textContent=selected?base(selected.path)+' · '+selected.name+' · L'+selected.start+'–'+selected.end+(selected.number>step?' [future]':''):activePath?base(activePath)+(isEmptyIntroducedFile(activePath)?' · New file created · 0 blocks':' · File selected'):replay[step-1]?.kind==='review'?'Learning and confidence checklist':replay[step-1]?.kind==='result'?'Final project output':replay[step-1]?.kind==='setup'?replay[step-1].title:'What we are building';$('traceClear').hidden=!trace;$('progress').style.width=(100*step/Math.max(1,replay.length))+'%';$('scopeLabel').textContent=(scope?domainTitle(scope):'All domains')+(connectionEnabled?' · Connections':'');updateDomainToggle();updateConnectionControls();updateDomainChip();updateOverviewToggle();updateOrangeControls();window.renderMiniTerminal(replay[step-1]);if(record)navigateHistory()}
 function resize(){const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);ctx.setTransform(d,0,0,d,0,0);invalidate()}
 
 function nodeType(b){if(b.kind==='type'){const match=excerpt(b).match(/\b(class|interface|enum|record)\s+[\w$]+/);return match?match[1][0].toUpperCase()+match[1].slice(1):'Type'}return ({method:'Function / method',field:'Field',package:'Package',import:'Imports',sql:'SQL',markup:'Template',config:'Config',initializer:'Initializer',declaration:'Declaration'})[b.kind]||'Code block'}
