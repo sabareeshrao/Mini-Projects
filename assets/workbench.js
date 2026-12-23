@@ -109,10 +109,24 @@
       const end=()=>{handle.removeEventListener("pointermove",move);handle.removeEventListener("pointerup",end);handle.removeEventListener("pointercancel",end)};
       handle.addEventListener("pointermove",move);handle.addEventListener("pointerup",end);handle.addEventListener("pointercancel",end);
     });
-    handle.addEventListener("keydown",e=>{if(e.target!==handle||!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;e.preventDefault();const r=m.getBoundingClientRect(),dx=e.key==="ArrowRight"?16:e.key==="ArrowLeft"?-16:0,dy=e.key==="ArrowDown"?16:e.key==="ArrowUp"?-16:0;if(isResize){m.style.width=clamp(r.width+dx,270,innerWidth-r.left-6)+"px";m.style.height=clamp(r.height+dy,210,innerHeight-r.top-6)+"px"}else{m.style.left=(r.left+dx)+"px";m.style.top=(r.top+dy)+"px";fitMentor()}});
+    handle.addEventListener("keydown",e=>{if(e.target!==handle||!e.shiftKey||e.ctrlKey||e.metaKey||e.altKey||!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;e.preventDefault();e.stopPropagation();const r=m.getBoundingClientRect(),dx=e.key==="ArrowRight"?16:e.key==="ArrowLeft"?-16:0,dy=e.key==="ArrowDown"?16:e.key==="ArrowUp"?-16:0;if(isResize){m.style.width=clamp(r.width+dx,270,innerWidth-r.left-6)+"px";m.style.height=clamp(r.height+dy,210,innerHeight-r.top-6)+"px"}else{m.style.left=(r.left+dx)+"px";m.style.top=(r.top+dy)+"px";fitMentor()}});
   }
   motion(drag,false);motion(resize,true);window.addEventListener("resize",()=>{if(!m.hidden)fitMentor()});
   window.addEventListener("hashchange",()=>{const i=hashStep();if(i)setStep(i,false)});
-  document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!m.hidden)mentor(false);else coordinates(false);return}if(e.target.closest("input,button,textarea,[tabindex]"))return;if(e.key==="ArrowRight"){stopPlay();setStep(current+1)}if(e.key==="ArrowLeft"){stopPlay();setStep(current-1)}});
+  // Replay arrows work regardless of focus (editor, buttons, explorer, terminal or mentor).
+  // Shift+arrows on the focused mentor handles are reserved for moving/resizing.
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"){if(!m.hidden)mentor(false);else coordinates(false);return}
+    if(e.defaultPrevented||e.isComposing||e.shiftKey||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
+    // Preserve text editing in any future editable controls; the current step number
+    // and range inputs are replay controls and intentionally share the navigation shortcut.
+    const target=e.target;
+    if(target instanceof Element&&(target.isContentEditable||target.closest("textarea,select,input:not([type=number]):not([type=range]):not([type=button]):not([type=submit])")))return;
+    e.preventDefault();
+    stopPlay();
+    const nextStep=clamp(current+(e.key==="ArrowRight"?1:-1),1,n);
+    if(nextStep!==current)setStep(nextStep);
+  });
   setStep(current);
 })();
