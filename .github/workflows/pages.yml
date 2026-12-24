@@ -22,13 +22,14 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Stage static simulator
         run: |
-          mkdir -p _site/hello-rest-api _site/calculator-api _site/task-manager-api _site/contact-management-api
+          mkdir -p _site/hello-rest-api _site/calculator-api _site/task-manager-api _site/contact-management-api _site/basic-llm-application
           cp index.html _site/
           cp -r assets _site/
           cp hello-rest-api/*.html hello-rest-api/*.js _site/hello-rest-api/
           cp calculator-api/*.html calculator-api/*.js _site/calculator-api/
           cp task-manager-api/*.html task-manager-api/*.js _site/task-manager-api/
           cp contact-management-api/*.html contact-management-api/*.js _site/contact-management-api/
+          cp basic-llm-application/*.html basic-llm-application/*.js _site/basic-llm-application/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

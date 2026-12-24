@@ -7,8 +7,9 @@ Beginner-first backend projects with the GradStudio original black/orange code r
 | Calculator REST API | Java 17, Spring Boot, Maven, JUnit | [Introduction + 72 steps](https://sabareeshrao.github.io/Mini-Projects/calculator-api/#step=0) | [Runnable source](calculator-api/project/) |
 | Task Manager REST API | Java 17, Spring Boot, Maven, JUnit | [Introduction + 83 steps](https://sabareeshrao.github.io/Mini-Projects/task-manager-api/#step=0) | [Runnable source](task-manager-api/project/) |
 | Contact Management REST API | Java 17, Spring Boot, Maven, HashMap, JUnit | [Introduction + 86 steps](https://sabareeshrao.github.io/Mini-Projects/contact-management-api/#step=0) | [Runnable source](contact-management-api/project/) |
+| Basic LLM Application | Python 3.12, unittest, optional OpenAI Responses API | [Introduction + 47 steps](https://sabareeshrao.github.io/Mini-Projects/basic-llm-application/#step=0) | [Runnable source](basic-llm-application/project/) |
 
-Start from the [project catalog](https://sabareeshrao.github.io/Mini-Projects/). The browser is a static guided replay; terminal transcripts are expected demonstrations, not executed commands. Java tests and actual HTTP smoke checks are configured in the verify workflow.
+Start from the [project catalog](https://sabareeshrao.github.io/Mini-Projects/). The browser is a static guided replay; terminal transcripts are expected demonstrations, not executed commands. Java tests, HTTP smoke checks, and Python CLI tests are configured in the verify workflow.
 
 ## Build the next project (AI contributors)
 - Read [AGENTS.md](AGENTS.md) for mandatory rules and [PROJECT_CREATION_GUIDE.md](PROJECT_CREATION_GUIDE.md) for the exact implementation and release format.
@@ -20,6 +21,7 @@ Start from the [project catalog](https://sabareeshrao.github.io/Mini-Projects/).
 - `calculator-api/`: four-operation calculator lesson and runnable Maven project.
 - `task-manager-api/`: CRUD task manager lesson, in-memory storage and runnable Maven project.
 - `contact-management-api/`: contact address book, unique phone keys, HashMap CRUD and runnable Maven project.
+- `basic-llm-application/`: AI 01 prompt-to-reply lesson, offline CLI, optional live model integration and Python tests.
 - `tests/`: replay integrity checking.
 - `.github/workflows/`: Java verification and Pages deployment.
 

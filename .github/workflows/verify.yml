@@ -203,3 +203,19 @@ jobs:
           check 200 "$base"
           test "$(cat /tmp/contact-body)" = '[]'
           echo "Contact CRUD, duplicate guards, validation, and real HTTP responses verified."
+
+  basic-llm-application:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run real Python tests without external API access
+        working-directory: basic-llm-application/project
+        run: python -m unittest discover -s tests -v
+      - name: Validate replay and exercise real offline CLI
+        run: node tests/verify-basic-llm.cjs
