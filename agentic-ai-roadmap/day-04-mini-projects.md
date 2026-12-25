@@ -2,7 +2,7 @@
 
 Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 15 mini-project specifications; 0 completed, 15 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 15 mini-project specifications; 1 completed, 14 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** SQLite/Chinook or synthetic database, sqlglot, pandas/matplotlib and FastAPI; no writable production DB. Teach SQL and DataFrame foundations before generation/presentation. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -10,7 +10,7 @@ Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the
 
 | Order | Stable ID | Mini-project | Status |
 |---:|---|---|---|
-| 1 | [D04-M01](#d04-m01) | SQL Query Fundamentals with SQLite | Required pending |
+| 1 | [D04-M01](#d04-m01) | SQL Query Fundamentals with SQLite | Completed |
 | 2 | [D04-M02](#d04-m02) | Read-Only Chinook Explorer and Gold SQL Dataset | Required pending |
 | 3 | [D04-M03](#d04-m03) | Business Glossary and Metric Lookup | Required pending |
 | 4 | [D04-M04](#d04-m04) | Schema Discovery and Safe Schema Linking | Required pending |
@@ -29,12 +29,12 @@ Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the
 ## Structured data foundations
 
 <a name="d04-m01"></a>
-### D04-M01 — SQL Query Fundamentals with SQLite
+### D04-M01 — [SQL Query Fundamentals with SQLite](../ai-d04-m01-sql-query-fundamentals/) (Completed)
 
-- **Status:** Required pending.
+- **Status:** Completed — real SQLite fixture, installed CLI, 16 pytest cases, read-only write rejection, exact query rows and replay verified.
 - **Learning objective:** Learn basic SQL before any benchmark or LLM.
 - **Prerequisites and reuse:** [D01-M21](day-01-mini-projects.md#d01-m21) — Modular Python Project and Reproducible Test Environment; [D01-M22](day-01-mini-projects.md#d01-m22) — Python Typed Records and JSON Serialization.
-- **Build brief:** Build a tiny synthetic store database with three tables (customers, orders, order_items). Teach primary/foreign keys and row/column mental model, SELECT and WHERE, ORDER BY/LIMIT, NULL, explicit INNER/LEFT JOIN, GROUP BY/HAVING, SUM/COUNT, aliases and date filtering. Use parameterized inputs and read-only sample queries after setup. Start with simple SELECTs and progressively extend to a grouped two-table/three-table revenue query; show exact expected rows and explain results. No LLM or agent yet. Use the versioned Python package/test layout from D01-M21 and typed data records from D01-M22; no model is needed.
+- **Build brief:** Build a tiny synthetic store database with three tables (customers, orders, order_items). Teach primary/foreign keys and row/column mental model, SELECT and WHERE, ORDER BY/LIMIT, NULL, explicit INNER/LEFT JOIN, GROUP BY/HAVING, SUM/COUNT, aliases and date filtering. Use parameterized inputs and read-only sample queries after setup. Start with simple SELECTs and progressively extend to a grouped two-table/three-table revenue query; show exact expected rows and explain results. No LLM or agent yet. Use the versioned Python package/test layout from D01-M21 and typed data records from D01-M22; no model is needed. [Runnable source and instructions](../ai-d04-m01-sql-query-fundamentals/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d04-m01-sql-query-fundamentals/#step=0).
 - **Example input:** Synthetic customers/orders/items tables: Ada order with two priced items; empty customer.
 - **Expected output:** Exact SELECT, JOIN, GROUP BY and sum results, missing-row example.
 - **Acceptance criteria:** Test simple filters, aggregations, NULL/LEFT JOIN, parameters and deterministic expected rows; no model.

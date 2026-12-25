@@ -46,4 +46,9 @@ kept = list(history)
         model=settings.model, temperature=0,
         base_url="http://127.0.0.1:11434",
         ...
-    )</span></pre><div class="response">15 pytest checks passed · real SDK mock transport · live model pending.</div></div></article></section><footer>Browser replay is static and interactive. Run each included project in its own local language environment for live execution.</footer></main></body></html>
+    )</span></pre><div class="response">15 pytest checks passed · real SDK mock transport · live model pending.</div></div></article><article class="project"><div><div class="tag">Beginner · AI 04 · D04-M01</div><h3>SQL Query Fundamentals with SQLite</h3><p>Build three linked store tables, then use filters, joins, counts, revenue totals and bound date parameters on a real read-only SQLite connection.</p><div class="stats">Introduction + 82 guided steps · Python 3.12 · SQLite · uv · pytest</div><a class="launch" href="ai-d04-m01-sql-query-fundamentals/#step=0">Open simulator ↗</a></div><div class="preview" aria-label="Preview of revenue aggregation"><div class="preview-top">queries.py · Revenue by customer</div><pre><span class="kw">SELECT</span> c.name,
+    <span class="active">COALESCE(SUM(i.quantity * i.unit_price_cents), 0) AS revenue_cents</span>
+FROM customers AS c
+LEFT JOIN orders AS o ON c.id = o.customer_id
+LEFT JOIN order_items AS i ON o.id = i.order_id
+GROUP BY c.id, c.name ORDER BY c.id</pre><div class="response">Ada: 3800 · Ben: 900 · Cy: 0 cents · 16 pytest checks passed.</div></div></article></section><footer>Browser replay is static and interactive. Run each included project in its own local language environment for live execution.</footer></main></body></html>
