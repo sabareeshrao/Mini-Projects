@@ -1,0 +1,166 @@
+{
+  "model_id": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a:cls-l2-query-prefix-v1:nonoverlap-window480-unit-mean-v1",
+  "point_ids": [
+    "551cc261-a580-5bcd-80d3-11994a6c0ec4",
+    "89ba0f27-0469-5535-95c0-b5f3a89b2520",
+    "d52626e8-afbc-5a2e-b794-9ca9d834612f",
+    "eef1f595-eef9-5f48-ae2c-f9a926209ad0"
+  ],
+  "queries": [
+    {
+      "question": "ERR-42",
+      "lexical": [
+        {
+          "rank": 1,
+          "node_id": "06bedf9572ea99ea840d28219527e0add308a8522caccba3fededbe498c4dcda",
+          "point_id": "d52626e8-afbc-5a2e-b794-9ca9d834612f",
+          "file": "demo.pdf",
+          "page": 1,
+          "score": 0.4946836829185486
+        }
+      ],
+      "dense": [
+        {
+          "rank": 1,
+          "node_id": "06bedf9572ea99ea840d28219527e0add308a8522caccba3fededbe498c4dcda",
+          "point_id": "d52626e8-afbc-5a2e-b794-9ca9d834612f",
+          "file": "demo.pdf",
+          "page": 1,
+          "score": 0.7052044026660612
+        },
+        {
+          "rank": 2,
+          "node_id": "3faff0d58fe4aee3d299e7c2101fd98b8aa7339ba9d46c8ba0389e70a56c1f21",
+          "point_id": "89ba0f27-0469-5535-95c0-b5f3a89b2520",
+          "file": "demo.pdf",
+          "page": 2,
+          "score": 0.6512167422588538
+        },
+        {
+          "rank": 3,
+          "node_id": "5228465fde61237ee7d21fabf70d7bf319ead201cac795ed92d71f5305f91ac6",
+          "point_id": "551cc261-a580-5bcd-80d3-11994a6c0ec4",
+          "file": "demo.pdf",
+          "page": 3,
+          "score": 0.5346102400576485
+        }
+      ]
+    },
+    {
+      "question": "Northstar",
+      "lexical": [
+        {
+          "rank": 1,
+          "node_id": "3faff0d58fe4aee3d299e7c2101fd98b8aa7339ba9d46c8ba0389e70a56c1f21",
+          "point_id": "89ba0f27-0469-5535-95c0-b5f3a89b2520",
+          "file": "demo.pdf",
+          "page": 2,
+          "score": 0.28479763865470886
+        },
+        {
+          "rank": 2,
+          "node_id": "06bedf9572ea99ea840d28219527e0add308a8522caccba3fededbe498c4dcda",
+          "point_id": "d52626e8-afbc-5a2e-b794-9ca9d834612f",
+          "file": "demo.pdf",
+          "page": 1,
+          "score": 0.28479763865470886
+        }
+      ],
+      "dense": [
+        {
+          "rank": 1,
+          "node_id": "06bedf9572ea99ea840d28219527e0add308a8522caccba3fededbe498c4dcda",
+          "point_id": "d52626e8-afbc-5a2e-b794-9ca9d834612f",
+          "file": "demo.pdf",
+          "page": 1,
+          "score": 0.649212565008206
+        },
+        {
+          "rank": 2,
+          "node_id": "3faff0d58fe4aee3d299e7c2101fd98b8aa7339ba9d46c8ba0389e70a56c1f21",
+          "point_id": "89ba0f27-0469-5535-95c0-b5f3a89b2520",
+          "file": "demo.pdf",
+          "page": 2,
+          "score": 0.6131416135698056
+        },
+        {
+          "rank": 3,
+          "node_id": "5228465fde61237ee7d21fabf70d7bf319ead201cac795ed92d71f5305f91ac6",
+          "point_id": "551cc261-a580-5bcd-80d3-11994a6c0ec4",
+          "file": "demo.pdf",
+          "page": 3,
+          "score": 0.4198661328669919
+        }
+      ]
+    },
+    {
+      "question": "TLS",
+      "lexical": [
+        {
+          "rank": 1,
+          "node_id": "06bedf9572ea99ea840d28219527e0add308a8522caccba3fededbe498c4dcda",
+          "point_id": "d52626e8-afbc-5a2e-b794-9ca9d834612f",
+          "file": "demo.pdf",
+          "page": 1,
+          "score": 0.4946836829185486
+        }
+      ],
+      "dense": [
+        {
+          "rank": 1,
+          "node_id": "06bedf9572ea99ea840d28219527e0add308a8522caccba3fededbe498c4dcda",
+          "point_id": "d52626e8-afbc-5a2e-b794-9ca9d834612f",
+          "file": "demo.pdf",
+          "page": 1,
+          "score": 0.6860430247011052
+        },
+        {
+          "rank": 2,
+          "node_id": "5228465fde61237ee7d21fabf70d7bf319ead201cac795ed92d71f5305f91ac6",
+          "point_id": "551cc261-a580-5bcd-80d3-11994a6c0ec4",
+          "file": "demo.pdf",
+          "page": 3,
+          "score": 0.47591822984032844
+        },
+        {
+          "rank": 3,
+          "node_id": "3faff0d58fe4aee3d299e7c2101fd98b8aa7339ba9d46c8ba0389e70a56c1f21",
+          "point_id": "89ba0f27-0469-5535-95c0-b5f3a89b2520",
+          "file": "demo.pdf",
+          "page": 2,
+          "score": 0.4661644169985276
+        }
+      ]
+    },
+    {
+      "question": "speedy lookups",
+      "lexical": [],
+      "dense": [
+        {
+          "rank": 1,
+          "node_id": "5228465fde61237ee7d21fabf70d7bf319ead201cac795ed92d71f5305f91ac6",
+          "point_id": "551cc261-a580-5bcd-80d3-11994a6c0ec4",
+          "file": "demo.pdf",
+          "page": 3,
+          "score": 0.7034766134942695
+        },
+        {
+          "rank": 2,
+          "node_id": "3faff0d58fe4aee3d299e7c2101fd98b8aa7339ba9d46c8ba0389e70a56c1f21",
+          "point_id": "89ba0f27-0469-5535-95c0-b5f3a89b2520",
+          "file": "demo.pdf",
+          "page": 2,
+          "score": 0.540510013209327
+        },
+        {
+          "rank": 3,
+          "node_id": "06bedf9572ea99ea840d28219527e0add308a8522caccba3fededbe498c4dcda",
+          "point_id": "d52626e8-afbc-5a2e-b794-9ca9d834612f",
+          "file": "demo.pdf",
+          "page": 1,
+          "score": 0.5015064817468474
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1783 @@
+{
+  "schema": "d02-m08-v1",
+  "policy": "en-stopwords-lower-no-stem-compound-v1",
+  "fingerprint": {
+    "manifest_sha256": "ce01811938302f6ee4c4e096443dbd9c69bbe0f219db101902a545b4b3db253f",
+    "labels_sha256": "c3b5debc479df87a3673e9ca83b965aa4dfe5939c6ff3513779194fed9c55077"
+  },
+  "baseline_sha256": "4656586ad98321a74b0d26f9a743b7770f5b977fffc5c9653d6e4ed308559e1c",
+  "model_id": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a:cls-l2-query-prefix-v1:nonoverlap-window480-unit-mean-v1",
+  "page_count": 366,
+  "chunk_size": 256,
+  "target_overlap": 32,
+  "point_count": 1146,
+  "ids_sha256": "23bd3dac5dcdb6ef4fb1a285fc8e73dc0cce19f97861a4496031c8fa1a3e6f51",
+  "k": 5,
+  "query_count": 20,
+  "hit_rate_at_5": {
+    "lexical": 0.45,
+    "dense": 0.4
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "gold": {
+        "file": "nist-800-30r1.pdf",
+        "page": 32
+      },
+      "lexical_hit": true,
+      "dense_hit": true,
+      "lexical": [
+        {
+          "rank": 1,
+          "node_id": "2365963f3b4a9befb76e0d7dce88af20eac6c731246b48e7be35e0b46afd097a",
+          "point_id": "8e0b54dd-aeeb-54e4-b5d4-d36964d347ed",
+          "file": "nist-800-37r2.pdf",
+          "page": 27,
+          "score": 7.224702835083008
+        },
+        {
+          "rank": 2,
+          "node_id": "cdd2220454f054c7321d234151f497ee28c2fa64bb911b7834a9776ef101dd50",
+          "point_id": "875fb121-70e9-57f3-afc3-e9da367de89d",
+          "file": "nist-800-37r2.pdf",
+          "page": 91,
+          "score": 7.054561138153076
+        },
+        {
+          "rank": 3,
+          "node_id": "a56360d51a9d5fd1c98ffa9956b1ab80dd2e8d1fcb86c41116d31624c4836a9b",
+          "point_id": "9dd78c6f-59b4-5f51-bed9-29c25da140b1",
+          "file": "nist-800-37r2.pdf",
+          "page": 53,
+          "score": 5.690125465393066
+        },
+        {
+          "rank": 4,
+          "node_id": "b8fb6a820ab8178f26f24e416e329cf7a65e5773c2946c1d1a7049bb9dee91e1",
+          "point_id": "3763806b-c3d5-5a79-8e75-db98cac811b6",
+          "file": "nist-800-30r1.pdf",
+          "page": 32,
+          "score": 5.596302032470703
+        },
+        {
+          "rank": 5,
+          "node_id": "b832a8330234b78fc44bec055a89efce4c5a99560270e63f6c76f5c253f655ce",
+          "point_id": "e02356b2-53c8-5084-aa95-adc6e8ffb9cd",
+          "file": "nist-800-37r2.pdf",
+          "page": 61,
+          "score": 5.340343952178955
+        }
+      ],
+      "dense": [
+        {
+          "rank": 1,
+          "file": "nist-800-30r1.pdf",
+          "page": 11,
+          "node_id": "e5952895364e4ce5cce1f9d26c2848f033f288a2ea4ff4ee8d0711be28d15ad3",
+          "score": 0.8081387184364799
+        },
+        {
+          "rank": 2,
+          "file": "nist-800-30r1.pdf",
+          "page": 32,
+          "node_id": "af088fac6634d2aed483d36a75d783ea65b1c4e04bcb99b4056ed4d9e55ddd9e",
+          "score": 0.7752861373658986
+        },
+        {
+          "rank": 3,
+          "file": "nist-800-37r2.pdf",
+          "page": 90,
+          "node_id": "cd7642558663d4ebc1cfad3a02405b66652a1326cc0370e69cf5c4735da01498",
+          "score": 0.761435936644393
+        },
+        {
+          "rank": 4,
+          "file": "nist-800-30r1.pdf",
+          "page": 32,
+          "node_id": "b8fb6a820ab8178f26f24e416e329cf7a65e5773c2946c1d1a7049bb9dee91e1",
+          "score": 0.7526111329730143
+        },
+        {
+          "rank": 5,
+          "file": "nist-800-37r2.pdf",
+          "page": 61,
+          "node_id": "b832a8330234b78fc44bec055a89efce4c5a99560270e63f6c76f5c253f655ce",
+          "score": 0.7479500926204751
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "gold": {
+        "file": "nist-800-30r1.pdf",
+        "page": 33
+      },
+      "lexical_hit": false,
+      "dense_hit": false,
+      "lexical": [
+        {
+          "rank": 1,
+          "node_id": "a243e2e441255ae0b18717fcc18377e97f94db2e429c98170e1dab8e52b48a82",
+          "point_id": "f6e38198-bf8c-5053-bdbd-4daabbef1c52",
+          "file": "nist-800-37r2.pdf",
+          "page": 47,
+          "score": 3.9463987350463867
+        },
+        {
+          "rank": 2,
+          "node_id": "96ea32236391803759045a01078604d77a6822070345ccd8b8349893b25ef659",
+          "point_id": "737d2b38-89ef-50cd-9ff7-5cb65e1c4746",
+          "file": "nist-800-37r2.pdf",
+          "page": 8,
+          "score": 3.872396945953369
+        },
+        {
+          "rank": 3,
+          "node_id": "11bd77adc2e373e4724acbb083660b907a30a5eec1066932b4ff01b5c8b3a579",
+          "point_id": "1513bcc2-cb48-5b2b-b44b-165f0af0ea9b",
+          "file": "nist-800-37r2.pdf",
+          "page": 93,
+          "score": 3.7904510498046875
+        },
+        {
+          "rank": 4,
+          "node_id": "af5fafad47005f6e42c4732f23fc2295494f539d09bb718a2f8b6b2f64c4957e",
+          "point_id": "342bc299-2d1e-5be8-b687-d61293c287ab",
+          "file": "nist-800-37r2.pdf",
+          "page": 96,
+          "score": 3.778456687927246
+        },
+        {
+          "rank": 5,
+          "node_id": "cdd2220454f054c7321d234151f497ee28c2fa64bb911b7834a9776ef101dd50",
+          "point_id": "875fb121-70e9-57f3-afc3-e9da367de89d",
+          "file": "nist-800-37r2.pdf",
+          "page": 91,
+          "score": 3.736708879470825
+        }
+      ],
+      "dense": [
+        {
+          "rank": 1,
+          "file": "nist-800-37r2.pdf",
+          "page": 47,
+          "node_id": "a243e2e441255ae0b18717fcc18377e97f94db2e429c98170e1dab8e52b48a82",
+          "score": 0.6886869301005647
+        },
+        {
+          "rank": 2,
+          "file": "nist-800-30r1.pdf",
+          "page": 11,
+          "node_id": "e5952895364e4ce5cce1f9d26c2848f033f288a2ea4ff4ee8d0711be28d15ad3",
+          "score": 0.6721023142799077
+        },
+        {
+          "rank": 3,
+          "file": "nist-800-37r2.pdf",
+          "page": 65,
+          "node_id": "22a0202286214c5e8dfb916e7eabf871a81aa816bc61ef05997dc53a22b05605",
+          "score": 0.6688288872227539
+        },
+        {
+          "rank": 4,
+          "file": "nist-800-37r2.pdf",
+          "page": 8,
+          "node_id": "96ea32236391803759045a01078604d77a6822070345ccd8b8349893b25ef659",
+          "score": 0.6638539855033476
+        },
+        {
+          "rank": 5,
+          "file": "nist-800-37r2.pdf",
+          "page": 30,
+          "node_id": "d2d6810e2255b211144961d4ba0e3f409cb19f65d330e8fd164204f4ca92b001",
+          "score": 0.6588663051600536
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "gold": {
+        "file": "nist-800-30r1.pdf",
+        "page": 17
+      },
+      "lexical_hit": true,
+      "dense_hit": true,
+      "lexical": [
+        {
+          "rank": 1,
+          "node_id": "73ef8ab2682c520f063e830a8fe40f6ca61d46c83966150d5a097ac9a6d6f438",
+          "point_id": "3773520a-8084-58a6-87ec-a8a45399c633",
+          "file": "nist-800-37r2.pdf",
+          "page": 71,
+          "score": 6.334039688110352
+        },
+        {
+          "rank": 2,
+          "node_id": "cdd2220454f054c7321d234151f497ee28c2fa64bb911b7834a9776ef101dd50",
+          "point_id": "875fb121-70e9-57f3-afc3-e9da367de89d",
+          "file": "nist-800-37r2.pdf",
+          "page": 91,
+          "score": 5.8692307472229
+        },
+        {
+          "rank": 3,
+          "node_id": "cd7642558663d4ebc1cfad3a02405b66652a1326cc0370e69cf5c4735da01498",
+          "point_id": "e68f184f-8e0b-5ee0-9a55-7cbabac0bf21",
+          "file": "nist-800-37r2.pdf",
+          "page": 90,
+          "score": 5.419602394104004
+        },
+        {
+          "rank": 4,
+          "node_id": "7595cc9b132ca509ee0a93fb58a8aa4cf632460dbc3cfd1aa5be347ef0b11599",
+          "point_id": "9a8ea878-16e7-51aa-ac98-6847783e7243",
+          "file": "nist-800-30r1.pdf",
+          "page": 17,
+          "score": 5.361519813537598
+        },
+        {
+          "rank": 5,
+          "node_id": "eb76a42f305ca81486b6b63820c7dba4a26b0970be2d2a128f06afac66c57d89",
+          "point_id": "62a774c3-83a5-5808-9d23-d98586999514",
+          "file": "nist-800-37r2.pdf",
+          "page": 58,
+          "score": 4.918954849243164
+        }
+      ],
+      "dense": [
+        {
+          "rank": 1,
+          "file": "nist-800-30r1.pdf",
+          "page": 25,
+          "node_id": "8f8ddad65a0dd077dcdeb9939871f239bccb2a472ecfc20bf0b7df90ba4a6cc2",
+          "score": 0.7487938108848369
+        },
+        {
+          "rank": 2,
+          "file": "nist-800-37r2.pdf",
+          "page": 91,
+          "node_id": "cdd2220454f054c7321d234151f497ee28c2fa64bb911b7834a9776ef101dd50",
+          "score": 0.735060158553496
+        },
+        {
+          "rank": 3,
+          "file": "nist-800-30r1.pdf",
+          "page": 11,
+          "node_id": "e5952895364e4ce5cce1f9d26c2848f033f288a2ea4ff4ee8d0711be28d15ad3",
+          "score": 0.7108380196756948
+        },
+        {
+          "rank": 4,
+          "file": "nist-800-30r1.pdf",
+          "page": 17,
+          "node_id": "3329f34eeb8c4c84793bccc12abcefe5d2d6fe7f7acd2b028e2b238656b0c3d7",
+          "score": 0.7097997496177766
+        },
+        {
+          "rank": 5,
+          "file": "nist-800-37r2.pdf",
+          "page": 62,
+          "node_id": "99aaa54711310f5bd48f00514c42437cb4c6cf5ad82c3a7de786c3ed8aac3e13",
+          "score": 0.7022562190000083
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "gold": {
+        "file": "nist-800-30r1.pdf",
+        "page": 20
+      },
+      "lexical_hit": false,
+      "dense_hit": false,
+      "lexical": [
+        {
+          "rank": 1,
+          "node_id": "62453aab5fc59e10991a8f3dca95b6d29e5ef6d6fc155911d514c8c854485492",
+          "point_id": "28f72d6a-ebb8-552c-b99b-215aacb3fe0d",
+          "file": "nist-800-30r1.pdf",
+          "page": 43,
+          "score": 6.374351501464844
+        },
+        {
+          "rank": 2,
+          "node_id": "bed0d7756803d5b376dd46117c1d5f6896c0d144b90c08e949b69884fc49542e",
+          "point_id": "399d21b7-b0ef-5756-9623-1c70f7272c85",
+          "file": "nist-800-30r1.pdf",
+          "page": 43,
+          "score": 6.166857719421387
+        },
+        {
+          "rank": 3,
+          "node_id": "6f8d0dac12eecdb653f8e3e3484a5dedb6d26df91b92333471621bcde937e1cb",
+          "point_id": "3b67802c-9348-5fb4-94d3-3f4c021014ac",
+          "file": "nist-800-30r1.pdf",
+          "page": 42,
+          "score": 5.860195636749268
+        },
+        {
+          "rank": 4,
+          "node_id": "cdd2220454f054c7321d234151f497ee28c2fa64bb911b7834a9776ef101dd50",
+          "point_id": "875fb121-70e9-57f3-afc3-e9da367de89d",
+          "file": "nist-800-37r2.pdf",
+          "page": 91,
+          "score": 5.8373003005981445
+        },
+        {
+          "rank": 5,
+          "node_id": "d63a1c7226ec277aa35e5a4f7d5ad0f2a693f7cd6e3bd5ad0f7c4c1845d999ab",
+          "point_id": "0827a880-188f-5bbe-9722-acc536a8654a",
+          "file": "nist-800-30r1.pdf",
+          "page": 43,
+          "score": 5.60703706741333
+        }
+      ],
+      "dense": [
+        {
+          "rank": 1,
+          "file": "nist-800-30r1.pdf",
+          "page": 43,
+          "node_id": "bed0d7756803d5b376dd46117c1d5f6896c0d144b90c08e949b69884fc49542e",
+          "score": 0.6970243968064711
+        },
+        {
+          "rank": 2,
+          "file": "nist-800-30r1.pdf",
+          "page": 19,
+          "node_id": "bdf7de75146390da9145be3b836ec4c54ef00ed26b89f99b31cc4a1a0a8977f3",
+          "score": 0.6918184150612507
+        },
+        {
+          "rank": 3,
+          "file": "nist-800-30r1.pdf",
+          "page": 43,
+          "node_id": "62453aab5fc59e10991a8f3dca95b6d29e5ef6d6fc155911d514c8c854485492",
+          "score": 0.6822181239348517
+        },
+        {
+          "rank": 4,
+          "file": "nist-800-30r1.pdf",
+          "page": 88,
+          "node_id": "3f8f138a07fa7cdb201efafdc78cdcebd7fff49ee78fbb06d22680f71857827c",
+          "score": 0.6811404465356945
+        },
+        {
+          "rank": 5,
+          "file": "nist-800-30r1.pdf",
+          "page": 81,
+          "node_id": "36243b425cd6e00468ae640358db7b102220606c7e92c44a908d323ed4113d5d",
+          "score": 0.6807628210031182
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "gold": {
+        "file": "nist-800-30r1.pdf",
+        "page": 22
+      },
+      "lexical_hit": true,
+      "dense_hit": false,
+      "lexical": [
+        {
+          "rank": 1,
+          "node_id": "de62886b1782eec60a710e13e4667557aee8d423b14ea22633628f1ae596709d",
+          "point_id": "6715c8c2-0218-56c8-a9ce-5e7decf77b88",
+          "file": "nist-800-30r1.pdf",
+          "page": 90,
+          "score": 4.859809875488281
+        },
+        {
+          "rank": 2,
+          "node_id": "7fb433e667fca76da0093d5740d83165fa6c008a1bcb86f2558dd0a4c29e181b",
+          "point_id": "81b967b5-1aab-5836-b087-e6c9a54f32c2",
+          "file": "nist-800-30r1.pdf",
+          "page": 22,
+          "score": 3.859375238418579
+        },
+        {
+          "rank": 3,
+          "node_id": "4b35c78e88a18ef4424e2d182d6fa867997b13db8a3bfd4df56f45172c3da602",
+          "point_id": "77abe0d1-e9b5-590b-ae2d-de18fdc8d61b",
+          "file": "nist-800-37r2.pdf",
+          "page": 33,
+          "score": 3.7679455280303955
+        },
+        {
+          "rank": 4,
+          "node_id": "97296ba6b0a633b683bc8fad0a9f09d95dfde969f22a6355cd2d45ea14e24408",
+          "point_id": "13b3aa52-2f52-5a14-bdf6-c8a5232c5991",
+          "file": "nist-800-39.pdf",
+          "page": 50,
+          "score": 3.7042362689971924
+        },
+        {
+          "rank": 5,
+          "node_id": "49929fdb1283024f2514b5191aaeb0f33e49449183e59c6d49625b15d9bbc9b5",
+          "point_id": "cd79ced8-c100-56ab-901f-4c72c7207f2c",
+          "file": "nist-800-30r1.pdf",
+          "page": 15,
+          "score": 3.621478796005249
+        }
+      ],
+      "dense": [
+        {
+          "rank": 1,
+          "file": "nist-800-39.pdf",
+          "page": 46,
+          "node_id": "c28bc6a43aec252afb71bd6a3329831c418627872dc87e2f5066a9efec3a64aa",
+          "score": 0.8022228425595357
+        },
+        {
+          "rank": 2,
+          "file": "nist-800-39.pdf",
+          "page": 25,
+          "node_id": "85a79742ffa2e52e0d1fc083c562c0e169aa84f1368f8cbb0d5f36793ef303cc",
+          "score": 0.7971212948289124
+        },
+        {
+          "rank": 3,
+          "file": "nist-800-39.pdf",
+          "page": 10,
+          "node_id": "c276bb550e2d91be38a04ec3ab0c1973c976b5ae943d94f72db9cb63b595e42e",
+          "score": 0.7930690739019974
+        },
+        {
+          "rank": 4,
+          "file": "nist-800-39.pdf",
+          "page": 11,
+          "node_id": "238595feee814e083da2d4db7b06df9ec260382c044ecb0455b1a204300050ce",
+          "score": 0.7894496635421108
+        },
+        {
+          "rank": 5,
+          "file": "nist-800-39.pdf",
+          "page": 39,
+          "node_id": "7c04755389ac6c4e5744042a572d637d920081d2e48d021d1e0952fc6c454c6c",
+          "score": 0.7877601149553852
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "gold": {
+        "file": "nist-800-30r1.pdf",
+        "page": 23
+      },
+      "lexical_hit": false,
+      "dense_hit": false,
+      "lexical": [
+        {
+          "rank": 1,
+          "node_id": "8f8ddad65a0dd077dcdeb9939871f239bccb2a472ecfc20bf0b7df90ba4a6cc2",
+          "point_id": "12df9103-11f9-58d1-aae8-a64a51097d59",
+          "file": "nist-800-30r1.pdf",
+          "page": 25,
+          "score": 5.847622871398926
+        },
+        {
+          "rank": 2,
+          "node_id": "a56360d51a9d5fd1c98ffa9956b1ab80dd2e8d1fcb86c41116d31624c4836a9b",
+          "point_id": "9dd78c6f-59b4-5f51-bed9-29c25da140b1",
+          "file": "nist-800-37r2.pdf",
+          "page": 53,
+          "score": 4.692513942718506
+        },
+        {
+          "rank": 3,
+          "node_id": "7595cc9b132ca509ee0a93fb58a8aa4cf632460dbc3cfd1aa5be347ef0b11599",
+          "point_id": "9a8ea878-16e7-51aa-ac98-6847783e7243",
+          "file": "nist-800-30r1.pdf",
+          "page": 17,
+          "score": 4.682519912719727
+        },
+        {
+          "rank": 4,
+          "node_id": "7d2ae04e04f99f09feaab158875b9d7384f73540e4fa9f25ec006709bf0b2d83",
+          "point_id": "c7e4f041-8a2f-5f10-9484-60fab0da6617",
+          "file": "nist-800-30r1.pdf",
+          "page": 37,
+          "score": 4.455662727355957
+        },
+        {
+          "rank": 5,
+          "node_id": "2365963f3b4a9befb76e0d7dce88af20eac6c731246b48e7be35e0b46afd097a",
+          "point_id": "8e0b54dd-aeeb-54e4-b5d4-d36964d347ed",
+          "file": "nist-800-37r2.pdf",
+          "page": 27,
+          "score": 4.222146987915039
+        }
+      ],
+      "dense": [
+        {
+          "rank": 1,
+          "file": "nist-800-30r1.pdf",
+          "page": 11,
+          "node_id": "e5952895364e4ce5cce1f9d26c2848f033f288a2ea4ff4ee8d0711be28d15ad3",
+          "score": 0.7080138749236237
+        },
+        {
+          "rank": 2,
+          "file": "nist-800-37r2.pdf",
+          "page": 56,
+          "node_id": "867e1cb396a126c530f2bada4edd1fc669ef7b37bf75f6cd0147bf5314624dbd",
+          "score": 0.6831168146944772
+        },
+        {
+          "rank": 3,
+          "file": "nist-800-30r1.pdf",
+          "page": 81,
+          "node_id": "e39158d2651e50ef1d30d0fcd4371a1ab3f203fe2c928a5b95cc0745f7f92e0b",
+          "score": 0.6760524424894956
+        },
+        {
+          "rank": 4,
+          "file": "nist-800-30r1.pdf",
+          "page": 25,
+          "node_id": "8f8ddad65a0dd077dcdeb9939871f239bccb2a472ecfc20bf0b7df90ba4a6cc2",
+          "score": 0.6737166286162105
+        },
+        {
+          "rank": 5,
+          "file": "nist-800-30r1.pdf",
+          "page": 37,
+          "node_id": "7d2ae04e04f99f09feaab158875b9d7384f73540e4fa9f25ec006709bf0b2d83",
+          "score": 0.6708088175344378
+        }
+      ]
+    },
+    {
+      "id": "Q07",
+      "gold": {
+        "file": "nist-800-30r1.pdf",
+        "page": 24
+      },
+      "lexical_hit": true,
+      "dense_hit": true,
+      "lexical": [
+        {
+          "rank": 1,
+          "node_id": "364c227934643448afe5ea5b401787cef699e4b40704681909c0f72a752d055f",
+          "point_id": "a156c78d-c23b-55ac-99ac-17faed4ea003",
+          "file": "nist-800-30r1.pdf",
+          "page": 24,
+          "score": 9.514423370361328
+        },
+        {
+          "rank": 2,
+          "node_id": "39d72e23df9063aaebeac36f160474c6db18da75b46d03286c3b9ae1f628f958",
+          "point_id": "0057c8d7-b905-5918-966f-100bbe4556f4",
+          "file": "nist-800-30r1.pdf",
+          "page": 24,
+          "score": 8.511940956115723
+        },
+        {
+          "rank": 3,
+          "node_id": "1d773119faa21f4b52d9dffd0c932aca1fc2c735ba2aa1957ce732294130c725",
+          "point_id": "21f74619-33e5-5e63-9574-da70cd4de75b",
+          "file": "nist-800-30r1.pdf",
+          "page": 36,
+          "score": 5.69436502456665
+        },
+        {
+          "rank": 4,
+          "node_id": "8cd7a3be18274896a20e65508c83de060733d3508dbe7deac01e5aeffbf2fe4d",
+          "point_id": "25dd7f9a-5025-50bb-a469-06cbc6c35efc",
+          "file": "nist-800-30r1.pdf",
+          "page": 35,
+          "score": 5.121654033660889
+        },
+        {
+          "rank": 5,
+          "node_id": "c24346fceff5406556f707d4718c4e94d76da6e20fa552788932dcbc3581ec9e",
+          "point_id": "d0578de9-60c9-589a-ae5b-7e1e82828ed7",
+          "file": "nist-800-39.pdf",
+          "page": 76,
+          "score": 4.345999717712402
+        }
+      ],
+      "dense": [
+        {
+          "rank": 1,
+          "file": "nist-800-30r1.pdf",
+          "page": 24,
+          "node_id": "39d72e23df9063aaebeac36f160474c6db18da75b46d03286c3b9ae1f628f958",
+          "score": 0.746386107111434
+        },
+        {
+          "rank": 2,
+          "file": "nist-800-30r1.pdf",
+          "page": 24,
+          "node_id": "364c227934643448afe5ea5b401787cef699e4b40704681909c0f72a752d055f",
+          "score": 0.7238614669600766
+        },
+        {
+          "rank": 3,
+          "file": "nist-800-30r1.pdf",
+          "page": 33,
+          "node_id": "7a1bb263a9f6cf9425c1920d41dae93ef86a6048318e6be0167a7e536cf8508a",
+          "score": 0.7022980609698155
+        },
+        {
+          "rank": 4,
+          "file": "nist-800-30r1.pdf",
+          "page": 20,
+          "node_id": "391f87c684a0654a9aa593629071e3b05e1ace0470300f5e90c64c3957e8cd28",
+          "score": 0.6925626760593249
+        },
+        {
+          "rank": 5,
+          "file": "nist-800-30r1.pdf",
+          "page": 90,
+          "node_id": "de62886b1782eec60a710e13e4667557aee8d423b14ea22633628f1ae596709d",
+          "score": 0.6898067589923704
+        }
+      ]
+    },
+    {
+      "id": "Q08",
+      "gold": {
+        "file": "nist-800-30r1.pdf",
+        "page": 11
+      },
+      "lexical_hit": false,
+      "dense_hit": false,
+      "lexical": [
+        {
+          "rank": 1,
+          "node_id": "dba223248e015eabf148835b462871e6a97809a6577768596542d212acebc73e",
+          "point_id": "d121be40-0fda-5114-9a30-fbf8bfd99f88",
+          "file": "nist-800-30r1.pdf",
+          "page": 51,
+          "score": 5.679751396179199
+        },
+        {
+          "rank": 2,
+          "node_id": "f8c04c2d1dac9361384803c666153c51bd18966850b1d3ca5d35dec175301696",
+          "point_id": "7c13036b-559a-5dc1-b4a9-c9cd845bfdfe",
+          "file": "nist-800-39.pdf",
+          "page": 42,
+          "score": 4.875181198120117
+        },
+        {
+          "rank": 3,
+          "node_id": "b832a8330234b78fc44bec055a89efce4c5a99560270e63f6c76f5c253f655ce",
+          "point_id": "e02356b2-53c8-5084-aa95-adc6e8ffb9cd",
+          "file": "nist-800-37r2.pdf",
+          "page": 61,
+          "score": 4.361306190490723
+        },
+        {
+          "rank": 4,
+          "node_id": "a56360d51a9d5fd1c98ffa9956b1ab80dd2e8d1fcb86c41116d31624c4836a9b",
+          "point_id": "9dd78c6f-59b4-5f51-bed9-29c25da140b1",
+          "file": "nist-800-37r2.pdf",
+          "page": 53,
+          "score": 4.304086685180664
+        },
+        {
+          "rank": 5,
+          "node_id": "28389513870afec7044a7ad2224bc426af1c762ac054d4cfd58a04e3a676ad6a",
+          "point_id": "edb667d0-ac87-5b3b-ac38-97056cb5d5bd",
+          "file": "nist-800-39.pdf",
+          "page": 86,
+          "score": 4.048104286193848
+        }
+      ],
+      "dense": [
+        {
+          "rank": 1,
+          "file": "nist-800-37r2.pdf",
+          "page": 56,
+          "node_id": "867e1cb396a126c530f2bada4edd1fc669ef7b37bf75f6cd0147bf5314624dbd",
+          "score": 0.6793748908597936
+        },
+        {
+          "rank": 2,
+          "file": "nist-800-30r1.pdf",
+          "page": 60,
+          "node_id": "9fcf844b28082864e64ca8b581751901e7d71049e70c3f94841dc5240c51b225",
+          "score": 0.6651052227029299
+        },
+        {
+          "rank": 3,
+          "file": "nist-800-37r2.pdf",
+          "page": 101,
+          "node_id": "948d121299e511a6555fbb4f69374e356109473c9485ebb1ada6e201ecac9316",
+          "score": 0.6645841716444745
+        },
+        {
+          "rank": 4,
+          "file": "nist-800-39.pdf",
+          "page": 73,
+          "node_id": "b1c19df91f28a2be5ed0ecfd32dc4a85c6f58264968f8deb918dce0a39c36004",
+          "score": 0.6634130359339785
+        },
+        {
+          "rank": 5,
+          "file": "nist-800-37r2.pdf",
+          "page": 98,
+          "node_id": "271de1b709e8f737895b0f8e16856e953573207f024855e0186edcd03a57775b",
+          "score": 0.663309912973062
+        }
+      ]
+    },
+    {
+      "id": "Q09",
+      "gold": {
+        "file": "nist-800-37r2.pdf",
+        "page": 17
+      },
+      "lexical_hit": false,
+      "dense_hit": true,
+      "lexical": [
+        {
+          "rank": 1,
+          "node_id": "c772092be2db0ab69d6199d08eb9494a0f3ca71365a2bc8cc71b7e36ad6d43b9",
+          "point_id": "e43e14d8-7c10-587f-b107-b663c7898b97",
+          "file": "nist-800-37r2.pdf",
+          "page": 81,
+          "score": 4.220757484436035
+        },
+        {
+          "rank": 2,
+          "node_id": "c49a0163ed55784b18757711b55ef3792641778b4158526bdb650f258e573c81",
+          "point_id": "3fff2081-a37e-55db-a969-07d6278a9e76",
+          "file": "nist-800-39.pdf",
+          "page": 62,
+          "score": 3.9628653526306152
+        },
+        {
+          "rank": 3,
+          "node_id": "b7fe0e4fa278b982d15351dbc26f10480a352f69df155bc9b03394dbfe2c3f47",
+          "point_id": "4f413b34-1bd4-53ef-bcb1-128aa322f7d5",
+          "file": "nist-800-37r2.pdf",
+          "page": 182,
+          "score": 3.958996534347534
+        },
+        {
+          "rank": 4,
+          "node_id": "011f8c26e22cd8260fa663790b699089cb6abe06c018bad49ea21e9a13161b3d",
+          "point_id": "72208b4c-169c-57ef-9728-454e19d358d2",
+          "file": "nist-800-30r1.pdf",
+          "page": 52,
+          "score": 3.934000253677368
+        },
+        {
+          "rank": 5,
+          "node_id": "a56360d51a9d5fd1c98ffa9956b1ab80dd2e8d1fcb86c41116d31624c4836a9b",
+          "point_id": "9dd78c6f-59b4-5f51-bed9-29c25da140b1",
+          "file": "nist-800-37r2.pdf",
+          "page": 53,
+          "score": 3.640646457672119
+        }
+      ],
+      "dense": [
+        {
+          "rank": 1,
+          "file": "nist-800-37r2.pdf",
+          "page": 182,
+          "node_id": "df3974e47c70a009d2ead2b189bceae8e4587dcf1281a4e1199fdbdf68f73b3c",
+          "score": 0.6967626119835721
+        },
+        {
+          "rank": 2,
+          "file": "nist-800-37r2.pdf",
+          "page": 175,
+          "node_id": "88f1d61b5737b84e3ff92ea466a6b5f555f2c409a302337e6f1b0a93d8bc0245",
+          "score": 0.6814732537939736
+        },
+        {
+          "rank": 3,
+          "file": "nist-800-37r2.pdf",
+          "page": 17,
+          "node_id": "ddeff2ba2d3766cd3bea6d248d4cf0b76eb4db71fe47ef5b82ea66569387e3af",
+          "score": 0.6712493298319472
+        },
+        {
+          "rank": 4,
+          "file": "nist-800-37r2.pdf",
+          "page": 49,
+          "node_id": "690ba27abb196ec792f6a98a66dfc7e83681b26d64a1aa5be23a854114c6d152",
+          "score": 0.6690911166958482
+        },
+        {
+          "rank": 5,
+          "file": "nist-800-37r2.pdf",
+          "page": 183,
+          "node_id": "42e338cbad3cdf1c358dbf92b9cffd2daf63a307d4da9c9b27297531cb9108d0",
+          "score": 0.6680032509960669
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "gold": {
+        "file": "nist-800-37r2.pdf",
+        "page": 20
+      },
+      "lexical_hit": true,
+      "dense_hit": false,
+      "lexical": [
+        {
+          "rank": 1,
+          "node_id": "11b1f72cc58b027178c390b025e5a8ddb9bb68b0ad191cf2fcf7e40138b89cb9",
+          "point_id": "90012864-996a-5da3-baf0-911fe53ec045",
+          "file": "nist-800-37r2.pdf",
+          "page": 20,
+          "score": 4.735590934753418
+        },
+        {
+          "rank": 2,
+          "node_id": "a243e2e441255ae0b18717fcc18377e97f94db2e429c98170e1dab8e52b48a82",
+          "point_id": "f6e38198-bf8c-5053-bdbd-4daabbef1c52",
+          "file": "nist-800-37r2.pdf",
+          "page": 47,
+          "score": 3.597914218902588
+        },
+        {
+          "rank": 3,
+          "node_id": "d88edb750a518f46655114e99ed2bc3033657a3bf9e75ea8a5e02ff3661e7e3e",
+          "point_id": "4aa9f680-8610-5d51-9d58-d198f1b00305",
+          "file": "nist-800-37r2.pdf",
+          "page": 177,
+          "score": 3.4617762565612793
+        },
+        {
+          "rank": 4,
+          "node_id": "6d9d8a9027f01005410f80789afa6efef606315af5aa49490586f558e1db2069",
+          "point_id": "8b6d4180-214b-5c36-8fbf-e0758a215b2a",
+          "file": "nist-800-37r2.pdf",
+          "page": 32,
+          "score": 3.2870280742645264
+        },
+        {
+          "rank": 5,
+          "node_id": "c5f9d91fe26a240f50427d58dc2cfcb72d4f5016712ea242d01a7e88f036b135",
+          "point_id": "011f23fb-dfa5-5b54-9fa1-8f13cbbdee20",
+          "file": "nist-800-37r2.pdf",
+          "page": 50,
+          "score": 3.1460483074188232
+        }
+      ],
+      "dense": [
+        {
+          "rank": 1,
+          "file": "nist-800-37r2.pdf",
+          "page": 22,
+          "node_id": "e339731fe211aab302833d9ac185682b28e76d11e53af93a101a5576136a342d",
+          "score": 0.7512014559007517
+        },
+        {
+          "rank": 2,
+          "file": "nist-800-37r2.pdf",
+          "page": 13,
+          "node_id": "47e814572fa16230a707d080e1d036e0f6e67f2efe6684e25e4b23a784ea0a80",
+          "score": 0.7301190484512639
+        },
+        {
+          "rank": 3,
+          "file": "nist-800-37r2.pdf",
+          "page": 18,
+          "node_id": "3645e50f2fcd013fd8fe190e806a44d9934b3eb0a59aa688d1f84438dc979b5a",
+          "score": 0.7237167315299003
+        },
+        {
+          "rank": 4,
+          "file": "nist-800-37r2.pdf",
+          "page": 4,
+          "node_id": "52c57c3b0c1b22eab463c3e66a529b45dd21a9c55cd3baa051ea8c4c54e43fa7",
+          "score": 0.722927254414581
+        },
+        {
+          "rank": 5,
+          "file": "nist-800-37r2.pdf",
+          "page": 27,
+          "node_id": "2365963f3b4a9befb76e0d7dce88af20eac6c731246b48e7be35e0b46afd097a",
+          "score": 0.7109895888884848
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "gold": {
+        "file": "nist-800-37r2.pdf",
+        "page": 23
+      },
+      "lexical_hit": true,
+      "dense_hit": false,
+      "lexical": [
+        {
+          "rank": 1,
+          "node_id": "6c4963990af70775f4b1eb04eb11caf6327383454f443d7e867b596cd3f475e2",
+          "point_id": "5cf487ea-7945-5eba-975e-0ed4339a7ff1",
+          "file": "nist-800-37r2.pdf",
+          "page": 15,
+          "score": 6.695980072021484
+        },
+        {
+          "rank": 2,
+          "node_id": "dc0e76876a56e54cae6228a6ae2e4e39beb183f9642cc7897d464feefed6a7c9",
+          "point_id": "3a67edef-ded3-5ef0-bac6-cb12b370fb38",
+          "file": "nist-800-37r2.pdf",
+          "page": 15,
+          "score": 5.722290515899658
+        },
+        {
+          "rank": 3,
+          "node_id": "41f1899920f62b9536acef784ec95715dea518c3e9758bd36303a5b945e6d36a",
+          "point_id": "f22f577a-2cfd-51ca-bc41-3d4a686186d2",
+          "file": "nist-800-30r1.pdf",
+          "page": 31,
+          "score": 4.4864397048950195
+        },
+        {
+          "rank": 4,
+          "node_id": "d6f356bbf4c93547566f68bcd74573ef1d778b3c712467fcf8bc6d16df1f56a2",
+          "point_id": "a07afe29-fae9-5689-a058-05b013cb66a3",
+          "file": "nist-800-37r2.pdf",
+          "page": 109,
+          "score": 4.329707622528076
+        },
+        {
+          "rank": 5,
+          "node_id": "cf23bc2bc63aaa717d6cfc6f9736d067a85ad8e92e4330b4288a955dcfa93e4f",
+          "point_id": "71d8525c-b989-5953-a7c4-31adc1adc82f",
+          "file": "nist-800-37r2.pdf",
+          "page": 23,
+          "score": 4.322045803070068
+        }
+      ],
+      "dense": [
+        {
+          "rank": 1,
+          "file": "nist-800-37r2.pdf",
+          "page": 15,
+          "node_id": "6c4963990af70775f4b1eb04eb11caf6327383454f443d7e867b596cd3f475e2",
+          "score": 0.646673530104636
+        },
+        {
+          "rank": 2,
+          "file": "nist-800-37r2.pdf",
+          "page": 56,
+          "node_id": "867e1cb396a126c530f2bada4edd1fc669ef7b37bf75f6cd0147bf5314624dbd",
+          "score": 0.6321973373748901
+        },
+        {
+          "rank": 3,
+          "file": "nist-800-37r2.pdf",
+          "page": 22,
+          "node_id": "223f1c17704e08be5660a51ec36a68eac027a8cff09db3ce19bb06dbe311dfb3",
+          "score": 0.6249995632817743
+        },
+        {
+          "rank": 4,
+          "file": "nist-800-39.pdf",
+          "page": 12,
+          "node_id": "910ec68cee67c9e6bf37fe71f33decb6eed099b959c08c9b9dd28f51447a46a3",
+          "score": 0.6246907499507673
+        },
+        {
+          "rank": 5,
+          "file": "nist-800-39.pdf",
+          "page": 7,
+          "node_id": "4ec7cba13bc73feec9030f2aab7cd08d8a49d4bd160883091ea0e11c3ed687f1",
+          "score": 0.6224375410259193
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "gold": {
+        "file": "nist-800-37r2.pdf",
+        "page": 25
+      },
+      "lexical_hit": true,
+      "dense_hit": true,
+      "lexical": [
+        {
+          "rank": 1,
+          "node_id": "70088b4f0d16075da7d227f3fecf79c014ee261dad2ac787da683934638ccbb8",
+          "point_id": "857c2526-6191-5600-86b8-f68caf68916a",
+          "file": "nist-800-37r2.pdf",
+          "page": 25,
+          "score": 7.361987590789795
+        },
+        {
+          "rank": 2,
+          "node_id": "a56360d51a9d5fd1c98ffa9956b1ab80dd2e8d1fcb86c41116d31624c4836a9b",
+          "point_id": "9dd78c6f-59b4-5f51-bed9-29c25da140b1",
+          "file": "nist-800-37r2.pdf",
+          "page": 53,
+          "score": 5.894105434417725
+        },
+        {
+          "rank": 3,
+          "node_id": "cc60384e5560ad169385c1b24038837801cbdbdcd74adc6cd54851f6138f5309",
+          "point_id": "2233e3ce-de68-52f1-908e-b4cdb45928b1",
+          "file": "nist-800-39.pdf",
+          "page": 63,
+          "score": 5.464633464813232
+        },
+        {
+          "rank": 4,
+          "node_id": "238595feee814e083da2d4db7b06df9ec260382c044ecb0455b1a204300050ce",
+          "point_id": "078ec2ca-aaef-5518-bef0-1a37d69291be",
+          "file": "nist-800-39.pdf",
+          "page": 11,
+          "score": 4.994495868682861
+        },
+        {
+          "rank": 5,
+          "node_id": "8f8ddad65a0dd077dcdeb9939871f239bccb2a472ecfc20bf0b7df90ba4a6cc2",
+          "point_id": "12df9103-11f9-58d1-aae8-a64a51097d59",
+          "file": "nist-800-30r1.pdf",
+          "page": 25,
+          "score": 4.762782096862793
+        }
+      ],
+      "dense": [
+        {
+          "rank": 1,
+          "file": "nist-800-30r1.pdf",
+          "page": 36,
+          "node_id": "7861f8172f579f2e808794e780e8c8771fd5b32527e6a7dc0ecf4230cb5a582e",
+          "score": 0.7330034282325695
+        },
+        {
+          "rank": 2,
+          "file": "nist-800-39.pdf",
+          "page": 18,
+          "node_id": "89672a5ff6f63fea2684204a9e178fcbdb9775d299908e9cfca8d0ebc93f2921",
+          "score": 0.7279296567681874
+        },
+        {
+          "rank": 3,
+          "file": "nist-800-37r2.pdf",
+          "page": 25,
+          "node_id": "70088b4f0d16075da7d227f3fecf79c014ee261dad2ac787da683934638ccbb8",
+          "score": 0.7171137722332923
+        },
+        {
+          "rank": 4,
+          "file": "nist-800-39.pdf",
+          "page": 20,
+          "node_id": "b9cc89b274e5bbff1d8be8f705e4da3cf946adca99eece3720e4bb4805729618",
+          "score": 0.7151402551116403
+        },
+        {
+          "rank": 5,
+          "file": "nist-800-39.pdf",
+          "page": 14,
+          "node_id": "1d277e7adc16320e0c52e2b92dc3dfd6851fcc93bfed4f8ac1bfb5f25ed847fe",
+          "score": 0.7079074389103804
+        }
+      ]
+    },
+    {
+      "id": "Q13",
+      "gold": {
+        "file": "nist-800-37r2.pdf",
+        "page": 27
+      },
+      "lexical_hit": false,
+      "dense_hit": false,
+      "lexical": [
+        {
+          "rank": 1,
+          "node_id": "a56360d51a9d5fd1c98ffa9956b1ab80dd2e8d1fcb86c41116d31624c4836a9b",
+          "point_id": "9dd78c6f-59b4-5f51-bed9-29c25da140b1",
+          "file": "nist-800-37r2.pdf",
+          "page": 53,
+          "score": 4.889575958251953
+        },
+        {
+          "rank": 2,
+          "node_id": "011f8c26e22cd8260fa663790b699089cb6abe06c018bad49ea21e9a13161b3d",
+          "point_id": "72208b4c-169c-57ef-9728-454e19d358d2",
+          "file": "nist-800-30r1.pdf",
+          "page": 52,
+          "score": 4.634434700012207
+        },
+        {
+          "rank": 3,
+          "node_id": "c49a0163ed55784b18757711b55ef3792641778b4158526bdb650f258e573c81",
+          "point_id": "3fff2081-a37e-55db-a969-07d6278a9e76",
+          "file": "nist-800-39.pdf",
+          "page": 62,
+          "score": 4.317425727844238
+        },
+        {
+          "rank": 4,
+          "node_id": "a9783b4ec64c644ddd8d24e23fb5025b5b531622c1a777b6d0aed219484f8107",
+          "point_id": "19195ae8-e0fb-5e4a-ac27-aa7144a8fa57",
+          "file": "nist-800-37r2.pdf",
+          "page": 54,
+          "score": 4.208850860595703
+        },
+        {
+          "rank": 5,
+          "node_id": "b1e620967de4d2ccd6e1efd384d9cf92381e732a1b5f768c192cac6c35f664b2",
+          "point_id": "f4889a42-e6e0-5f9e-8b1e-66b3ec959bb5",
+          "file": "nist-800-39.pdf",
+          "page": 68,
+          "score": 4.200953483581543
+        }
+      ],
+      "dense": [
+        {
+          "rank": 1,
+          "file": "nist-800-37r2.pdf",
+          "page": 72,
+          "node_id": "05bbecba7c10934db9fe115cb4afdb93f39fe1003e0977a39ccc3061f35778c8",
+          "score": 0.686591578306527
+        },
+        {
+          "rank": 2,
+          "file": "nist-800-30r1.pdf",
+          "page": 62,
+          "node_id": "346f59f7d520d72bc20313eb809f6298069dbc8f8057e46264f871a403ecd1ea",
+          "score": 0.672761790537949
+        },
+        {
+          "rank": 3,
+          "file": "nist-800-37r2.pdf",
+          "page": 117,
+          "node_id": "cfb4f9cf9d9032c407c2b1837c7cda08c618416e73016932cb961b2676388bf4",
+          "score": 0.662783149091164
+        },
+        {
+          "rank": 4,
+          "file": "nist-800-37r2.pdf",
+          "page": 54,
+          "node_id": "a9783b4ec64c644ddd8d24e23fb5025b5b531622c1a777b6d0aed219484f8107",
+          "score": 0.6590797010924911
+        },
+        {
+          "rank": 5,
+          "file": "nist-800-37r2.pdf",
+          "page": 106,
+          "node_id": "54f6cfec740cc075ee6f42a80fa8f3c911f19be7616a89a0a9666e7cd74fa12e",
+          "score": 0.6535232698413784
+        }
+      ]
+    },
+    {
+      "id": "Q14",
+      "gold": {
+        "file": "nist-800-37r2.pdf",
+        "page": 30
+      },
+      "lexical_hit": false,
+      "dense_hit": false,
+      "lexical": [
+        {
+          "rank": 1,
+          "node_id": "a4edfcc980e44b5a11860a1788b40e0fc7be451fab1b972104db264cde79f911",
+          "point_id": "4f9ec2af-3d10-59fe-aae5-774eecaf4e83",
+          "file": "nist-800-30r1.pdf",
+          "page": 42,
+          "score": 4.4740681648254395
+        },
+        {
+          "rank": 2,
+          "node_id": "7d8caa0a48a91f716937697ae8cde7f30932b78beb9712747ef2223e2b860b7b",
+          "point_id": "fbf8fad1-8f83-5f29-8774-4dc2bb5646a4",
+          "file": "nist-800-30r1.pdf",
+          "page": 88,
+          "score": 3.9597320556640625
+        },
+        {
+          "rank": 3,
+          "node_id": "8c396a77163cc6e81c830ce86d27d85c901625a0b4c903e7b754c7ebd4c7f454",
+          "point_id": "f96c8716-c7c3-5185-a5da-23c9910c512b",
+          "file": "nist-800-30r1.pdf",
+          "page": 89,
+          "score": 3.8807733058929443
+        },
+        {
+          "rank": 4,
+          "node_id": "7595cc9b132ca509ee0a93fb58a8aa4cf632460dbc3cfd1aa5be347ef0b11599",
+          "point_id": "9a8ea878-16e7-51aa-ac98-6847783e7243",
+          "file": "nist-800-30r1.pdf",
+          "page": 17,
+          "score": 3.533958673477173
+        },
+        {
+          "rank": 5,
+          "node_id": "c9a43b6413076d6e8601fd7d8a215e1e40bf32966c537d88e5e7de3365535abd",
+          "point_id": "c77fa443-e707-51eb-b61f-baf03e482699",
+          "file": "nist-800-30r1.pdf",
+          "page": 34,
+          "score": 3.5288772583007812
+        }
+      ],
+      "dense": [
+        {
+          "rank": 1,
+          "file": "nist-800-39.pdf",
+          "page": 79,
+          "node_id": "d2644f90ab23208b5c4eebc9f8ee77eee13f7b1eead84f5ad6b7e9767006c6af",
+          "score": 0.7118824898414714
+        },
+        {
+          "rank": 2,
+          "file": "nist-800-37r2.pdf",
+          "page": 65,
+          "node_id": "22a0202286214c5e8dfb916e7eabf871a81aa816bc61ef05997dc53a22b05605",
+          "score": 0.7078218313002438
+        },
+        {
+          "rank": 3,
+          "file": "nist-800-37r2.pdf",
+          "page": 46,
+          "node_id": "4b0cc9bd1601ea305d6d8b4cb3bb45fdebeadaef30ba138bd63d28109663c483",
+          "score": 0.6987085839113049
+        },
+        {
+          "rank": 4,
+          "file": "nist-800-37r2.pdf",
+          "page": 29,
+          "node_id": "e8630325da16c6311b39941eb4ab27b0f371f2312ec58c163eed6466e725f2d3",
+          "score": 0.6973450115618015
+        },
+        {
+          "rank": 5,
+          "file": "nist-800-39.pdf",
+          "page": 43,
+          "node_id": "3feb221b347856a911b53a1f5d03208a7e7521878dc14d4cbc2a864c88a6c7a9",
+          "score": 0.6966459675904759
+        }
+      ]
+    },
+    {
+      "id": "Q15",
+      "gold": {
+        "file": "nist-800-39.pdf",
+        "page": 12
+      },
+      "lexical_hit": false,
+      "dense_hit": true,
+      "lexical": [
+        {
+          "rank": 1,
+          "node_id": "f8c04c2d1dac9361384803c666153c51bd18966850b1d3ca5d35dec175301696",
+          "point_id": "7c13036b-559a-5dc1-b4a9-c9cd845bfdfe",
+          "file": "nist-800-39.pdf",
+          "page": 42,
+          "score": 4.6995625495910645
+        },
+        {
+          "rank": 2,
+          "node_id": "346f59f7d520d72bc20313eb809f6298069dbc8f8057e46264f871a403ecd1ea",
+          "point_id": "ecc5ab9f-7bea-5ac1-9679-db0a5e40aa39",
+          "file": "nist-800-30r1.pdf",
+          "page": 62,
+          "score": 4.428668975830078
+        },
+        {
+          "rank": 3,
+          "node_id": "df7ba92844d928e3becc7fb8ebebd456cf23d62b0fc39af7883e9b869ba1b6f4",
+          "point_id": "907771a5-f35f-5005-896a-1137dd622fe6",
+          "file": "nist-800-37r2.pdf",
+          "page": 94,
+          "score": 4.132513523101807
+        },
+        {
+          "rank": 4,
+          "node_id": "d3970d4328146e2eb3f5250fe511f6fedb080200317f7bf4d1b0672b918ab47c",
+          "point_id": "dec5e58d-1420-5f57-badd-fb046be7383c",
+          "file": "nist-800-37r2.pdf",
+          "page": 49,
+          "score": 3.878455638885498
+        },
+        {
+          "rank": 5,
+          "node_id": "2feebb3cd0cb434c6e964c1d32e254f79ee6f8aebf0311f6b55d07b69f1330cb",
+          "point_id": "4b4a375d-fa17-5cd4-a8ec-20984a022247",
+          "file": "nist-800-39.pdf",
+          "page": 77,
+          "score": 3.654292106628418
+        }
+      ],
+      "dense": [
+        {
+          "rank": 1,
+          "file": "nist-800-39.pdf",
+          "page": 12,
+          "node_id": "f52670a84d5632d9c29e794a459710190994e57bcaee7412a058773682e0e6d0",
+          "score": 0.7235785995322821
+        },
+        {
+          "rank": 2,
+          "file": "nist-800-39.pdf",
+          "page": 8,
+          "node_id": "a35381f1d604ef9ab74ef9b38b505e7bea4483d66c1630e42914bbf578f214bc",
+          "score": 0.7142759924423462
+        },
+        {
+          "rank": 3,
+          "file": "nist-800-30r1.pdf",
+          "page": 62,
+          "node_id": "346f59f7d520d72bc20313eb809f6298069dbc8f8057e46264f871a403ecd1ea",
+          "score": 0.6896243598982307
+        },
+        {
+          "rank": 4,
+          "file": "nist-800-37r2.pdf",
+          "page": 63,
+          "node_id": "0beef3be75cfa0ca537700a0807fdad34dd47b47d701316140c8a3f50af2d1b3",
+          "score": 0.6763644847943252
+        },
+        {
+          "rank": 5,
+          "file": "nist-800-37r2.pdf",
+          "page": 62,
+          "node_id": "99aaa54711310f5bd48f00514c42437cb4c6cf5ad82c3a7de786c3ed8aac3e13",
+          "score": 0.6705257795722923
+        }
+      ]
+    },
+    {
+      "id": "Q16",
+      "gold": {
+        "file": "nist-800-39.pdf",
+        "page": 15
+      },
+      "lexical_hit": false,
+      "dense_hit": false,
+      "lexical": [
+        {
+          "rank": 1,
+          "node_id": "cdd2220454f054c7321d234151f497ee28c2fa64bb911b7834a9776ef101dd50",
+          "point_id": "875fb121-70e9-57f3-afc3-e9da367de89d",
+          "file": "nist-800-37r2.pdf",
+          "page": 91,
+          "score": 5.959802150726318
+        },
+        {
+          "rank": 2,
+          "node_id": "fb10f36e86a83a74ca18d72050465fea29d474be267c0173d0147d1ed1ef439a",
+          "point_id": "ce3a72b4-85a9-5c6f-b861-1de6a150dc9b",
+          "file": "nist-800-39.pdf",
+          "page": 17,
+          "score": 4.477930545806885
+        },
+        {
+          "rank": 3,
+          "node_id": "9fcf844b28082864e64ca8b581751901e7d71049e70c3f94841dc5240c51b225",
+          "point_id": "6053727d-8a45-5757-829d-f6194af67c88",
+          "file": "nist-800-30r1.pdf",
+          "page": 60,
+          "score": 4.230483055114746
+        },
+        {
+          "rank": 4,
+          "node_id": "b8fb6a820ab8178f26f24e416e329cf7a65e5773c2946c1d1a7049bb9dee91e1",
+          "point_id": "3763806b-c3d5-5a79-8e75-db98cac811b6",
+          "file": "nist-800-30r1.pdf",
+          "page": 32,
+          "score": 4.027410984039307
+        },
+        {
+          "rank": 5,
+          "node_id": "df7ba92844d928e3becc7fb8ebebd456cf23d62b0fc39af7883e9b869ba1b6f4",
+          "point_id": "907771a5-f35f-5005-896a-1137dd622fe6",
+          "file": "nist-800-37r2.pdf",
+          "page": 94,
+          "score": 4.018880367279053
+        }
+      ],
+      "dense": [
+        {
+          "rank": 1,
+          "file": "nist-800-39.pdf",
+          "page": 14,
+          "node_id": "1d277e7adc16320e0c52e2b92dc3dfd6851fcc93bfed4f8ac1bfb5f25ed847fe",
+          "score": 0.7520142789910158
+        },
+        {
+          "rank": 2,
+          "file": "nist-800-30r1.pdf",
+          "page": 11,
+          "node_id": "e5952895364e4ce5cce1f9d26c2848f033f288a2ea4ff4ee8d0711be28d15ad3",
+          "score": 0.7518392858662333
+        },
+        {
+          "rank": 3,
+          "file": "nist-800-39.pdf",
+          "page": 22,
+          "node_id": "6557c0bdb84911f42521941a9adcd693da1c97201cf8ea5053c429c33d3eb2ca",
+          "score": 0.7495408350610061
+        },
+        {
+          "rank": 4,
+          "file": "nist-800-37r2.pdf",
+          "page": 91,
+          "node_id": "cdd2220454f054c7321d234151f497ee28c2fa64bb911b7834a9776ef101dd50",
+          "score": 0.7350840303250347
+        },
+        {
+          "rank": 5,
+          "file": "nist-800-39.pdf",
+          "page": 21,
+          "node_id": "453de712ee6b3aecd633d34804d47020f1fb146647daef5e0f259114115ab6c6",
+          "score": 0.7335433818164143
+        }
+      ]
+    },
+    {
+      "id": "Q17",
+      "gold": {
+        "file": "nist-800-39.pdf",
+        "page": 16
+      },
+      "lexical_hit": false,
+      "dense_hit": false,
+      "lexical": [
+        {
+          "rank": 1,
+          "node_id": "17e68f7e7a1d89d6a933d6e6083401fbfb728ed0c86ac97c1430671b60d2dbc7",
+          "point_id": "2d9fcdf7-f1c8-57b0-89e2-f39ac6311eed",
+          "file": "nist-800-39.pdf",
+          "page": 38,
+          "score": 4.592535495758057
+        },
+        {
+          "rank": 2,
+          "node_id": "df7ba92844d928e3becc7fb8ebebd456cf23d62b0fc39af7883e9b869ba1b6f4",
+          "point_id": "907771a5-f35f-5005-896a-1137dd622fe6",
+          "file": "nist-800-37r2.pdf",
+          "page": 94,
+          "score": 4.287954807281494
+        },
+        {
+          "rank": 3,
+          "node_id": "62453aab5fc59e10991a8f3dca95b6d29e5ef6d6fc155911d514c8c854485492",
+          "point_id": "28f72d6a-ebb8-552c-b99b-215aacb3fe0d",
+          "file": "nist-800-30r1.pdf",
+          "page": 43,
+          "score": 4.081193923950195
+        },
+        {
+          "rank": 4,
+          "node_id": "1d773119faa21f4b52d9dffd0c932aca1fc2c735ba2aa1957ce732294130c725",
+          "point_id": "21f74619-33e5-5e63-9574-da70cd4de75b",
+          "file": "nist-800-30r1.pdf",
+          "page": 36,
+          "score": 3.925591468811035
+        },
+        {
+          "rank": 5,
+          "node_id": "8cd7a3be18274896a20e65508c83de060733d3508dbe7deac01e5aeffbf2fe4d",
+          "point_id": "25dd7f9a-5025-50bb-a469-06cbc6c35efc",
+          "file": "nist-800-30r1.pdf",
+          "page": 35,
+          "score": 3.882375478744507
+        }
+      ],
+      "dense": [
+        {
+          "rank": 1,
+          "file": "nist-800-30r1.pdf",
+          "page": 11,
+          "node_id": "e5952895364e4ce5cce1f9d26c2848f033f288a2ea4ff4ee8d0711be28d15ad3",
+          "score": 0.7467719002683636
+        },
+        {
+          "rank": 2,
+          "file": "nist-800-30r1.pdf",
+          "page": 60,
+          "node_id": "9fcf844b28082864e64ca8b581751901e7d71049e70c3f94841dc5240c51b225",
+          "score": 0.7330203728448152
+        },
+        {
+          "rank": 3,
+          "file": "nist-800-37r2.pdf",
+          "page": 61,
+          "node_id": "b832a8330234b78fc44bec055a89efce4c5a99560270e63f6c76f5c253f655ce",
+          "score": 0.7177654331838876
+        },
+        {
+          "rank": 4,
+          "file": "nist-800-37r2.pdf",
+          "page": 90,
+          "node_id": "cd7642558663d4ebc1cfad3a02405b66652a1326cc0370e69cf5c4735da01498",
+          "score": 0.7168196455415019
+        },
+        {
+          "rank": 5,
+          "file": "nist-800-37r2.pdf",
+          "page": 91,
+          "node_id": "cdd2220454f054c7321d234151f497ee28c2fa64bb911b7834a9776ef101dd50",
+          "score": 0.7091840665680753
+        }
+      ]
+    },
+    {
+      "id": "Q18",
+      "gold": {
+        "file": "nist-800-39.pdf",
+        "page": 18
+      },
+      "lexical_hit": false,
+      "dense_hit": false,
+      "lexical": [
+        {
+          "rank": 1,
+          "node_id": "df7ba92844d928e3becc7fb8ebebd456cf23d62b0fc39af7883e9b869ba1b6f4",
+          "point_id": "907771a5-f35f-5005-896a-1137dd622fe6",
+          "file": "nist-800-37r2.pdf",
+          "page": 94,
+          "score": 5.889665126800537
+        },
+        {
+          "rank": 2,
+          "node_id": "948d121299e511a6555fbb4f69374e356109473c9485ebb1ada6e201ecac9316",
+          "point_id": "f3f46a67-d6c0-557c-b619-a9fdf5d975b0",
+          "file": "nist-800-37r2.pdf",
+          "page": 101,
+          "score": 5.361790657043457
+        },
+        {
+          "rank": 3,
+          "node_id": "11bd77adc2e373e4724acbb083660b907a30a5eec1066932b4ff01b5c8b3a579",
+          "point_id": "1513bcc2-cb48-5b2b-b44b-165f0af0ea9b",
+          "file": "nist-800-37r2.pdf",
+          "page": 93,
+          "score": 4.881931781768799
+        },
+        {
+          "rank": 4,
+          "node_id": "a56360d51a9d5fd1c98ffa9956b1ab80dd2e8d1fcb86c41116d31624c4836a9b",
+          "point_id": "9dd78c6f-59b4-5f51-bed9-29c25da140b1",
+          "file": "nist-800-37r2.pdf",
+          "page": 53,
+          "score": 4.780635356903076
+        },
+        {
+          "rank": 5,
+          "node_id": "cdd2220454f054c7321d234151f497ee28c2fa64bb911b7834a9776ef101dd50",
+          "point_id": "875fb121-70e9-57f3-afc3-e9da367de89d",
+          "file": "nist-800-37r2.pdf",
+          "page": 91,
+          "score": 4.577362537384033
+        }
+      ],
+      "dense": [
+        {
+          "rank": 1,
+          "file": "nist-800-39.pdf",
+          "page": 19,
+          "node_id": "ca1f5b91279dacc239a6d85fd85349b8d266ae610796c76748113a9f018f6aad",
+          "score": 0.7274397686070044
+        },
+        {
+          "rank": 2,
+          "file": "nist-800-37r2.pdf",
+          "page": 56,
+          "node_id": "867e1cb396a126c530f2bada4edd1fc669ef7b37bf75f6cd0147bf5314624dbd",
+          "score": 0.7236667287201388
+        },
+        {
+          "rank": 3,
+          "file": "nist-800-39.pdf",
+          "page": 14,
+          "node_id": "1d277e7adc16320e0c52e2b92dc3dfd6851fcc93bfed4f8ac1bfb5f25ed847fe",
+          "score": 0.7160765675676554
+        },
+        {
+          "rank": 4,
+          "file": "nist-800-39.pdf",
+          "page": 20,
+          "node_id": "b9cc89b274e5bbff1d8be8f705e4da3cf946adca99eece3720e4bb4805729618",
+          "score": 0.7147229077304037
+        },
+        {
+          "rank": 5,
+          "file": "nist-800-39.pdf",
+          "page": 42,
+          "node_id": "fc2adcca12b1fcb2fc2e97f7f2b4c13cd08e6b918ad9255c5cb47c6097040aaa",
+          "score": 0.7100298027373921
+        }
+      ]
+    },
+    {
+      "id": "Q19",
+      "gold": {
+        "file": "nist-800-39.pdf",
+        "page": 26
+      },
+      "lexical_hit": true,
+      "dense_hit": true,
+      "lexical": [
+        {
+          "rank": 1,
+          "node_id": "3725e8bda56482a30e4612fcddbb39edd6c54e21992a3fa2c924ac3e89c43b01",
+          "point_id": "3b1381e7-602f-546b-b562-6a64225ca08b",
+          "file": "nist-800-39.pdf",
+          "page": 26,
+          "score": 6.3500590324401855
+        },
+        {
+          "rank": 2,
+          "node_id": "f0542c48415bd443c15bfb7b827daf7e0060e1215f7de6530bb8aa34217930b5",
+          "point_id": "ae47e1cf-7ef0-525c-aeb8-55a5a698f747",
+          "file": "nist-800-39.pdf",
+          "page": 26,
+          "score": 5.340793609619141
+        },
+        {
+          "rank": 3,
+          "node_id": "cdd2220454f054c7321d234151f497ee28c2fa64bb911b7834a9776ef101dd50",
+          "point_id": "875fb121-70e9-57f3-afc3-e9da367de89d",
+          "file": "nist-800-37r2.pdf",
+          "page": 91,
+          "score": 4.964757919311523
+        },
+        {
+          "rank": 4,
+          "node_id": "d3970d4328146e2eb3f5250fe511f6fedb080200317f7bf4d1b0672b918ab47c",
+          "point_id": "dec5e58d-1420-5f57-badd-fb046be7383c",
+          "file": "nist-800-37r2.pdf",
+          "page": 49,
+          "score": 4.769078254699707
+        },
+        {
+          "rank": 5,
+          "node_id": "11bd77adc2e373e4724acbb083660b907a30a5eec1066932b4ff01b5c8b3a579",
+          "point_id": "1513bcc2-cb48-5b2b-b44b-165f0af0ea9b",
+          "file": "nist-800-37r2.pdf",
+          "page": 93,
+          "score": 4.608198642730713
+        }
+      ],
+      "dense": [
+        {
+          "rank": 1,
+          "file": "nist-800-39.pdf",
+          "page": 26,
+          "node_id": "f0542c48415bd443c15bfb7b827daf7e0060e1215f7de6530bb8aa34217930b5",
+          "score": 0.8550371924360051
+        },
+        {
+          "rank": 2,
+          "file": "nist-800-39.pdf",
+          "page": 26,
+          "node_id": "3725e8bda56482a30e4612fcddbb39edd6c54e21992a3fa2c924ac3e89c43b01",
+          "score": 0.8016527481231768
+        },
+        {
+          "rank": 3,
+          "file": "nist-800-39.pdf",
+          "page": 19,
+          "node_id": "e17877cdc311f9e407c4f5bb43bc37de5e4a01f5027cae08d6def1ee3d3ddf9f",
+          "score": 0.7686296027349407
+        },
+        {
+          "rank": 4,
+          "file": "nist-800-39.pdf",
+          "page": 11,
+          "node_id": "262290f1673cfa87031bc96d3a522c13490ed7d1beadba0584f9ba130dca8616",
+          "score": 0.7636799902513
+        },
+        {
+          "rank": 5,
+          "file": "nist-800-39.pdf",
+          "page": 11,
+          "node_id": "238595feee814e083da2d4db7b06df9ec260382c044ecb0455b1a204300050ce",
+          "score": 0.7619532744420641
+        }
+      ]
+    },
+    {
+      "id": "Q20",
+      "gold": {
+        "file": "nist-800-39.pdf",
+        "page": 30
+      },
+      "lexical_hit": true,
+      "dense_hit": true,
+      "lexical": [
+        {
+          "rank": 1,
+          "node_id": "da3501c3357ed328ffeb5adb23764e7642360de78b0071069eca222d4bfdca0b",
+          "point_id": "c26a5f67-efd0-5ee2-af44-904249c51fcf",
+          "file": "nist-800-37r2.pdf",
+          "page": 9,
+          "score": 7.972255706787109
+        },
+        {
+          "rank": 2,
+          "node_id": "b759103cc4aed5786131155ddd477815f3b91f83d07c52006a1caceaecdbb986",
+          "point_id": "d01be7c9-6e49-50f7-b9de-10b5e9611a05",
+          "file": "nist-800-37r2.pdf",
+          "page": 63,
+          "score": 7.90616512298584
+        },
+        {
+          "rank": 3,
+          "node_id": "8ef9b554b119be1bce0e9b4c99709631e89a51eaf6914cdc92ef379e2cc133fc",
+          "point_id": "2d7f3cb4-c21b-52d9-b7de-605195fa170c",
+          "file": "nist-800-39.pdf",
+          "page": 27,
+          "score": 7.742711067199707
+        },
+        {
+          "rank": 4,
+          "node_id": "c3066e3817ebb7aa492782d1e158f61114556d24af54471041ee5479fbe1a4c9",
+          "point_id": "de678c36-91fd-50ba-a6dd-65cffd5d4720",
+          "file": "nist-800-39.pdf",
+          "page": 27,
+          "score": 4.786165714263916
+        },
+        {
+          "rank": 5,
+          "node_id": "1731a7ca050ab42498257df7d6dd2fac84c79f614d7480acd34fc93594f89b5c",
+          "point_id": "c74210fd-2937-59ef-9487-e6fe628af464",
+          "file": "nist-800-39.pdf",
+          "page": 30,
+          "score": 4.150914192199707
+        }
+      ],
+      "dense": [
+        {
+          "rank": 1,
+          "file": "nist-800-39.pdf",
+          "page": 27,
+          "node_id": "c3066e3817ebb7aa492782d1e158f61114556d24af54471041ee5479fbe1a4c9",
+          "score": 0.6986841900620966
+        },
+        {
+          "rank": 2,
+          "file": "nist-800-39.pdf",
+          "page": 25,
+          "node_id": "e6b6d543f1c08aedb86d29837d6febf699e96bc51310d73193e3a3352cd8f0d9",
+          "score": 0.6719758846077217
+        },
+        {
+          "rank": 3,
+          "file": "nist-800-39.pdf",
+          "page": 30,
+          "node_id": "1731a7ca050ab42498257df7d6dd2fac84c79f614d7480acd34fc93594f89b5c",
+          "score": 0.670710650763485
+        },
+        {
+          "rank": 4,
+          "file": "nist-800-30r1.pdf",
+          "page": 91,
+          "node_id": "a142d7293f692978ee8a8c0da1c482e27d57a07317b42ad503a3d5cc21ca0dd3",
+          "score": 0.6689884896690573
+        },
+        {
+          "rank": 5,
+          "file": "nist-800-39.pdf",
+          "page": 27,
+          "node_id": "8ef9b554b119be1bce0e9b4c99709631e89a51eaf6914cdc92ef379e2cc133fc",
+          "score": 0.6663818937152015
+        }
+      ]
+    }
+  ]
+}

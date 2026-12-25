@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bm25-keyword-retriever"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "chunk-size-benchmark==0.1.0",
+    "llama-index-retrievers-bm25==0.9.0",
+]
+
+[project.scripts]
+keyword-search = "bm25_keyword_retriever.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv.sources]
+chunk-size-benchmark = { path = "../../ai-d02-m07-chunk-size-benchmark/project", editable = true }
+dense-vector-retriever = { path = "../../ai-d02-m06-dense-vector-retriever/project", editable = true }
+qdrant-document-index = { path = "../../ai-d02-m05-persistent-qdrant-index/project", editable = true }
+local-text-embedding = { path = "../../ai-d02-m04-local-text-embedding/project", editable = true }
+document-chunker = { path = "../../ai-d02-m03-token-based-document-chunker/project", editable = true }
+page-aware-ingestion = { path = "../../ai-d02-m02-page-aware-pdf-ingestion/project", editable = true }
+corpus-benchmark = { path = "../../ai-d02-m01-document-corpus/project", editable = true }
+
+[dependency-groups]
+dev = ["pytest==8.3.5"]

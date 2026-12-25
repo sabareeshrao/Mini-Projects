@@ -74,6 +74,8 @@ jobs:
           cp ai-d01-m10-parallel-researchers/*.html ai-d01-m10-parallel-researchers/*.js _site/ai-d01-m10-parallel-researchers/
           cp ai-d01-m11-bounded-research-loop/*.html ai-d01-m11-bounded-research-loop/*.js _site/ai-d01-m11-bounded-research-loop/
           cp ai-d02-m07-chunk-size-benchmark/*.html ai-d02-m07-chunk-size-benchmark/*.js _site/ai-d02-m07-chunk-size-benchmark/
+          mkdir -p _site/ai-d02-m08-bm25-keyword-retriever
+          cp ai-d02-m08-bm25-keyword-retriever/*.html ai-d02-m08-bm25-keyword-retriever/*.js _site/ai-d02-m08-bm25-keyword-retriever/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
