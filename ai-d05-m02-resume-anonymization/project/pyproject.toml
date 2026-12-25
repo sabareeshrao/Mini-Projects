@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "resume-privacy"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["resume-extract==0.1.0"]
+
+[project.scripts]
+resume-privacy = "resume_privacy.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv.sources]
+resume-extract = { path = "../../ai-d05-m01-resume-dataset-extractor/project", editable = true }
+page-aware-ingestion = { path = "../../ai-d02-m02-page-aware-pdf-ingestion/project", editable = true }
+corpus-benchmark = { path = "../../ai-d02-m01-document-corpus/project", editable = true }
+
+[dependency-groups]
+dev = ["pytest==8.3.5"]

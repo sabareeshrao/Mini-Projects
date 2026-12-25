@@ -2,7 +2,7 @@
 
 Source: [original Day 05 workbook instructions](day-05-resume-matcher.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 12 mini-project specifications; 1 completed, 11 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 12 mini-project specifications; 2 completed, 10 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** pypdf/python-docx, Pydantic, RapidFuzz, pandas and scipy where needed; synthetic/authorized documents and local redaction before optional model calls. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -11,7 +11,7 @@ Source: [original Day 05 workbook instructions](day-05-resume-matcher.md). Read 
 | Order | Stable ID | Mini-project | Status |
 |---:|---|---|---|
 | 1 | [D05-M01](#d05-m01) | [Resume Dataset and PDF/DOCX Text Extractor](../ai-d05-m01-resume-dataset-extractor/) | Completed |
-| 2 | [D05-M02](#d05-m02) | Local Resume Contact Separation and Anonymization | Required pending |
+| 2 | [D05-M02](#d05-m02) | [Local Resume Contact Separation and Anonymization](../ai-d05-m02-resume-anonymization/) | Completed |
 | 3 | [D05-M03](#d05-m03) | Strict Candidate Schema and Retrying Extraction | Required pending |
 | 4 | [D05-M04](#d05-m04) | Structured Job Description Parser | Required pending |
 | 5 | [D05-M05](#d05-m05) | Canonical Skill Normalizer | Required pending |
@@ -37,9 +37,9 @@ Source: [original Day 05 workbook instructions](day-05-resume-matcher.md). Read 
 - **Acceptance criteria:** Test diverse layouts/empty files; preserve paragraph/page evidence; no scraping or invented data.
 
 <a name="d05-m02"></a>
-### D05-M02 — Local Resume Contact Separation and Anonymization
+### D05-M02 — [Local Resume Contact Separation and Anonymization](../ai-d05-m02-resume-anonymization/)
 
-- **Status:** Required pending.
+- **Status:** Completed — actual D05-M01 reader reused via locked sibling dependency; private ContactInfo record, redacted evidence and explicit local review gate, 41 passing tests and 84 replay steps. Heuristic rules cover the supported synthetic fixtures, not universal anonymity; no model calls. [Runnable source](../ai-d05-m02-resume-anonymization/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d05-m02-resume-anonymization/#step=0).
 - **Learning objective:** Separate private contact info before model extraction or scoring.
 - **Prerequisites and reuse:** [D05-M01](day-05-mini-projects.md#d05-m01) — Resume Dataset and PDF/DOCX Text Extractor.
 - **Build brief:** Locally separate identifying contact data into a private ContactInfo model before any optional model call. Create an anonymized scoring view excluding names, contact details, address, photo descriptions, education graduation years and gendered pronouns while retaining job-relevant role dates and experience. Test redaction on synthetic documents and prove scoring payloads/logs omit identifying fields; preserve a redacted evidence text for exact quote checks. Define a minimal local ContactInfo dataclass here or import the versioned contract before calling any model; the next project extends it into strict Pydantic. Do not keep a second competing contact representation in shared modules.
