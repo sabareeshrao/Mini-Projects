@@ -2,7 +2,7 @@
 
 Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 26 mini-project specifications; 3 completed, 23 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 26 mini-project specifications; 4 completed, 22 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** Local Python 3.12, Bash, uv/pytest, Pydantic, LangGraph and a local HTTP fixture; optional authorized model/search credentials only after offline tests. Introduce framework tools incrementally. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -13,7 +13,7 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 | 1 | [D01-M01](#d01-m01) | Basic LLM Application | Completed |
 | 2 | [D01-M21](#d01-m21) | Modular Python Project and Reproducible Test Environment | Completed |
 | 3 | [D01-M22](#d01-m22) | Python Typed Records and JSON Serialization | Completed |
-| 4 | [D01-M26](#d01-m26) | Model Messages, Prompt Templates and Response Controls | Required prerequisite pending |
+| 4 | [D01-M26](#d01-m26) | Model Messages, Prompt Templates and Response Controls | Completed |
 | 5 | [D01-M02](#d01-m02) | Structured Output Generator | Required pending |
 | 6 | [D01-M23](#d01-m23) | HTTP and JSON API Client Fundamentals | Required prerequisite pending |
 | 7 | [D01-M03](#d01-m03) | Web Search Tool | Required pending |
@@ -73,12 +73,12 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Acceptance criteria:** Load/dump round trip preserves IDs and null values; deterministic deduplication; invalid/missing fields and malformed JSON handled; no LLM.
 
 <a name="d01-m26"></a>
-### D01-M26 — Model Messages, Prompt Templates and Response Controls
+### D01-M26 — [Model Messages, Prompt Templates and Response Controls](../ai-d01-m26-model-messages-and-prompts/) (Completed)
 
-- **Status:** Required prerequisite pending — newly identified during the second audit.
+- **Status:** Completed — verified local fixture client, ordered role payloads, two templates, explicit model capabilities, budget checks and 20 pytest cases. No live model request was made.
 - **Learning objective:** Understand message roles, reusable prompt templates, model/output settings and token/context budgets between a plain LLM request and structured/tool outputs.
 - **Prerequisites and reuse:** [D01-M01](day-01-mini-projects.md#d01-m01) — Basic LLM Application; [D01-M21](day-01-mini-projects.md#d01-m21) — Modular Python Project and Reproducible Test Environment; [D01-M22](day-01-mini-projects.md#d01-m22) — Python Typed Records and JSON Serialization.
-- **Build brief:** Extend the concepts of the completed Basic LLM Application in a new, separate fixture-first project; teach system/developer instructions versus user input and the boundary between instructions and untrusted content, multi-message conversations and history trimming, template variables (treat user text as data), requested output length and token/context budgets, provider-supported randomness/model settings and usage metadata. Use the existing request adapter or injected fake provider, compare two templates on identical fixture inputs, preserve actual/unknown usage and keep any live call explicitly optional. No model training, tools or structured schema yet; check supported settings against the provider's documentation at implementation time rather than assuming a universal API.
+- **Build brief:** Extend the concepts of the completed Basic LLM Application in a new, separate fixture-first project; teach system/developer instructions versus user input and the boundary between instructions and untrusted content, multi-message conversations and history trimming, template variables (treat user text as data), requested output length and token/context budgets, provider-supported randomness/model settings and usage metadata. Use the existing request adapter or injected fake provider, compare two templates on identical fixture inputs, preserve actual/unknown usage and keep any live call explicitly optional. No model training, tools or structured schema yet; check supported settings against the provider's documentation at implementation time rather than assuming a universal API. [Runnable source and instructions](../ai-d01-m26-model-messages-and-prompts/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d01-m26-model-messages-and-prompts/#step=0).
 - **Example input:** Template 'Explain {topic} for a beginner'; topic='vectors'; two short prior messages, small output budget and scripted response with input/output usage; excessive history fixture.
 - **Expected output:** Ordered role/message payload, rendered template preserving user data, chosen supported model/output settings, bounded history, response text with measured or unknown usage and explicit fixture label.
 - **Acceptance criteria:** Check message order and template rendering, no user variable becomes a higher-priority instruction, enforce configured output/history budget, invalid/missing settings fail safely and fixture has no network calls; distinguish deterministic mock from actual model variability.
@@ -331,4 +331,4 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Expected output:** 600–1,000-word if sufficient sourced Markdown brief, sources/gaps; explicit refusal or failure when insufficient.
 - **Acceptance criteria:** End-to-end tests cover bounded research, verified/failed citations, checkpoint, streaming and comparison; don't fabricate benchmark results.
 
-**Next implementation:** [D01-M26 — Model Messages, Prompt Templates and Response Controls](#d01-m26), then the exact dependency order above, only when requested.
+**Next implementation:** [D01-M02 — Structured Output Generator](#d01-m02), then the exact dependency order above, only when requested.

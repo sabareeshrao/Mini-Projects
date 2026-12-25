@@ -1,0 +1,4 @@
+[
+  {"role": "user", "content": "What is a scalar?"},
+  {"role": "assistant", "content": "A scalar has magnitude only."}
+]

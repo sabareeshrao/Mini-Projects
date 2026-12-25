@@ -38,4 +38,7 @@ Contact contact = <span class="kw">new</span> Contact(
     id: str
     title: str
     <span class="active">tags: tuple[str, ...]</span>
-    url: str | None = None</pre><div class="response">17 pytest cases passed · stable IDs and nulls preserved.</div></div></article></section><footer>Browser replay is static and interactive. Run each included project in its own local language environment for live execution.</footer></main></body></html>
+    url: str | None = None</pre><div class="response">17 pytest cases passed · stable IDs and nulls preserved.</div></div></article><article class="project"><div><div class="tag">Beginner · AI 01 · Deep Research prerequisite</div><h3>Model Messages, Prompt Templates and Response Controls</h3><p>Render two prompt templates, preserve role boundaries, validate model settings and trim conversation history against a local fixture budget.</p><div class="stats">Introduction + 80 guided steps · Python 3.12 · pytest · Offline fixture client</div><a class="launch" href="ai-d01-m26-model-messages-and-prompts/#step=0">Open simulator ↗</a></div><div class="preview" aria-label="Preview of message and output budgeting"><div class="preview-top">settings.py · Context budget</div><pre>available = settings.context_budget - settings.max_output_tokens
+kept = list(history)
+<span class="kw">while</span> input_units([first, *kept, latest]) &gt; available:
+    <span class="active">kept = kept[2:]</span></pre><div class="response">20 pytest cases passed · scripted local responses only.</div></div></article></section><footer>Browser replay is static and interactive. Run each included project in its own local language environment for live execution.</footer></main></body></html>
