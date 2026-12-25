@@ -2,7 +2,7 @@
 
 Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 26 mini-project specifications; 15 completed, 11 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 26 mini-project specifications; 16 completed, 10 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** Local Python 3.12, Bash, uv/pytest, Pydantic, LangGraph and a local HTTP fixture; optional authorized model/search credentials only after offline tests. Introduce framework tools incrementally. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -25,7 +25,7 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 | 13 | [D01-M09](#d01-m09) | Research Question Planner | Completed |
 | 14 | [D01-M24](#d01-m24) | Asynchronous I/O and Bounded Task Concurrency | Completed |
 | 15 | [D01-M10](#d01-m10) | Parallel Researchers with LangGraph Send | Completed |
-| 16 | [D01-M11](#d01-m11) | Reflection and Bounded Research Loop | Required pending |
+| 16 | [D01-M11](#d01-m11) | Reflection and Bounded Research Loop | Completed |
 | 17 | [D01-M12](#d01-m12) | Citation-Aware Report Writer | Required pending |
 | 18 | [D01-M25](#d01-m25) | Evaluation Dataset and Metrics Calculator | Required prerequisite pending |
 | 19 | [D01-M13](#d01-m13) | Deterministic Citation Validator | Required pending |
@@ -209,15 +209,16 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Verified implementation:** Three Send branches with one permanent error preserve four grounded fixture findings; five successful branches merge ten. Measured active capacity 1/2/3, bounded retry/backoff for scripted 429, rejection of forged references, timeout and insufficient evidence, all branches accounted for, earlier state preserved. Local evidence IDs remain branch scoped; merged source registry uses exact URL keys. No live service or empirical claims.
 
 <a name="d01-m11"></a>
-### D01-M11 — Reflection and Bounded Research Loop
+### D01-M11 — [Reflection and Bounded Research Loop](../ai-d01-m11-bounded-research-loop/) (Completed)
 
-- **Status:** Required pending.
+- **Status:** Completed — actual bounded LangGraph reflection, targeted Send, inherited reducers and 24 pytest cases passed; scripted offline providers only. [Runnable source and instructions](../ai-d01-m11-bounded-research-loop/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d01-m11-bounded-research-loop/#step=0).
 - **Learning objective:** Use structured gap detection to trigger a bounded second search.
 - **Prerequisites and reuse:** [D01-M10](day-01-mini-projects.md#d01-m10) — Parallel Researchers with LangGraph Send.
 - **Build brief:** Feed the question and findings into a reflector that returns structured gaps and a done flag. Route missing topics back into research, increment the round counter, stop after at most two additional research rounds (or sooner when done), and configure a graph recursion limit as a second safeguard. Demonstrate both an early finish and a forced stop.
 - **Example input:** Findings with one unanswered subquestion; fixture that always reports gaps.
 - **Expected output:** Additional research plan, round trace and terminal reason.
 - **Acceptance criteria:** At most two extra rounds and recursion cap; demonstrate done and forced stop.
+- **Verified implementation:** Early completion in initial round zero (six findings), exact missing-question recovery in round one (six total findings), persistent gap capped at round two (four retained findings), malformed reflection and actual GraphRecursionError safe stops. Strict response shape and topical lexical guard; actual prior researcher reused via pinned builder node adapter, with no prior source changes. Local fixture responses only; no live semantic sufficiency guarantee.
 
 ## Verified report generation
 
@@ -333,4 +334,4 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Expected output:** 600–1,000-word if sufficient sourced Markdown brief, sources/gaps; explicit refusal or failure when insufficient.
 - **Acceptance criteria:** End-to-end tests cover bounded research, verified/failed citations, checkpoint, streaming and comparison; don't fabricate benchmark results.
 
-**Next implementation:** [D01-M11 — Reflection and Bounded Research Loop](#d01-m11), then the exact dependency order above, only when requested.
+**Next implementation:** [D01-M12 — Citation-Aware Report Writer](#d01-m12), then the exact dependency order above, only when requested.

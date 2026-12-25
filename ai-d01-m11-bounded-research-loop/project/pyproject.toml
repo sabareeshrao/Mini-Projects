@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bounded-research-loop"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["parallel-researchers==0.1.0", "langgraph==1.0.5", "pydantic==2.12.5"]
+
+[project.scripts]
+research-loop = "research_loop.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv.sources]
+parallel-researchers = { path = "../../ai-d01-m10-parallel-researchers/project" }
+research-question-planner = { path = "../../ai-d01-m09-research-question-planner/project" }
+langgraph-state-reducers = { path = "../../ai-d01-m08-langgraph-state-reducers/project" }
+grounded-claim-extraction = { path = "../../ai-d01-m07-grounded-claim-extraction/project" }
+structured-output-generator = { path = "../../ai-d01-m02-structured-output-generator/project" }
+search-evidence-store = { path = "../../ai-d01-m06-search-evidence-store/project" }
+prompt-controls = { path = "../../ai-d01-m26-model-messages-and-prompts/project" }
+web-search-tool = { path = "../../ai-d01-m03-web-search-tool/project" }
+http-json-client = { path = "../../ai-d01-m23-http-json-api-client/project" }
+source-catalog = { path = "../../ai-d01-m22-python-typed-records/project" }
+
+[dependency-groups]
+dev = ["pytest==8.3.5"]
