@@ -2,7 +2,7 @@
 
 Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 15 mini-project specifications; 3 completed, 12 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 15 mini-project specifications; 4 completed, 11 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** SQLite/Chinook or synthetic database, sqlglot, pandas/matplotlib and FastAPI; no writable production DB. Teach SQL and DataFrame foundations before generation/presentation. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -13,7 +13,7 @@ Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the
 | 1 | [D04-M01](#d04-m01) | SQL Query Fundamentals with SQLite | Completed |
 | 2 | [D04-M02](#d04-m02) | Read-Only Chinook Explorer and Gold SQL Dataset | Completed |
 | 3 | [D04-M03](#d04-m03) | Business Glossary and Metric Lookup | Completed |
-| 4 | [D04-M04](#d04-m04) | Schema Discovery and Safe Schema Linking | Required pending |
+| 4 | [D04-M04](#d04-m04) | Schema Discovery and Safe Schema Linking | Completed |
 | 5 | [D04-M05](#d04-m05) | Schema-Grounded Text-to-SQL Generator | Required pending |
 | 6 | [D04-M06](#d04-m06) | Ambiguous Question Clarification | Required pending |
 | 7 | [D04-M07](#d04-m07) | SQL AST and Data-Access Validator | Required pending |
@@ -62,12 +62,12 @@ Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the
 - **Acceptance criteria:** At least eight definitions; revenue correct; missing/ambiguous term handled.
 
 <a name="d04-m04"></a>
-### D04-M04 — Schema Discovery and Safe Schema Linking
+### D04-M04 — [Schema Discovery and Safe Schema Linking](../ai-d04-m04-schema-linking/) (Completed)
 
-- **Status:** Required pending.
+- **Status:** Completed — actual five-table authorized Chinook view, strict typed deterministic/provided-JSON selection, four real foreign-key edges, automatic join bridges, projected DDL and at most three sanitized selected-only rows per table; 29 pytest checks, installed CLI and replay verified. No live model or SQL generation at this stage.
 - **Learning objective:** Select authorized schema context and join bridges.
 - **Prerequisites and reuse:** [D01-M02](day-01-mini-projects.md#d01-m02) — Structured Output Generator; [D04-M02](day-04-mini-projects.md#d04-m02) — Read-Only Chinook Explorer and Gold SQL Dataset; [D04-M03](day-04-mini-projects.md#d04-m03) — Business Glossary and Metric Lookup.
-- **Build brief:** Discover only allowlisted table names, CREATE statements, columns, keys/joins and latest data date. Select relevant authorized tables and any necessary join bridges with validated structured output, fetch only their schema and up to three sanitized sample rows, plus matching glossary entries. Test missing/invented tables, restricted columns, multi-table joins and context bounds; explain scaled warehouse schema retrieval.
+- **Build brief:** Discover only allowlisted table names, CREATE statements, columns, keys/joins and latest data date. Select relevant authorized tables and any necessary join bridges with validated structured output, fetch only their schema and up to three sanitized sample rows, plus matching glossary entries. Test missing/invented tables, restricted columns, multi-table joins and context bounds; explain scaled warehouse schema retrieval. [Runnable source and instructions](../ai-d04-m04-schema-linking/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d04-m04-schema-linking/#step=0).
 - **Example input:** Question about genres/revenue; known tables including restricted fields.
 - **Expected output:** Only relevant authorized schema/sample rows and glossary entries.
 - **Acceptance criteria:** ≤3 sanitized rows/table; reject invented table; required bridge included; no restricted values.
