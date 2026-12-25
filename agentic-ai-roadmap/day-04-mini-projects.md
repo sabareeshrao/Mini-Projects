@@ -2,7 +2,7 @@
 
 Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 15 mini-project specifications; 5 implemented, 10 required pending (D04-M05 live model evaluation unverified). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 15 mini-project specifications; 6 implemented, 9 required pending (D04-M05/M06 live model evaluation unverified). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** SQLite/Chinook or synthetic database, sqlglot, pandas/matplotlib and FastAPI; no writable production DB. Teach SQL and DataFrame foundations before generation/presentation. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -15,7 +15,7 @@ Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the
 | 3 | [D04-M03](#d04-m03) | Business Glossary and Metric Lookup | Completed |
 | 4 | [D04-M04](#d04-m04) | Schema Discovery and Safe Schema Linking | Completed |
 | 5 | [D04-M05](#d04-m05) | Schema-Grounded Text-to-SQL Generator | Implemented; fixture/protocol verified, live model eval pending |
-| 6 | [D04-M06](#d04-m06) | Ambiguous Question Clarification | Required pending |
+| 6 | [D04-M06](#d04-m06) | Ambiguous Question Clarification | Implemented; benchmark pause/resume verified, live model eval pending |
 | 7 | [D04-M07](#d04-m07) | SQL AST and Data-Access Validator | Required pending |
 | 8 | [D04-M08](#d04-m08) | Read-Only SQL Executor with Timeout | Required pending |
 | 9 | [D04-M09](#d04-m09) | Bounded SQL Self-Correction Graph | Required pending |
@@ -86,12 +86,12 @@ Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the
 - **Acceptance criteria:** Validate output schema on ten easy cases; no execution or SELECT *; malformed output fails safely.
 
 <a name="d04-m06"></a>
-### D04-M06 — Ambiguous Question Clarification
+### D04-M06 — [Ambiguous Question Clarification](../ai-d04-m06-ambiguous-question-clarification/) (Implemented)
 
-- **Status:** Required pending.
+- **Status:** Implementation verified — all three original ambiguous benchmark cases pause and resume, ten explicit choices including missing comparison period, bounded typed caller-managed JSON, actual previous generation and schema context, 43 pytest checks, no generated SQL executed. Curated recognition and scripted replies verified; live model inference remains unmeasured.
 - **Learning objective:** Pause rather than invent ambiguous metrics.
 - **Prerequisites and reuse:** [D04-M05](day-04-mini-projects.md#d04-m05) — Schema-Grounded Text-to-SQL Generator.
-- **Build brief:** Detect unclear metric, time range or comparison definitions and return a concise question with plausible choices instead of silently guessing. Preserve the original request and clarification in state, then resume generation with the resolved definition; test the three ambiguous benchmark questions and verify no SQL executes while clarification is pending.
+- **Build brief:** Detect unclear metric, time range or comparison definitions and return a concise question with plausible choices instead of silently guessing. Preserve the original request and clarification in state, then resume generation with the resolved definition; test the three ambiguous benchmark questions and verify no SQL executes while clarification is pending. [Runnable source and instructions](../ai-d04-m06-ambiguous-question-clarification/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d04-m06-ambiguous-question-clarification/#step=0).
 - **Example input:** 'Best customers?' without definition.
 - **Expected output:** Clarifying question with options; no executed SQL.
 - **Acceptance criteria:** All three ambiguous benchmark cases clarify; resume only after resolution.

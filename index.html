@@ -92,6 +92,10 @@ Selected schema: Genre · InvoiceLine · Track
 <span class="active">10/10 scripted drafts accepted</span>
 SQL + explanation + clarification fields
 executed: 0 · accuracy: unmeasured</pre><div class="response">39 pytest checks passed · live inference pending.</div></div></article>
+<article class="project"><div><div class="tag">AI Day 04 · Text-to-SQL · D04-M06</div><h3>Ambiguous Question Clarification</h3><p>Pause ambiguous questions, preserve an explicit user choice and conversation state, then resume the existing grounded SQL generator.</p><div class="stats">Introduction + 117 guided steps · Python 3.12 · SQLite · Pydantic · pytest</div><a class="launch" href="ai-d04-m06-ambiguous-question-clarification/#step=0">Open simulator ↗</a></div><div class="preview" aria-label="Preview of explicit clarification"><div class="preview-top">sql-clarify · Best customers?</div><pre>Highest revenue or most invoices?
+<span class="active">pending · 0 model calls</span>
+Choose: top_revenue → resume
+draft · 1 completion · no execution</pre><div class="response">43 pytest checks passed · 3 benchmark cases · 10 choices.</div></div></article>
 <article class="project"><div><div class="tag">Beginner · AI Day 02 · RAG evaluation foundation</div><h3>Document Corpus and Gold-Standard Q&amp;A Dataset</h3><p>Freeze three public PDFs, author 30 page-grounded benchmark questions, and validate file identity, page references and unanswerable labels before retrieval.</p><div class="stats">Introduction + 96 guided steps · Python 3.12 · pypdf · JSONL · pytest</div><a class="launch" href="ai-d02-m01-document-corpus/#step=0">Open simulator ↗</a></div><div class="preview" aria-label="Preview of the benchmark validator output"><div class="preview-top">corpus-benchmark · full validation</div><pre>FULL CORPUS: 3 PDFs, 366 pages
 Questions: 30
 <span class="active">single=20 · multi=5 · unanswerable=5</span>PASS: checksums, page bounds and anchors</pre><div class="response">17 pytest tests passed · no model calls.</div></div></article>

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sql-clarify"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "sql-draft==0.1.0", "schema-link==0.1.0", "business-glossary==0.1.0",
+    "structured-output-generator==0.1.0", "prompt-controls==0.1.0", "pydantic==2.12.5",
+]
+
+[tool.uv.sources]
+sql-draft = { path = "../../ai-d04-m05-text-to-sql-generator/project" }
+schema-link = { path = "../../ai-d04-m04-schema-linking/project" }
+business-glossary = { path = "../../ai-d04-m03-business-glossary/project" }
+structured-output-generator = { path = "../../ai-d01-m02-structured-output-generator/project" }
+prompt-controls = { path = "../../ai-d01-m26-model-messages-and-prompts/project" }
+chinook-gold = { path = "../../ai-d04-m02-chinook-gold-dataset/project" }
+store-sql = { path = "../../ai-d04-m01-sql-query-fundamentals/project" }
+
+[project.scripts]
+sql-clarify = "sql_clarify.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[dependency-groups]
+dev = ["pytest==8.3.5"]

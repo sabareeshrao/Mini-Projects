@@ -59,6 +59,8 @@ jobs:
           cp ai-d01-m06-search-evidence-store/*.html ai-d01-m06-search-evidence-store/*.js _site/ai-d01-m06-search-evidence-store/
           cp ai-d04-m04-schema-linking/*.html ai-d04-m04-schema-linking/*.js _site/ai-d04-m04-schema-linking/
           cp ai-d04-m05-text-to-sql-generator/*.html ai-d04-m05-text-to-sql-generator/*.js _site/ai-d04-m05-text-to-sql-generator/
+          mkdir -p _site/ai-d04-m06-ambiguous-question-clarification
+          cp ai-d04-m06-ambiguous-question-clarification/*.html ai-d04-m06-ambiguous-question-clarification/*.js _site/ai-d04-m06-ambiguous-question-clarification/
           cp ai-d01-m07-grounded-claim-extraction/*.html ai-d01-m07-grounded-claim-extraction/*.js _site/ai-d01-m07-grounded-claim-extraction/
           cp ai-d02-m05-persistent-qdrant-index/*.html ai-d02-m05-persistent-qdrant-index/*.js _site/ai-d02-m05-persistent-qdrant-index/
           cp ai-d01-m08-langgraph-state-reducers/*.html ai-d01-m08-langgraph-state-reducers/*.js _site/ai-d01-m08-langgraph-state-reducers/
