@@ -63,6 +63,10 @@ FROM customers AS c
 LEFT JOIN orders AS o ON c.id = o.customer_id
 LEFT JOIN order_items AS i ON o.id = i.order_id
 GROUP BY c.id, c.name ORDER BY c.id</pre><div class="response">Ada: 3800 · Ben: 900 · Cy: 0 cents · 16 pytest checks passed.</div></div></article>
+<article class="project"><div><div class="tag">AI Day 04 · Text-to-SQL · D04-M02</div><h3>Read-Only Chinook Explorer and Gold SQL Dataset</h3><p>Inspect the official Chinook SQLite fixture, execute safe reference SQL and build 30 reproducible benchmark cases before any model tuning.</p><div class="stats">Introduction + 124 guided steps · Python 3.12 · SQLite · Chinook · JSONL · pytest</div><a class="launch" href="ai-d04-m02-chinook-gold-dataset/#step=0">Open simulator ↗</a></div><div class="preview" aria-label="Preview of the generated SQL benchmark"><div class="preview-top">chinook-gold · build-gold</div><pre>11 tables · 3,503 tracks · 412 invoices
+<span class="active">30 cases · 27 answered · 3 clarify</span>
+10 single · 12 joins · 5 time · 3 ambiguous
+Latest invoice: 2025-12-22</pre><div class="response">18 pytest checks passed · read-only execution.</div></div></article>
 <article class="project"><div><div class="tag">Beginner · AI Day 02 · RAG evaluation foundation</div><h3>Document Corpus and Gold-Standard Q&amp;A Dataset</h3><p>Freeze three public PDFs, author 30 page-grounded benchmark questions, and validate file identity, page references and unanswerable labels before retrieval.</p><div class="stats">Introduction + 96 guided steps · Python 3.12 · pypdf · JSONL · pytest</div><a class="launch" href="ai-d02-m01-document-corpus/#step=0">Open simulator ↗</a></div><div class="preview" aria-label="Preview of the benchmark validator output"><div class="preview-top">corpus-benchmark · full validation</div><pre>FULL CORPUS: 3 PDFs, 366 pages
 Questions: 30
 <span class="active">single=20 · multi=5 · unanswerable=5</span>PASS: checksums, page bounds and anchors</pre><div class="response">17 pytest tests passed · no model calls.</div></div></article>

@@ -2,7 +2,7 @@
 
 Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 15 mini-project specifications; 1 completed, 14 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 15 mini-project specifications; 2 completed, 13 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** SQLite/Chinook or synthetic database, sqlglot, pandas/matplotlib and FastAPI; no writable production DB. Teach SQL and DataFrame foundations before generation/presentation. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -11,7 +11,7 @@ Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the
 | Order | Stable ID | Mini-project | Status |
 |---:|---|---|---|
 | 1 | [D04-M01](#d04-m01) | SQL Query Fundamentals with SQLite | Completed |
-| 2 | [D04-M02](#d04-m02) | Read-Only Chinook Explorer and Gold SQL Dataset | Required pending |
+| 2 | [D04-M02](#d04-m02) | Read-Only Chinook Explorer and Gold SQL Dataset | Completed |
 | 3 | [D04-M03](#d04-m03) | Business Glossary and Metric Lookup | Required pending |
 | 4 | [D04-M04](#d04-m04) | Schema Discovery and Safe Schema Linking | Required pending |
 | 5 | [D04-M05](#d04-m05) | Schema-Grounded Text-to-SQL Generator | Required pending |
@@ -40,12 +40,12 @@ Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the
 - **Acceptance criteria:** Test simple filters, aggregations, NULL/LEFT JOIN, parameters and deterministic expected rows; no model.
 
 <a name="d04-m02"></a>
-### D04-M02 — Read-Only Chinook Explorer and Gold SQL Dataset
+### D04-M02 — [Read-Only Chinook Explorer and Gold SQL Dataset](../ai-d04-m02-chinook-gold-dataset/) (Completed)
 
-- **Status:** Required pending.
+- **Status:** Completed — official Chinook v1.4.5 loaded, 30 gold cases regenerated (27 directly answerable, three clarification-first), 18 pytest cases, read-only protection, installed CLI and replay verified.
 - **Learning objective:** Create a read-only realistic benchmark after SQL basics.
 - **Prerequisites and reuse:** [D04-M01](day-04-mini-projects.md#d04-m01) — SQL Query Fundamentals with SQLite.
-- **Build brief:** Prepare local Chinook or synthetic equivalent, open SQLite with URI mode=ro, inspect tables and execute known safe single-table, join and aggregate queries. Before agent tuning, author 30 evals: 10 single-table, 12 joins/aggregations, five time comparisons and three ambiguous; save executed gold results for 27 unambiguous and expected clarification/resolved gold SQL for three. Test read-only write rejection; use dataset-relative latest date. Reuse the SQL fundamentals exercises; scaffold the more complex 30-query truth set by level rather than assuming a beginner can write all benchmark SQL without preparation.
+- **Build brief:** Prepare local Chinook or synthetic equivalent, open SQLite with URI mode=ro, inspect tables and execute known safe single-table, join and aggregate queries. Before agent tuning, author 30 evals: 10 single-table, 12 joins/aggregations, five time comparisons and three ambiguous; save executed gold results for 27 unambiguous and expected clarification/resolved gold SQL for three. Test read-only write rejection; use dataset-relative latest date. Reuse the SQL fundamentals exercises; scaffold the more complex 30-query truth set by level rather than assuming a beginner can write all benchmark SQL without preparation. [Runnable source and instructions](../ai-d04-m02-chinook-gold-dataset/project/README.md) · [Gold JSONL](../ai-d04-m02-chinook-gold-dataset/project/evals/sql_eval.jsonl) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d04-m02-chinook-gold-dataset/#step=0).
 - **Example input:** Chinook sample or equivalent fixtures; 30 question cases.
 - **Expected output:** Read-only query output, 27 executed gold cases and three clarification records.
 - **Acceptance criteria:** Verify 10 single/12 join/5 time/3 ambiguous; writes rejected; dates anchored to dataset.
