@@ -2,22 +2,24 @@
 
 Source: [original Day 13 workbook instructions](day-13-debate-fact-check.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 10 mini-project specifications; 0 completed, 10 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the explicit dependencies; reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 10 mini-project specifications; 0 completed, 10 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
-## Project index
+**Just-in-time tool readiness:** Supported Microsoft Agent Framework orchestration/group-chat APIs, frozen evidence and classification metric helper; local fixture judges by default. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
-| ID | Mini-project | Status |
-|---|---|---|
-| [D13-M01](#d13-m01) | Labeled Fact-Checking Benchmark | Required pending |
-| [D13-M02](#d13-m02) | Shared Evidence Gathering Agent | Required pending |
-| [D13-M03](#d13-m03) | Evidence-Bound Proponent and Skeptic | Required pending |
-| [D13-M04](#d13-m04) | Bounded Group Chat Moderator | Required pending |
-| [D13-M05](#d13-m05) | Independent Verdict Judge | Required pending |
-| [D13-M06](#d13-m06) | Single-Agent and Self-Consistency Baselines | Required pending |
-| [D13-M07](#d13-m07) | Confidence-Gated Debate Router | Required pending |
-| [D13-M08](#d13-m08) | Classification and Calibration Benchmark | Required pending |
-| [D13-M09](#d13-m09) | Debate Error Analysis | Required pending |
-| [D13-M10](#d13-m10) | Multi-Agent Debate Fact-Checker (Day 13 Integration) | Required pending |
+## Learning-order index
+
+| Order | Stable ID | Mini-project | Status |
+|---:|---|---|---|
+| 1 | [D13-M01](#d13-m01) | Labeled Fact-Checking Benchmark | Required pending |
+| 2 | [D13-M02](#d13-m02) | Shared Evidence Gathering Agent | Required pending |
+| 3 | [D13-M03](#d13-m03) | Evidence-Bound Proponent and Skeptic | Required pending |
+| 4 | [D13-M04](#d13-m04) | Bounded Group Chat Moderator | Required pending |
+| 5 | [D13-M05](#d13-m05) | Independent Verdict Judge | Required pending |
+| 6 | [D13-M06](#d13-m06) | Single-Agent and Self-Consistency Baselines | Required pending |
+| 7 | [D13-M07](#d13-m07) | Confidence-Gated Debate Router | Required pending |
+| 8 | [D13-M08](#d13-m08) | Classification and Calibration Benchmark | Required pending |
+| 9 | [D13-M09](#d13-m09) | Debate Error Analysis | Required pending |
+| 10 | [D13-M10](#d13-m10) | Multi-Agent Debate Fact-Checker (Day 13 Integration) | Required pending |
 
 ## Evidence and debate
 
@@ -48,7 +50,7 @@ Source: [original Day 13 workbook instructions](day-13-debate-fact-check.md). Re
 
 - **Status:** Required pending.
 - **Learning objective:** Construct complementary evidence-bound debate roles.
-- **Prerequisites and reuse:** [D13-M02](day-13-mini-projects.md#d13-m02) — Shared Evidence Gathering Agent; [D01-M14](day-01-mini-projects.md#d01-m14) — Semantic Citation Support Checker; [D08-M04](day-08-mini-projects.md#d08-m04) — Microsoft Agent Framework Tool Adapter.
+- **Prerequisites and reuse:** [D13-M02](day-13-mini-projects.md#d13-m02) — Shared Evidence Gathering Agent; [D01-M14](day-01-mini-projects.md#d01-m14) — Semantic Citation Support Checker; [D08-M04](day-08-mini-projects.md#d08-m04) — Microsoft Agent Framework Tool Adapter; [D08-M12](day-08-mini-projects.md#d08-m12) — Microsoft Agent Framework Single-Agent Foundations.
 - **Build brief:** Implement two separately testable Agent Framework participants: one builds strongest supported case, the other identifies contradictions or gaps. Limit turns to 120 words, require valid evidence IDs and allow agreement/insufficiency rather than forcing a false claim.
 - **Example input:** Claim with contradictory and supporting passages.
 - **Expected output:** Proponent and Skeptic arguments ≤120 words with E IDs.
@@ -105,7 +107,7 @@ Source: [original Day 13 workbook instructions](day-13-debate-fact-check.md). Re
 
 - **Status:** Required pending.
 - **Learning objective:** Measure classification, calibration and cost across methods.
-- **Prerequisites and reuse:** [D13-M01](day-13-mini-projects.md#d13-m01) — Labeled Fact-Checking Benchmark; [D13-M05](day-13-mini-projects.md#d13-m05) — Independent Verdict Judge; [D13-M06](day-13-mini-projects.md#d13-m06) — Single-Agent and Self-Consistency Baselines; [D13-M07](day-13-mini-projects.md#d13-m07) — Confidence-Gated Debate Router.
+- **Prerequisites and reuse:** [D13-M01](day-13-mini-projects.md#d13-m01) — Labeled Fact-Checking Benchmark; [D13-M05](day-13-mini-projects.md#d13-m05) — Independent Verdict Judge; [D13-M06](day-13-mini-projects.md#d13-m06) — Single-Agent and Self-Consistency Baselines; [D13-M07](day-13-mini-projects.md#d13-m07) — Confidence-Gated Debate Router; [D01-M25](day-01-mini-projects.md#d01-m25) — Evaluation Dataset and Metrics Calculator.
 - **Build brief:** Evaluate the three core systems on all 60 claims and the gated variant under the same evidence. Calculate accuracy, macro-F1, confusion matrix, tokens, latency and per-confidence-bin reliability chart with sample counts; distinguish model confidence from calibrated probabilities.
 - **Example input:** 60 frozen claims × core systems and gated variant.
 - **Expected output:** Accuracy, macro-F1, confusion matrix, reliability bins, usage.
@@ -132,4 +134,3 @@ Source: [original Day 13 workbook instructions](day-13-debate-fact-check.md). Re
 - **Example input:** Claim altered date, missing evidence and gated run.
 - **Expected output:** Evidence, debate trace, confidence/verdict and benchmark reports.
 - **Acceptance criteria:** Check citations/stop/NEI and cost threshold; reuse client pattern; no false certainty.
-

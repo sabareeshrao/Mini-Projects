@@ -2,22 +2,25 @@
 
 Source: [original Day 16 workbook instructions](day-16-meeting-intelligence.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 10 mini-project specifications; 0 completed, 9 required pending, 1 optional stretch pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the explicit dependencies; reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 11 mini-project specifications; 0 completed, 10 required pending, 1 optional stretch pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
-## Project index
+**Just-in-time tool readiness:** FFmpeg/ffprobe and faster-whisper local runtime, user-authorized recordings, optional permitted vision/diarization/translation with accepted terms; no unauthorized media sharing or audio reconstruction. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
-| ID | Mini-project | Status |
-|---|---|---|
-| [D16-M01](#d16-m01) | Meeting Dataset and Evidence Schemas | Required pending |
-| [D16-M02](#d16-m02) | Media Extraction and Timestamped Transcription | Required pending |
-| [D16-M03](#d16-m03) | Long Transcript Windowing | Required pending |
-| [D16-M04](#d16-m04) | Parallel Structured Meeting Extraction | Required pending |
-| [D16-M05](#d16-m05) | Evidence-Aware Merge and Meeting Summary | Required pending |
-| [D16-M06](#d16-m06) | Video Keyframe and Slide Context Extractor | Required pending |
-| [D16-M07](#d16-m07) | Optional Speaker Labels and Translated Summary | Optional stretch pending |
-| [D16-M08](#d16-m08) | Follow-Up Draft and Calendar Export Gate | Required pending |
-| [D16-M09](#d16-m09) | Transcript and Action-Item Evaluation | Required pending |
-| [D16-M10](#d16-m10) | Meeting Intelligence Agent (Day 16 Integration) | Required pending |
+## Learning-order index
+
+| Order | Stable ID | Mini-project | Status |
+|---:|---|---|---|
+| 1 | [D16-M01](#d16-m01) | Meeting Dataset and Evidence Schemas | Required pending |
+| 2 | [D16-M11](#d16-m11) | Local Media Inspection and FFmpeg Audio Extraction | Required prerequisite pending |
+| 3 | [D16-M02](#d16-m02) | Media Extraction and Timestamped Transcription | Required pending |
+| 4 | [D16-M03](#d16-m03) | Long Transcript Windowing | Required pending |
+| 5 | [D16-M04](#d16-m04) | Parallel Structured Meeting Extraction | Required pending |
+| 6 | [D16-M05](#d16-m05) | Evidence-Aware Merge and Meeting Summary | Required pending |
+| 7 | [D16-M06](#d16-m06) | Video Keyframe and Slide Context Extractor | Required pending |
+| 8 | [D16-M07](#d16-m07) | Optional Speaker Labels and Translated Summary | Optional stretch pending |
+| 9 | [D16-M08](#d16-m08) | Follow-Up Draft and Calendar Export Gate | Required pending |
+| 10 | [D16-M09](#d16-m09) | Transcript and Action-Item Evaluation | Required pending |
+| 11 | [D16-M10](#d16-m10) | Meeting Intelligence Agent (Day 16 Integration) | Required pending |
 
 ## Multimodal input and timestamped records
 
@@ -32,16 +35,27 @@ Source: [original Day 16 workbook instructions](day-16-meeting-intelligence.md).
 - **Expected output:** ActionItem/Decision/Question schema and human truth labels.
 - **Acceptance criteria:** No invented owners/dates; timestamp validates within source; keep gold separate.
 
+<a name="d16-m11"></a>
+### D16-M11 — Local Media Inspection and FFmpeg Audio Extraction
+
+- **Status:** Required prerequisite pending — newly identified during the second audit.
+- **Learning objective:** Understand media containers, audio tracks, duration, sample rate, channels and absolute time before transcription.
+- **Prerequisites and reuse:** [D01-M21](day-01-mini-projects.md#d01-m21) — Modular Python Project and Reproducible Test Environment; [D16-M01](day-16-mini-projects.md#d16-m01) — Meeting Dataset and Evidence Schemas.
+- **Build brief:** Inspect a user-authorized or supplied fixture audio/video file with ffprobe and extract its existing audio stream using FFmpeg to 16 kHz mono PCM WAV. Teach container versus codec, duration, channel count, sample rate, file validation, bounded execution and timestamp origin; handle unsupported/no-audio file and silent sections honestly. Do not generate or reconstruct missing audio, use protected recording files without permission, or send media to a remote service. Transcription remains the next separate objective.
+- **Example input:** Authorized audio/video fixture with known duration and an unsupported/no-audio fixture.
+- **Expected output:** Validated media metadata, 16 kHz mono PCM WAV derived from source and preserved duration/time-origin or explicit no-audio error.
+- **Acceptance criteria:** Verify metadata and extracted format/duration within documented tolerance; silence not filled; unsupported media rejected and temporary files cleaned; no network or media generation.
+
 <a name="d16-m02"></a>
 ### D16-M02 — Media Extraction and Timestamped Transcription
 
 - **Status:** Required pending.
-- **Learning objective:** Convert permitted media and transcribe with absolute time.
-- **Prerequisites and reuse:** [D16-M01](day-16-mini-projects.md#d16-m01) — Meeting Dataset and Evidence Schemas.
-- **Build brief:** Use ffmpeg to extract 16 kHz mono audio from user-provided audio/video, transcribe with faster-whisper and retain segment start/end timestamps. Export JSON and readable mm:ss transcript; test silence, unsupported input and errors, prefer local transcription and never fill missing audio.
-- **Example input:** Authorized 15-minute fixture, silence and invalid media.
-- **Expected output:** 16kHz mono audio, JSON segments and mm:ss text or error.
-- **Acceptance criteria:** Start/end ordered and bounded; silence retained; no reconstructed audio; local default.
+- **Learning objective:** Transcribe permitted audio into reliable timestamped text after validated media extraction.
+- **Prerequisites and reuse:** [D16-M01](day-16-mini-projects.md#d16-m01) — Meeting Dataset and Evidence Schemas; [D16-M11](day-16-mini-projects.md#d16-m11) — Local Media Inspection and FFmpeg Audio Extraction.
+- **Build brief:** Consume the validated 16 kHz mono PCM WAV and metadata from D16-M11; do not re-teach media containers or ffmpeg extraction. Transcribe only user-authorized material with faster-whisper, retain segment start/end time relative to the original recording, export JSON and readable mm:ss transcript, preserve actual silence and flag unsupported input or model errors. Prefer local execution; no missing-audio reconstruction or unauthorized external calls.
+- **Example input:** Validated PCM WAV and source metadata from D16-M11, authorized speech and silence fixtures; invalid/missing audio.
+- **Expected output:** Timestamped transcript JSON and readable mm:ss lines, or clear transcription failure.
+- **Acceptance criteria:** Segment start/end ordered and within original duration; timestamps retain origin; silence is not invented; verify local model on permitted fixture and label any mock.
 
 <a name="d16-m03"></a>
 ### D16-M03 — Long Transcript Windowing
@@ -81,8 +95,8 @@ Source: [original Day 16 workbook instructions](day-16-meeting-intelligence.md).
 
 - **Status:** Required pending.
 - **Learning objective:** Extract visible slide content aligned to meeting windows.
-- **Prerequisites and reuse:** [D16-M02](day-16-mini-projects.md#d16-m02) — Media Extraction and Timestamped Transcription; [D16-M03](day-16-mini-projects.md#d16-m03) — Long Transcript Windowing.
-- **Build brief:** Extract video keyframes about every 30 seconds, remove near-duplicates via image hash and use an optional vision model on authorized screen-share images to extract visible titles/bullets. Attach text to matching time windows, flag uncertain OCR, and avoid uploading recordings without permission.
+- **Prerequisites and reuse:** [D16-M02](day-16-mini-projects.md#d16-m02) — Media Extraction and Timestamped Transcription; [D16-M03](day-16-mini-projects.md#d16-m03) — Long Transcript Windowing; [D16-M11](day-16-mini-projects.md#d16-m11) — Local Media Inspection and FFmpeg Audio Extraction.
+- **Build brief:** Extract video keyframes about every 30 seconds, remove near-duplicates via image hash and use an optional vision model on authorized screen-share images to extract visible titles/bullets. Attach text to matching time windows, flag uncertain OCR, and avoid uploading recordings without permission. Reuse D16-M11's validated source-media metadata and original timestamp origin when extracting video keyframes; skip unsupported/no-video files rather than invent slides.
 - **Example input:** Authorized video with repeating title frame and new slide.
 - **Expected output:** Deduped keyframes (~30s) and slide text attached by timestamp.
 - **Acceptance criteria:** No invented OCR; near-duplicates dropped; authorized opt-in vision call only.
@@ -116,7 +130,7 @@ Source: [original Day 16 workbook instructions](day-16-meeting-intelligence.md).
 
 - **Status:** Required pending.
 - **Learning objective:** Measure transcription and action extraction quality.
-- **Prerequisites and reuse:** [D16-M02](day-16-mini-projects.md#d16-m02) — Media Extraction and Timestamped Transcription; [D16-M05](day-16-mini-projects.md#d16-m05) — Evidence-Aware Merge and Meeting Summary.
+- **Prerequisites and reuse:** [D16-M02](day-16-mini-projects.md#d16-m02) — Media Extraction and Timestamped Transcription; [D16-M05](day-16-mini-projects.md#d16-m05) — Evidence-Aware Merge and Meeting Summary; [D01-M25](day-01-mini-projects.md#d01-m25) — Evaluation Dataset and Metrics Calculator.
 - **Build brief:** Compare two local Whisper model sizes on a hand-corrected five-minute slice using word error rate. Measure action precision/recall across annotated meetings, timestamp validity, real-time factor and cost per audio hour; record hardware, actual errors and privacy implications.
 - **Example input:** Human-corrected 5-minute slice for two models and annotated meetings.
 - **Expected output:** WER, real-time factor, action precision/recall and cost/hour.
@@ -132,4 +146,3 @@ Source: [original Day 16 workbook instructions](day-16-meeting-intelligence.md).
 - **Example input:** Consented audio/video with decision, action and screen-share.
 - **Expected output:** Summary/actions with seek links, searchable transcript and drafts/exports.
 - **Acceptance criteria:** Timestamp seek accuracy; consent/privacy gates and actual eval; optional speaker/translation not required.
-

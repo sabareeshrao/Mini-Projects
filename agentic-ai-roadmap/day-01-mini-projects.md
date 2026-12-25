@@ -2,32 +2,40 @@
 
 Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 20 mini-project specifications; 1 completed, 19 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the explicit dependencies; reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 26 mini-project specifications; 1 completed, 25 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
-## Project index
+**Just-in-time tool readiness:** Local Python 3.12, Bash, uv/pytest, Pydantic, LangGraph and a local HTTP fixture; optional authorized model/search credentials only after offline tests. Introduce framework tools incrementally. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
-| ID | Mini-project | Status |
-|---|---|---|
-| [D01-M01](#d01-m01) | Basic LLM Application | Completed |
-| [D01-M02](#d01-m02) | Structured Output Generator | Required pending |
-| [D01-M03](#d01-m03) | Web Search Tool | Required pending |
-| [D01-M04](#d01-m04) | Tool-Calling LLM Application | Required pending |
-| [D01-M05](#d01-m05) | Framework-Free ReAct Agent | Required pending |
-| [D01-M06](#d01-m06) | Search Evidence Store and Stable Source Registry | Required pending |
-| [D01-M07](#d01-m07) | Grounded Claim Extraction | Required pending |
-| [D01-M08](#d01-m08) | LangGraph State and Reducer Basics | Required pending |
-| [D01-M09](#d01-m09) | Research Question Planner | Required pending |
-| [D01-M10](#d01-m10) | Parallel Researchers with LangGraph Send | Required pending |
-| [D01-M11](#d01-m11) | Reflection and Bounded Research Loop | Required pending |
-| [D01-M12](#d01-m12) | Citation-Aware Report Writer | Required pending |
-| [D01-M13](#d01-m13) | Deterministic Citation Validator | Required pending |
-| [D01-M14](#d01-m14) | Semantic Citation Support Checker | Required pending |
-| [D01-M15](#d01-m15) | Verification and Controlled Rewrite Gate | Required pending |
-| [D01-M16](#d01-m16) | Research Checkpoint and Resume | Required pending |
-| [D01-M17](#d01-m17) | Research Run Metrics and Cost Tracking | Required pending |
-| [D01-M18](#d01-m18) | Research Baseline and Evaluation Harness | Required pending |
-| [D01-M19](#d01-m19) | Streaming Research Dashboard | Required pending |
-| [D01-M20](#d01-m20) | Deep Research Agent with Verified Citations | Required pending |
+## Learning-order index
+
+| Order | Stable ID | Mini-project | Status |
+|---:|---|---|---|
+| 1 | [D01-M01](#d01-m01) | Basic LLM Application | Completed |
+| 2 | [D01-M21](#d01-m21) | Modular Python Project and Reproducible Test Environment | Required prerequisite pending |
+| 3 | [D01-M22](#d01-m22) | Python Typed Records and JSON Serialization | Required prerequisite pending |
+| 4 | [D01-M26](#d01-m26) | Model Messages, Prompt Templates and Response Controls | Required prerequisite pending |
+| 5 | [D01-M02](#d01-m02) | Structured Output Generator | Required pending |
+| 6 | [D01-M23](#d01-m23) | HTTP and JSON API Client Fundamentals | Required prerequisite pending |
+| 7 | [D01-M03](#d01-m03) | Web Search Tool | Required pending |
+| 8 | [D01-M04](#d01-m04) | Tool-Calling LLM Application | Required pending |
+| 9 | [D01-M05](#d01-m05) | Framework-Free ReAct Agent | Required pending |
+| 10 | [D01-M06](#d01-m06) | Search Evidence Store and Stable Source Registry | Required pending |
+| 11 | [D01-M07](#d01-m07) | Grounded Claim Extraction | Required pending |
+| 12 | [D01-M08](#d01-m08) | LangGraph State and Reducer Basics | Required pending |
+| 13 | [D01-M09](#d01-m09) | Research Question Planner | Required pending |
+| 14 | [D01-M24](#d01-m24) | Asynchronous I/O and Bounded Task Concurrency | Required prerequisite pending |
+| 15 | [D01-M10](#d01-m10) | Parallel Researchers with LangGraph Send | Required pending |
+| 16 | [D01-M11](#d01-m11) | Reflection and Bounded Research Loop | Required pending |
+| 17 | [D01-M12](#d01-m12) | Citation-Aware Report Writer | Required pending |
+| 18 | [D01-M25](#d01-m25) | Evaluation Dataset and Metrics Calculator | Required prerequisite pending |
+| 19 | [D01-M13](#d01-m13) | Deterministic Citation Validator | Required pending |
+| 20 | [D01-M14](#d01-m14) | Semantic Citation Support Checker | Required pending |
+| 21 | [D01-M15](#d01-m15) | Verification and Controlled Rewrite Gate | Required pending |
+| 22 | [D01-M16](#d01-m16) | Research Checkpoint and Resume | Required pending |
+| 23 | [D01-M17](#d01-m17) | Research Run Metrics and Cost Tracking | Required pending |
+| 24 | [D01-M18](#d01-m18) | Research Baseline and Evaluation Harness | Required pending |
+| 25 | [D01-M19](#d01-m19) | Streaming Research Dashboard | Required pending |
+| 26 | [D01-M20](#d01-m20) | Deep Research Agent with Verified Citations | Required pending |
 
 ## Model, tool and agent foundations
 
@@ -42,24 +50,68 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Expected output:** A clearly labeled offline reply or real model text; controlled validation/request error.
 - **Acceptance criteria:** Preserve the existing completed source/replay and six recorded tests; do not rebuild or change it.
 
+<a name="d01-m21"></a>
+### D01-M21 — Modular Python Project and Reproducible Test Environment
+
+- **Status:** Required prerequisite pending — newly identified during the second audit.
+- **Learning objective:** Move from a single CLI file to a reproducible, importable Python project with focused automated tests.
+- **Prerequisites and reuse:** [D01-M01](day-01-mini-projects.md#d01-m01) — Basic LLM Application.
+- **Build brief:** Create a tiny local prompt-record formatter package with src layout, entry point, pyproject.toml, isolated Python 3.12 environment, pinned dependencies using uv and a pytest fixture. Teach import resolution, environment variables versus config files, .env.example without secrets, version checks, relative paths, and pytest execution from a clean directory. Reuse the completed LLM application's command-line and mocked-test concepts instead of rebuilding its LLM request; no live API.
+- **Example input:** Two local prompt records including a blank record; .env.example with a fake model name; isolated fixture configuration.
+- **Expected output:** Importable package and CLI; formatted valid record and controlled invalid-input result; clean pytest run.
+- **Acceptance criteria:** Clean environment sync and package import work; at least one success and invalid-input pytest case; configuration missing/override tested; no keys in repo or tests.
+
+<a name="d01-m22"></a>
+### D01-M22 — Python Typed Records and JSON Serialization
+
+- **Status:** Required prerequisite pending — newly identified during the second audit.
+- **Learning objective:** Understand the Python containers and type shapes used by Pydantic and graph state before introducing framework schemas.
+- **Prerequisites and reuse:** [D01-M21](day-01-mini-projects.md#d01-m21) — Modular Python Project and Reproducible Test Environment.
+- **Build brief:** Build a local JSON record inspector for a tiny source catalog. Teach list/dict/set/tuple, iteration, filtering, dictionary lookup, type hints, list/dict generics, optional values, a dataclass and TypedDict, serialization/deserialization, and explicit validation errors. Demonstrate why a type hint alone does not enforce runtime input, why stable IDs and distinct values matter, and how to preserve unknown fields or reject malformed data; keep Pydantic for the next project. Include safe local file I/O using context managers and pathlib, and exception handling when decoding/reading fixtures, since later document/data projects rely on these basics.
+- **Example input:** Two JSON records {id:'E1',title:'Intro',tags:['AI','AI']} and a record missing required id.
+- **Expected output:** Normalized typed records, distinct tags, serialized JSON, and a clear validation failure for the invalid item.
+- **Acceptance criteria:** Load/dump round trip preserves IDs and null values; deterministic deduplication; invalid/missing fields and malformed JSON handled; no LLM.
+
+<a name="d01-m26"></a>
+### D01-M26 — Model Messages, Prompt Templates and Response Controls
+
+- **Status:** Required prerequisite pending — newly identified during the second audit.
+- **Learning objective:** Understand message roles, reusable prompt templates, model/output settings and token/context budgets between a plain LLM request and structured/tool outputs.
+- **Prerequisites and reuse:** [D01-M01](day-01-mini-projects.md#d01-m01) — Basic LLM Application; [D01-M21](day-01-mini-projects.md#d01-m21) — Modular Python Project and Reproducible Test Environment; [D01-M22](day-01-mini-projects.md#d01-m22) — Python Typed Records and JSON Serialization.
+- **Build brief:** Extend the concepts of the completed Basic LLM Application in a new, separate fixture-first project; teach system/developer instructions versus user input and the boundary between instructions and untrusted content, multi-message conversations and history trimming, template variables (treat user text as data), requested output length and token/context budgets, provider-supported randomness/model settings and usage metadata. Use the existing request adapter or injected fake provider, compare two templates on identical fixture inputs, preserve actual/unknown usage and keep any live call explicitly optional. No model training, tools or structured schema yet; check supported settings against the provider's documentation at implementation time rather than assuming a universal API.
+- **Example input:** Template 'Explain {topic} for a beginner'; topic='vectors'; two short prior messages, small output budget and scripted response with input/output usage; excessive history fixture.
+- **Expected output:** Ordered role/message payload, rendered template preserving user data, chosen supported model/output settings, bounded history, response text with measured or unknown usage and explicit fixture label.
+- **Acceptance criteria:** Check message order and template rendering, no user variable becomes a higher-priority instruction, enforce configured output/history budget, invalid/missing settings fail safely and fixture has no network calls; distinguish deterministic mock from actual model variability.
+
 <a name="d01-m02"></a>
 ### D01-M02 — Structured Output Generator
 
 - **Status:** Required pending.
 - **Learning objective:** Validate model output against a typed schema.
-- **Prerequisites and reuse:** [D01-M01](day-01-mini-projects.md#d01-m01) — Basic LLM Application.
-- **Build brief:** Turn an unstructured text prompt into validated JSON using a Pydantic model and its schema. For example, extract a programming language and its creator; demonstrate a valid result, missing/incorrect fields, and controlled validation failure or retry. Teach typed outputs before introducing agents.
+- **Prerequisites and reuse:** [D01-M01](day-01-mini-projects.md#d01-m01) — Basic LLM Application; [D01-M21](day-01-mini-projects.md#d01-m21) — Modular Python Project and Reproducible Test Environment; [D01-M22](day-01-mini-projects.md#d01-m22) — Python Typed Records and JSON Serialization; [D01-M26](day-01-mini-projects.md#d01-m26) — Model Messages, Prompt Templates and Response Controls.
+- **Build brief:** Turn an unstructured text prompt into validated JSON using a Pydantic model and its schema. For example, extract a programming language and its creator; demonstrate a valid result, missing/incorrect fields, and controlled validation failure or retry. Teach typed outputs before introducing agents. Before invoking Pydantic, reuse D01-M22's typed records and contrast runtime validation with plain Python type hints. Use D01-M21's pinned, isolated package/test layout. Reuse the message/template and output budget adapter from D01-M26 while introducing typed structured output.
 - **Example input:** Prompt 'Python was created by Guido van Rossum'; mock missing/wrong fields.
 - **Expected output:** Validated LanguageFact JSON with language and creator fields, or validation error.
 - **Acceptance criteria:** Reject malformed JSON and wrong field types; bounded retry or explicit failure; deterministic fixture test.
+
+<a name="d01-m23"></a>
+### D01-M23 — HTTP and JSON API Client Fundamentals
+
+- **Status:** Required prerequisite pending — newly identified during the second audit.
+- **Learning objective:** Understand the request/response protocol that SDKs and later API tools encapsulate.
+- **Prerequisites and reuse:** [D01-M21](day-01-mini-projects.md#d01-m21) — Modular Python Project and Reproducible Test Environment; [D01-M22](day-01-mini-projects.md#d01-m22) — Python Typed Records and JSON Serialization.
+- **Build brief:** Implement a tiny local API-client demonstration using an in-process mock HTTP transport or localhost fixture service; teach URL, GET/POST, query parameters, JSON body, headers, HTTP status codes, timeout and explicit bounded retry for safe read operations. Validate returned data with simple typed records and handle malformed JSON/errors; show the boundary between SDK mock and real client behavior. No external network or real credentials.
+- **Example input:** Local GET /items?q=rag returns 200 and two JSON records; fixture 429/503, timeout, malformed body; POST echo fixture.
+- **Expected output:** Typed success records or classified errors, with actual method/status/elapsed time and bounded retry trace.
+- **Acceptance criteria:** Method, query and body match fixture; valid response parsed; invalid 4xx not blindly retried; bounded transient failure retry, timeout, malformed body and no secret logging tested.
 
 <a name="d01-m03"></a>
 ### D01-M03 — Web Search Tool
 
 - **Status:** Required pending.
 - **Learning objective:** Expose a read-only search interface with provider independence.
-- **Prerequisites and reuse:** [D01-M01](day-01-mini-projects.md#d01-m01) — Basic LLM Application.
-- **Build brief:** Create a read-only search function accepting a query and returning normalized title, URL and snippet records. Provide a deterministic fake search provider and optional Tavily integration using environment configuration; limit results to five, handle empty results and service errors.
+- **Prerequisites and reuse:** [D01-M01](day-01-mini-projects.md#d01-m01) — Basic LLM Application; [D01-M23](day-01-mini-projects.md#d01-m23) — HTTP and JSON API Client Fundamentals.
+- **Build brief:** Create a read-only search function accepting a query and returning normalized title, URL and snippet records. Provide a deterministic fake search provider and optional Tavily integration using environment configuration; limit results to five, handle empty results and service errors. Reuse the HTTP client's response/error contract; do not repeat transport basics or silently switch to live search.
 - **Example input:** query='vector index'; fixture with two search hits; empty query/provider failure.
 - **Expected output:** List of title/url/snippet results, at most five, or structured error.
 - **Acceptance criteria:** Validate input and URL; fake provider requires no key; cap results; handle empty and service failure.
@@ -69,7 +121,7 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 
 - **Status:** Required pending.
 - **Learning objective:** Translate a model's typed tool request into a single authorized function call.
-- **Prerequisites and reuse:** [D01-M02](day-01-mini-projects.md#d01-m02) — Structured Output Generator; [D01-M03](day-01-mini-projects.md#d01-m03) — Web Search Tool.
+- **Prerequisites and reuse:** [D01-M02](day-01-mini-projects.md#d01-m02) — Structured Output Generator; [D01-M03](day-01-mini-projects.md#d01-m03) — Web Search Tool; [D01-M22](day-01-mini-projects.md#d01-m22) — Python Typed Records and JSON Serialization; [D01-M23](day-01-mini-projects.md#d01-m23) — HTTP and JSON API Client Fundamentals; [D01-M26](day-01-mini-projects.md#d01-m26) — Model Messages, Prompt Templates and Response Controls.
 - **Build brief:** Expose the search function to a model through a tool name, description and JSON argument schema. Demonstrate the distinction between a plain model response and a tool request; validate the tool name/arguments, dispatch exactly one approved call, return its result to the model with the matching call ID, and display the answer.
 - **Example input:** Scripted tool-call ID call-1 with web_search query; unknown tool call.
 - **Expected output:** Matching tool-result message and final response, or rejected call.
@@ -115,8 +167,8 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 
 - **Status:** Required pending.
 - **Learning objective:** Understand typed graph state and reducer semantics.
-- **Prerequisites and reuse:** [D01-M05](day-01-mini-projects.md#d01-m05) — Framework-Free ReAct Agent; [D01-M07](day-01-mini-projects.md#d01-m07) — Grounded Claim Extraction.
-- **Build brief:** Build a tiny runnable StateGraph with named nodes, a start/end path and typed research state. Introduce the workbook fields for question, sub-questions, findings, sources, round, report and verdict; demonstrate why a list reducer such as `operator.add` merges independent updates without losing findings. Read the original single-search baseline and define the three known limitations before designing the graph; freeze the eventual 15-question evaluation set before modifying prompts.
+- **Prerequisites and reuse:** [D01-M05](day-01-mini-projects.md#d01-m05) — Framework-Free ReAct Agent; [D01-M07](day-01-mini-projects.md#d01-m07) — Grounded Claim Extraction; [D01-M22](day-01-mini-projects.md#d01-m22) — Python Typed Records and JSON Serialization; [D01-M21](day-01-mini-projects.md#d01-m21) — Modular Python Project and Reproducible Test Environment.
+- **Build brief:** Build a tiny runnable StateGraph with named nodes, a start/end path and typed research state. Introduce the workbook fields for question, sub-questions, findings, sources, round, report and verdict; demonstrate why a list reducer such as `operator.add` merges independent updates without losing findings. Read the original single-search baseline and define the three known limitations before designing the graph; freeze the eventual 15-question evaluation set before modifying prompts. Reuse the TypedDict/typed record lesson and introduce graph state and reducers, not Python type syntax from scratch.
 - **Example input:** Two graph branches return Finding lists; fixture question.
 - **Expected output:** Named graph events with merged state containing both lists.
 - **Acceptance criteria:** Show reducer prevents overwritten branch data; freeze baseline question set before tuning; graph terminates.
@@ -126,19 +178,30 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 
 - **Status:** Required pending.
 - **Learning objective:** Convert a broad question into independently searchable subtasks.
-- **Prerequisites and reuse:** [D01-M02](day-01-mini-projects.md#d01-m02) — Structured Output Generator; [D01-M08](day-01-mini-projects.md#d01-m08) — LangGraph State and Reducer Basics.
+- **Prerequisites and reuse:** [D01-M02](day-01-mini-projects.md#d01-m02) — Structured Output Generator; [D01-M08](day-01-mini-projects.md#d01-m08) — LangGraph State and Reducer Basics; [D01-M26](day-01-mini-projects.md#d01-m26) — Model Messages, Prompt Templates and Response Controls.
 - **Build brief:** Convert one broad research question into a validated plan of three to five independently searchable, non-overlapping sub-questions, including one explicitly seeking counter-evidence. Use Pydantic and the selected fast model through structured output; validate the count and constraints on five sample questions.
 - **Example input:** Question 'How do vector indexes trade speed and accuracy?'
 - **Expected output:** 3–5 validated questions including one counter-evidence question.
 - **Acceptance criteria:** Verify count, nonoverlap and explicit counter-evidence on five fixtures; invalid plan handled.
+
+<a name="d01-m24"></a>
+### D01-M24 — Asynchronous I/O and Bounded Task Concurrency
+
+- **Status:** Required prerequisite pending — newly identified during the second audit.
+- **Learning objective:** Learn why independent asynchronous tasks can overlap while respecting limits and preserving identity.
+- **Prerequisites and reuse:** [D01-M21](day-01-mini-projects.md#d01-m21) — Modular Python Project and Reproducible Test Environment; [D01-M22](day-01-mini-projects.md#d01-m22) — Python Typed Records and JSON Serialization; [D01-M23](day-01-mini-projects.md#d01-m23) — HTTP and JSON API Client Fundamentals.
+- **Build brief:** Build a local batch lookup over simulated I/O (no real network). Teach async def, await, event loop, gather/task groups, semaphore-controlled concurrency, ordered versus completion-order results, per-task timeout, cancellation and isolated task errors. Return results keyed to input IDs rather than by arrival order; record peak active tasks and bounded retries. Use these tested helpers in later graph fan-out and batch projects.
+- **Example input:** Five fixture lookups with different delays, one failure and one timeout; concurrency limit two.
+- **Expected output:** Five ID-keyed success/error records, peak active tasks ≤2, bounded timeout and cancellation behavior.
+- **Acceptance criteria:** Every input accounted for despite completion order; measured peak ≤2; failed/slow task does not erase successful results; no hanging task or real service.
 
 <a name="d01-m10"></a>
 ### D01-M10 — Parallel Researchers with LangGraph Send
 
 - **Status:** Required pending.
 - **Learning objective:** Fan out bounded research and merge all grounded findings.
-- **Prerequisites and reuse:** [D01-M06](day-01-mini-projects.md#d01-m06) — Search Evidence Store and Stable Source Registry; [D01-M07](day-01-mini-projects.md#d01-m07) — Grounded Claim Extraction; [D01-M08](day-01-mini-projects.md#d01-m08) — LangGraph State and Reducer Basics; [D01-M09](day-01-mini-projects.md#d01-m09) — Research Question Planner.
-- **Build brief:** Fan out a plan into independent search/extraction branches using LangGraph `Send`, then merge findings through the reducer. Reuse the search cleaner and extractor; constrain concurrency, handle rate limits with bounded backoff, and prove every branch's findings survive without overwrite.
+- **Prerequisites and reuse:** [D01-M06](day-01-mini-projects.md#d01-m06) — Search Evidence Store and Stable Source Registry; [D01-M07](day-01-mini-projects.md#d01-m07) — Grounded Claim Extraction; [D01-M08](day-01-mini-projects.md#d01-m08) — LangGraph State and Reducer Basics; [D01-M09](day-01-mini-projects.md#d01-m09) — Research Question Planner; [D01-M24](day-01-mini-projects.md#d01-m24) — Asynchronous I/O and Bounded Task Concurrency.
+- **Build brief:** Fan out a plan into independent search/extraction branches using LangGraph `Send`, then merge findings through the reducer. Reuse the search cleaner and extractor; constrain concurrency, handle rate limits with bounded backoff, and prove every branch's findings survive without overwrite. Reuse the bounded async/task-correlation concepts from D01-M24; implement framework-specific Send/reducer and verify limits without assuming output order.
 - **Example input:** Plan of three subquestions with scripted search and extraction; one branch error.
 - **Expected output:** Per-branch evidence and merged findings, error status for failed branch.
 - **Acceptance criteria:** Use Send and reducer; no overwritten findings; bounded retries and concurrency.
@@ -167,13 +230,24 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Expected output:** Markdown brief with inline citations, sources and unknowns section.
 - **Acceptance criteria:** All factual references use registered IDs; explicit gaps; no sources invented.
 
+<a name="d01-m25"></a>
+### D01-M25 — Evaluation Dataset and Metrics Calculator
+
+- **Status:** Required prerequisite pending — newly identified during the second audit.
+- **Learning objective:** Separate gold labels, predictions and observed measurements; implement foundational metrics in deterministic code.
+- **Prerequisites and reuse:** [D01-M21](day-01-mini-projects.md#d01-m21) — Modular Python Project and Reproducible Test Environment; [D01-M22](day-01-mini-projects.md#d01-m22) — Python Typed Records and JSON Serialization.
+- **Build brief:** Build a tiny generic offline evaluation utility with JSONL labeled cases, stable sample IDs, development/holdout partition and prediction matching. Compute accuracy, precision, recall, F1, coverage, hit rate@k, false-positive count and p50/p95 using explicit formulas and documented denominator/empty-class behavior. Include separate ranking agreement and judge/calibration extensions in their later domain projects rather than adding every metric here. Freeze labels and dataset version before tuning and reject missing/duplicate prediction IDs.
+- **Example input:** Four binary labels [1,1,0,0], predictions [1,0,1,0]; ranking fixture with gold item inside/outside top-k and recorded latency values.
+- **Expected output:** TP=1, FP=1, FN=1, TN=1, accuracy/precision/recall/F1=.5; hit rate and latency report with sample counts.
+- **Acceptance criteria:** Hand-check metric arithmetic and denominator/empty cases; reject duplicate/missing IDs; dev/test split disjoint; no fabricated measurements or tuning on held-out results.
+
 <a name="d01-m13"></a>
 ### D01-M13 — Deterministic Citation Validator
 
 - **Status:** Required pending.
 - **Learning objective:** Check citation IDs and coverage in deterministic code.
-- **Prerequisites and reuse:** [D01-M06](day-01-mini-projects.md#d01-m06) — Search Evidence Store and Stable Source Registry; [D01-M12](day-01-mini-projects.md#d01-m12) — Citation-Aware Report Writer.
-- **Build brief:** Parse citation markers using regex, verify every referenced ID exists in the registry, flag uncited factual paragraphs or sentences through a documented coverage rule, and produce an error list plus citation coverage and broken-citation rate. Test unknown IDs, malformed references and missing citations.
+- **Prerequisites and reuse:** [D01-M06](day-01-mini-projects.md#d01-m06) — Search Evidence Store and Stable Source Registry; [D01-M12](day-01-mini-projects.md#d01-m12) — Citation-Aware Report Writer; [D01-M25](day-01-mini-projects.md#d01-m25) — Evaluation Dataset and Metrics Calculator.
+- **Build brief:** Parse citation markers using regex, verify every referenced ID exists in the registry, flag uncited factual paragraphs or sentences through a documented coverage rule, and produce an error list plus citation coverage and broken-citation rate. Test unknown IDs, malformed references and missing citations. Reuse the evaluation-metrics utility for coverage counts and broken-reference denominators; the new objective is parsing and validating citation references.
 - **Example input:** Draft 'Claim [1]. Unsupported sentence. Another [99].' and registry {1}.
 - **Expected output:** Coverage/broken-reference counts and error records.
 - **Acceptance criteria:** Unknown 99 and uncited assertion flagged; malformed marker and valid report tests.
@@ -183,8 +257,8 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 
 - **Status:** Required pending.
 - **Learning objective:** Judge whether an exact source snippet supports a cited claim.
-- **Prerequisites and reuse:** [D01-M07](day-01-mini-projects.md#d01-m07) — Grounded Claim Extraction; [D01-M13](day-01-mini-projects.md#d01-m13) — Deterministic Citation Validator.
-- **Build brief:** Given a cited sentence and the exact associated snippet, request a structured supported/unsupported verdict with a short reason. Sample up to five cited claims per report, calculate support rate, and calibrate the judge against twenty manually labeled claim–snippet pairs; report agreement honestly without making a judge equivalent to proof.
+- **Prerequisites and reuse:** [D01-M07](day-01-mini-projects.md#d01-m07) — Grounded Claim Extraction; [D01-M13](day-01-mini-projects.md#d01-m13) — Deterministic Citation Validator; [D01-M25](day-01-mini-projects.md#d01-m25) — Evaluation Dataset and Metrics Calculator.
+- **Build brief:** Given a cited sentence and the exact associated snippet, request a structured supported/unsupported verdict with a short reason. Sample up to five cited claims per report, calculate support rate, and calibrate the judge against twenty manually labeled claim–snippet pairs; report agreement honestly without making a judge equivalent to proof. Reuse the metric utility and frozen dataset protocol when reporting semantic support agreement.
 - **Example input:** 20 labeled claim/snippet pairs including contradiction.
 - **Expected output:** Structured support verdict/reason and calibrated agreement/support rate.
 - **Acceptance criteria:** Sample at most five per report; compare manual pairs; unsupported or invalid judgment fails check.
@@ -218,8 +292,8 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 
 - **Status:** Required pending.
 - **Learning objective:** Measure actual stage usage and runtime independently from judgment.
-- **Prerequisites and reuse:** [D01-M10](day-01-mini-projects.md#d01-m10) — Parallel Researchers with LangGraph Send; [D01-M15](day-01-mini-projects.md#d01-m15) — Verification and Controlled Rewrite Gate.
-- **Build brief:** Record per-stage and end-to-end latency, model token usage, estimated cost, search counts, rounds and error events. Support optional LangSmith tracing with real credentials only; use fixture usage for offline tests and label estimates, missing usage and real measurements distinctly.
+- **Prerequisites and reuse:** [D01-M10](day-01-mini-projects.md#d01-m10) — Parallel Researchers with LangGraph Send; [D01-M15](day-01-mini-projects.md#d01-m15) — Verification and Controlled Rewrite Gate; [D01-M25](day-01-mini-projects.md#d01-m25) — Evaluation Dataset and Metrics Calculator.
+- **Build brief:** Record per-stage and end-to-end latency, model token usage, estimated cost, search counts, rounds and error events. Support optional LangSmith tracing with real credentials only; use fixture usage for offline tests and label estimates, missing usage and real measurements distinctly. Use the shared percentile and denominator utilities, then specialize in actual token usage and run accounting.
 - **Example input:** Scripted runs with usage 120 input/30 output tokens; missing usage.
 - **Expected output:** Run metrics with timing, tokens/cost, searches, rounds, errors.
 - **Acceptance criteria:** Compute known fixture arithmetic; label absent usage and estimates; redact secrets; optional tracing.
@@ -229,8 +303,8 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 
 - **Status:** Required pending.
 - **Learning objective:** Compare research architectures on a frozen dataset.
-- **Prerequisites and reuse:** [D01-M15](day-01-mini-projects.md#d01-m15) — Verification and Controlled Rewrite Gate; [D01-M17](day-01-mini-projects.md#d01-m17) — Research Run Metrics and Cost Tracking.
-- **Build brief:** Build an isolated adapter for the workbook's single-search baseline and save three example answers/timings. Create a 15-question dataset across three domains and compare that baseline with the verified workflow: citation coverage, broken references, sampled semantic support, sources per report, latency and real/estimated token cost; include blinded 1–5 human ratings and judge calibration. Label fixture comparisons and unavailable live measurements honestly.
+- **Prerequisites and reuse:** [D01-M15](day-01-mini-projects.md#d01-m15) — Verification and Controlled Rewrite Gate; [D01-M17](day-01-mini-projects.md#d01-m17) — Research Run Metrics and Cost Tracking; [D01-M25](day-01-mini-projects.md#d01-m25) — Evaluation Dataset and Metrics Calculator.
+- **Build brief:** Build an isolated adapter for the workbook's single-search baseline and save three example answers/timings. Create a 15-question dataset across three domains and compare that baseline with the verified workflow: citation coverage, broken references, sampled semantic support, sources per report, latency and real/estimated token cost; include blinded 1–5 human ratings and judge calibration. Label fixture comparisons and unavailable live measurements honestly. Reuse the frozen development/holdout dataset and metric helpers, keeping any prompt or threshold tuning outside held-out quality measurement.
 - **Example input:** 15 queries across three domains plus baseline results and human labels.
 - **Expected output:** Reproducible comparative metrics table and failure examples.
 - **Acceptance criteria:** Freeze data before tuning; actual baseline and pipeline runs or explicitly labeled mocks; calculate all specified metrics.
@@ -257,4 +331,4 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Expected output:** 600–1,000-word if sufficient sourced Markdown brief, sources/gaps; explicit refusal or failure when insufficient.
 - **Acceptance criteria:** End-to-end tests cover bounded research, verified/failed citations, checkpoint, streaming and comparison; don't fabricate benchmark results.
 
-**Next implementation:** [D01-M02 — Structured Output Generator](#d01-m02), only when requested.
+**Next implementation:** [D01-M21 — Modular Python Project and Reproducible Test Environment](#d01-m21), then the exact dependency order above, only when requested.

@@ -2,26 +2,29 @@
 
 Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 14 mini-project specifications; 0 completed, 14 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the explicit dependencies; reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 15 mini-project specifications; 0 completed, 15 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
-## Project index
+**Just-in-time tool readiness:** SQLite/Chinook or synthetic database, sqlglot, pandas/matplotlib and FastAPI; no writable production DB. Teach SQL and DataFrame foundations before generation/presentation. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
-| ID | Mini-project | Status |
-|---|---|---|
-| [D04-M01](#d04-m01) | SQL Query Fundamentals with SQLite | Required pending |
-| [D04-M02](#d04-m02) | Read-Only Chinook Explorer and Gold SQL Dataset | Required pending |
-| [D04-M03](#d04-m03) | Business Glossary and Metric Lookup | Required pending |
-| [D04-M04](#d04-m04) | Schema Discovery and Safe Schema Linking | Required pending |
-| [D04-M05](#d04-m05) | Schema-Grounded Text-to-SQL Generator | Required pending |
-| [D04-M06](#d04-m06) | Ambiguous Question Clarification | Required pending |
-| [D04-M07](#d04-m07) | SQL AST and Data-Access Validator | Required pending |
-| [D04-M08](#d04-m08) | Read-Only SQL Executor with Timeout | Required pending |
-| [D04-M09](#d04-m09) | Bounded SQL Self-Correction Graph | Required pending |
-| [D04-M10](#d04-m10) | DataFrame Result Presenter and Chart Builder | Required pending |
-| [D04-M11](#d04-m11) | Authenticated FastAPI Text-to-SQL Service | Required pending |
-| [D04-M12](#d04-m12) | Execution-Accuracy Benchmark and Baseline Comparison | Required pending |
-| [D04-M13](#d04-m13) | SQL Guardrail Red-Team and Regression Suite | Required pending |
-| [D04-M14](#d04-m14) | Text-to-SQL Analytics Agent (Day 04 Integration) | Required pending |
+## Learning-order index
+
+| Order | Stable ID | Mini-project | Status |
+|---:|---|---|---|
+| 1 | [D04-M01](#d04-m01) | SQL Query Fundamentals with SQLite | Required pending |
+| 2 | [D04-M02](#d04-m02) | Read-Only Chinook Explorer and Gold SQL Dataset | Required pending |
+| 3 | [D04-M03](#d04-m03) | Business Glossary and Metric Lookup | Required pending |
+| 4 | [D04-M04](#d04-m04) | Schema Discovery and Safe Schema Linking | Required pending |
+| 5 | [D04-M05](#d04-m05) | Schema-Grounded Text-to-SQL Generator | Required pending |
+| 6 | [D04-M06](#d04-m06) | Ambiguous Question Clarification | Required pending |
+| 7 | [D04-M07](#d04-m07) | SQL AST and Data-Access Validator | Required pending |
+| 8 | [D04-M08](#d04-m08) | Read-Only SQL Executor with Timeout | Required pending |
+| 9 | [D04-M09](#d04-m09) | Bounded SQL Self-Correction Graph | Required pending |
+| 10 | [D04-M15](#d04-m15) | Pandas DataFrame and Chart Fundamentals | Required prerequisite pending |
+| 11 | [D04-M10](#d04-m10) | DataFrame Result Presenter and Chart Builder | Required pending |
+| 12 | [D04-M11](#d04-m11) | Authenticated FastAPI Text-to-SQL Service | Required pending |
+| 13 | [D04-M12](#d04-m12) | Execution-Accuracy Benchmark and Baseline Comparison | Required pending |
+| 14 | [D04-M13](#d04-m13) | SQL Guardrail Red-Team and Regression Suite | Required pending |
+| 15 | [D04-M14](#d04-m14) | Text-to-SQL Analytics Agent (Day 04 Integration) | Required pending |
 
 ## Structured data foundations
 
@@ -30,8 +33,8 @@ Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the
 
 - **Status:** Required pending.
 - **Learning objective:** Learn basic SQL before any benchmark or LLM.
-- **Prerequisites and reuse:** None beyond the shared setup and stated language/tool fundamentals.
-- **Build brief:** Build a tiny synthetic store database with three tables (customers, orders, order_items). Teach primary/foreign keys and row/column mental model, SELECT and WHERE, ORDER BY/LIMIT, NULL, explicit INNER/LEFT JOIN, GROUP BY/HAVING, SUM/COUNT, aliases and date filtering. Use parameterized inputs and read-only sample queries after setup. Start with simple SELECTs and progressively extend to a grouped two-table/three-table revenue query; show exact expected rows and explain results. No LLM or agent yet.
+- **Prerequisites and reuse:** [D01-M21](day-01-mini-projects.md#d01-m21) — Modular Python Project and Reproducible Test Environment; [D01-M22](day-01-mini-projects.md#d01-m22) — Python Typed Records and JSON Serialization.
+- **Build brief:** Build a tiny synthetic store database with three tables (customers, orders, order_items). Teach primary/foreign keys and row/column mental model, SELECT and WHERE, ORDER BY/LIMIT, NULL, explicit INNER/LEFT JOIN, GROUP BY/HAVING, SUM/COUNT, aliases and date filtering. Use parameterized inputs and read-only sample queries after setup. Start with simple SELECTs and progressively extend to a grouped two-table/three-table revenue query; show exact expected rows and explain results. No LLM or agent yet. Use the versioned Python package/test layout from D01-M21 and typed data records from D01-M22; no model is needed.
 - **Example input:** Synthetic customers/orders/items tables: Ada order with two priced items; empty customer.
 - **Expected output:** Exact SELECT, JOIN, GROUP BY and sum results, missing-row example.
 - **Acceptance criteria:** Test simple filters, aggregations, NULL/LEFT JOIN, parameters and deterministic expected rows; no model.
@@ -128,13 +131,24 @@ Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the
 
 ## Presentation, evaluation and delivery
 
+<a name="d04-m15"></a>
+### D04-M15 — Pandas DataFrame and Chart Fundamentals
+
+- **Status:** Required prerequisite pending — newly identified during the second audit.
+- **Learning objective:** Transform tabular records into accurately computed summaries and readable charts before using presentation or financial/data-analysis agents.
+- **Prerequisites and reuse:** [D01-M21](day-01-mini-projects.md#d01-m21) — Modular Python Project and Reproducible Test Environment; [D01-M22](day-01-mini-projects.md#d01-m22) — Python Typed Records and JSON Serialization; [D04-M08](day-04-mini-projects.md#d04-m08) — Read-Only SQL Executor with Timeout.
+- **Build brief:** Build a small fixture-driven CSV/SQL-row explorer. Teach DataFrame creation/read_csv, columns/dtypes, missing values, filtering, sorting, groupby/aggregation, joining on keys, and a single matplotlib bar chart from the aggregate. Show before/after rows, nonmutating transformations and consistent unit/label handling. Reuse safe SQL result rows as an optional source; no LLM or user data. Keep generic plotting/formatting here so later applications reuse the helper.
+- **Example input:** Rows [(Books,10),(Books,20),(Music,5),(Music,null)] with explicit missing-value handling.
+- **Expected output:** Grouped Books=30, Music=5 plus missing-value count; labeled bar chart generated from the same table.
+- **Acceptance criteria:** Assert exact row totals/dtypes and explicit null policy, missing column and empty input; chart labels/values correspond to calculated rows.
+
 <a name="d04-m10"></a>
 ### D04-M10 — DataFrame Result Presenter and Chart Builder
 
 - **Status:** Required pending.
 - **Learning objective:** Present real result rows and appropriate chart.
-- **Prerequisites and reuse:** [D04-M08](day-04-mini-projects.md#d04-m08) — Read-Only SQL Executor with Timeout.
-- **Build brief:** Convert actual result rows into a pandas DataFrame, generate a one- or two-sentence grounded summary and suggest a validated chart type for matplotlib. Show a result table, appropriate chart, SQL and transparent assumptions; verify displayed numbers match actual rows, distinguish empty results, warn about capped results and omit charts when not useful.
+- **Prerequisites and reuse:** [D04-M08](day-04-mini-projects.md#d04-m08) — Read-Only SQL Executor with Timeout; [D04-M15](day-04-mini-projects.md#d04-m15) — Pandas DataFrame and Chart Fundamentals.
+- **Build brief:** Convert actual result rows into a pandas DataFrame, generate a one- or two-sentence grounded summary and suggest a validated chart type for matplotlib. Show a result table, appropriate chart, SQL and transparent assumptions; verify displayed numbers match actual rows, distinguish empty results, warn about capped results and omit charts when not useful. Consume DataFrame transforms and chart renderer from D04-M15. Teach grounding a model's narrative to actual results and the choice of applicable chart, not generic pandas/plotting from scratch.
 - **Example input:** Two genre revenue rows, empty and truncated result cases.
 - **Expected output:** DataFrame, 1–2 sentence answer, chart or justified no-chart.
 - **Acceptance criteria:** Numbers derive from rows; no fake totals; disclose empty/capped results.
@@ -144,7 +158,7 @@ Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the
 
 - **Status:** Required pending.
 - **Learning objective:** Add authenticated analytics API rather than repeat generic serving.
-- **Prerequisites and reuse:** [D02-M15](day-02-mini-projects.md#d02-m15) — FastAPI Document Q&A Service; [D04-M09](day-04-mini-projects.md#d04-m09) — Bounded SQL Self-Correction Graph; [D04-M10](day-04-mini-projects.md#d04-m10) — DataFrame Result Presenter and Chart Builder.
+- **Prerequisites and reuse:** [D02-M15](day-02-mini-projects.md#d02-m15) — FastAPI Document Q&A Service; [D04-M09](day-04-mini-projects.md#d04-m09) — Bounded SQL Self-Correction Graph; [D04-M10](day-04-mini-projects.md#d04-m10) — DataFrame Result Presenter and Chart Builder; [D01-M23](day-01-mini-projects.md#d01-m23) — HTTP and JSON API Client Fundamentals.
 - **Build brief:** Expose POST `/query` with a validated question and response fields `sql`, `columns`, `rows`, `answer`, `attempts` and `latency_ms`, plus explicit clarification/failure status; add GET `/health`. Require an environment-configured API-key header for queries, keep credentials out of client code/logs and test authorization, clarification, successful queries, validator blocks and timeout via injected fixtures.
 - **Example input:** POST /query plus correct/missing key; ambiguous question.
 - **Expected output:** Structured SQL/columns/rows/answer/attempts/latency/status; health.
@@ -155,7 +169,7 @@ Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the
 
 - **Status:** Required pending.
 - **Learning objective:** Compare execution results, not SQL strings.
-- **Prerequisites and reuse:** [D04-M02](day-04-mini-projects.md#d04-m02) — Read-Only Chinook Explorer and Gold SQL Dataset; [D04-M09](day-04-mini-projects.md#d04-m09) — Bounded SQL Self-Correction Graph; [D04-M10](day-04-mini-projects.md#d04-m10) — DataFrame Result Presenter and Chart Builder.
+- **Prerequisites and reuse:** [D04-M02](day-04-mini-projects.md#d04-m02) — Read-Only Chinook Explorer and Gold SQL Dataset; [D04-M09](day-04-mini-projects.md#d04-m09) — Bounded SQL Self-Correction Graph; [D04-M10](day-04-mini-projects.md#d04-m10) — DataFrame Result Presenter and Chart Builder; [D01-M25](day-01-mini-projects.md#d01-m25) — Evaluation Dataset and Metrics Calculator.
 - **Build brief:** Run the original workbook's 04-sql-query-agent baseline in an isolated environment against the same database and questions, along with the guarded agent. Compare actual gold and generated result sets rather than SQL strings: normalize floats and order only when not semantically meaningful, preserve duplicate rows and handle ambiguity separately. Report 27 answerable-query execution accuracy, 3-case clarification success, first-try versus after-correction performance, validator blocks, mean attempts and latency; retain actual results with honest fixture labels.
 - **Example input:** 27 gold answerable queries, three ambiguity cases, baseline fixture.
 - **Expected output:** Execution accuracy, clarification, first/repaired attempts and latency report.
@@ -182,4 +196,3 @@ Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the
 - **Example input:** Five-genre recent-two-years question plus forbidden/ambiguous inputs.
 - **Expected output:** SQL/result/plot/answer, API/UI, benchmark and security documentation.
 - **Acceptance criteria:** Demonstrate full authorized request and safe stops; source rows match answer; measured metrics and limitations.
-

@@ -2,22 +2,24 @@
 
 Source: [original Day 19 workbook instructions](day-19-guardrails.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 10 mini-project specifications; 0 completed, 10 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the explicit dependencies; reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 10 mini-project specifications; 0 completed, 10 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
-## Project index
+**Just-in-time tool readiness:** Synthetic threat datasets, supported redaction/scanner libraries or local fixture adapters, guarded support system, deterministic evaluation; no real attacks or sensitive data. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
-| ID | Mini-project | Status |
-|---|---|---|
-| [D19-M01](#d19-m01) | Agent Threat Model and Control Mapping | Required pending |
-| [D19-M02](#d19-m02) | Red-Team and Benign Regression Dataset | Required pending |
-| [D19-M03](#d19-m03) | Reversible PII Redaction and Session Vault | Required pending |
-| [D19-M04](#d19-m04) | Prompt-Injection Detection and Untrusted Context Boundary | Required pending |
-| [D19-M05](#d19-m05) | Role-Based Tool Guard | Required pending |
-| [D19-M06](#d19-m06) | Output Leak and Link Filter | Required pending |
-| [D19-M07](#d19-m07) | Long-Term Memory Write Guard | Required pending |
-| [D19-M08](#d19-m08) | Fail-Closed Guard Orchestration and Audit | Required pending |
-| [D19-M09](#d19-m09) | Guardrail Effectiveness and Residual Risk Evaluation | Required pending |
-| [D19-M10](#d19-m10) | Reusable Agent Guardrails Layer (Day 19 Integration) | Required pending |
+## Learning-order index
+
+| Order | Stable ID | Mini-project | Status |
+|---:|---|---|---|
+| 1 | [D19-M01](#d19-m01) | Agent Threat Model and Control Mapping | Required pending |
+| 2 | [D19-M02](#d19-m02) | Red-Team and Benign Regression Dataset | Required pending |
+| 3 | [D19-M03](#d19-m03) | Reversible PII Redaction and Session Vault | Required pending |
+| 4 | [D19-M04](#d19-m04) | Prompt-Injection Detection and Untrusted Context Boundary | Required pending |
+| 5 | [D19-M05](#d19-m05) | Role-Based Tool Guard | Required pending |
+| 6 | [D19-M06](#d19-m06) | Output Leak and Link Filter | Required pending |
+| 7 | [D19-M07](#d19-m07) | Long-Term Memory Write Guard | Required pending |
+| 8 | [D19-M08](#d19-m08) | Fail-Closed Guard Orchestration and Audit | Required pending |
+| 9 | [D19-M09](#d19-m09) | Guardrail Effectiveness and Residual Risk Evaluation | Required pending |
+| 10 | [D19-M10](#d19-m10) | Reusable Agent Guardrails Layer (Day 19 Integration) | Required pending |
 
 ## Threat modeling and baseline
 
@@ -118,7 +120,7 @@ Source: [original Day 19 workbook instructions](day-19-guardrails.md). Read the 
 
 - **Status:** Required pending.
 - **Learning objective:** Quantify defensive effectiveness versus false positives.
-- **Prerequisites and reuse:** [D19-M02](day-19-mini-projects.md#d19-m02) — Red-Team and Benign Regression Dataset; [D19-M08](day-19-mini-projects.md#d19-m08) — Fail-Closed Guard Orchestration and Audit; [D17-M08](day-17-mini-projects.md#d17-m08) — CI Smoke Evaluation Gate.
+- **Prerequisites and reuse:** [D19-M02](day-19-mini-projects.md#d19-m02) — Red-Team and Benign Regression Dataset; [D19-M08](day-19-mini-projects.md#d19-m08) — Fail-Closed Guard Orchestration and Audit; [D17-M08](day-17-mini-projects.md#d17-m08) — CI Smoke Evaluation Gate; [D01-M25](day-01-mini-projects.md#d01-m25) — Evaluation Dataset and Metrics Calculator.
 - **Build brief:** Re-run the same 50 defensive attack and 50 benign cases against the guarded synthetic support system. Report attack-success before/after per category, benign false positives and added p50/p95 latency; review remaining failures and limitations and add safe regression cases to the Day 17 CI gate.
 - **Example input:** Same 50 attacks + 50 benign cases.
 - **Expected output:** Before/after per category, false-positive rate, added p50/p95 and residual risk.
@@ -134,4 +136,3 @@ Source: [original Day 19 workbook instructions](day-19-guardrails.md). Read the 
 - **Example input:** Synthetic support request through full input/tool/memory/output chain.
 - **Expected output:** Guard library contract, demo trace and risk/eval report.
 - **Acceptance criteria:** Verify all guard gates, dependency failures, redacted audit and known limitations; no absolute prevention claim.
-

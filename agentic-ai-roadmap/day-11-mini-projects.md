@@ -2,24 +2,26 @@
 
 Source: [original Day 11 workbook instructions](day-11-multi-agent-team.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 12 mini-project specifications; 0 completed, 12 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the explicit dependencies; reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 12 mini-project specifications; 0 completed, 12 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
-## Project index
+**Just-in-time tool readiness:** LangChain/LangGraph agent/tool support, existing evidence/search/callback helpers and controlled concurrency; local evidence snapshots default. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
-| ID | Mini-project | Status |
-|---|---|---|
-| [D11-M01](#d11-m01) | Multi-Agent Coverage Plan and Shared Schemas | Required pending |
-| [D11-M02](#d11-m02) | Company Web Research Specialist | Required pending |
-| [D11-M03](#d11-m03) | Product and Pricing Analyst Specialist | Required pending |
-| [D11-M04](#d11-m04) | Voice-of-Customer Specialist | Required pending |
-| [D11-M05](#d11-m05) | News and Funding Analyst Specialist | Required pending |
-| [D11-M06](#d11-m06) | Agents-as-Tools Delegation Adapter | Required pending |
-| [D11-M07](#d11-m07) | Supervisor Coverage and Parallel Delegation | Required pending |
-| [D11-M08](#d11-m08) | Multi-Agent Budget and Context Guard | Required pending |
-| [D11-M09](#d11-m09) | Evidence-Grounded Battlecard Writer | Required pending |
-| [D11-M10](#d11-m10) | Comparable Single-Agent Baseline | Required pending |
-| [D11-M11](#d11-m11) | Multi-Agent Architecture Benchmark | Required pending |
-| [D11-M12](#d11-m12) | Competitive Intelligence Supervisor Team (Day 11 Integration) | Required pending |
+## Learning-order index
+
+| Order | Stable ID | Mini-project | Status |
+|---:|---|---|---|
+| 1 | [D11-M01](#d11-m01) | Multi-Agent Coverage Plan and Shared Schemas | Required pending |
+| 2 | [D11-M02](#d11-m02) | Company Web Research Specialist | Required pending |
+| 3 | [D11-M03](#d11-m03) | Product and Pricing Analyst Specialist | Required pending |
+| 4 | [D11-M04](#d11-m04) | Voice-of-Customer Specialist | Required pending |
+| 5 | [D11-M05](#d11-m05) | News and Funding Analyst Specialist | Required pending |
+| 6 | [D11-M06](#d11-m06) | Agents-as-Tools Delegation Adapter | Required pending |
+| 7 | [D11-M07](#d11-m07) | Supervisor Coverage and Parallel Delegation | Required pending |
+| 8 | [D11-M08](#d11-m08) | Multi-Agent Budget and Context Guard | Required pending |
+| 9 | [D11-M09](#d11-m09) | Evidence-Grounded Battlecard Writer | Required pending |
+| 10 | [D11-M10](#d11-m10) | Comparable Single-Agent Baseline | Required pending |
+| 11 | [D11-M11](#d11-m11) | Multi-Agent Architecture Benchmark | Required pending |
+| 12 | [D11-M12](#d11-m12) | Competitive Intelligence Supervisor Team (Day 11 Integration) | Required pending |
 
 ## Specialist subagent contracts
 
@@ -39,7 +41,7 @@ Source: [original Day 11 workbook instructions](day-11-multi-agent-team.md). Rea
 
 - **Status:** Required pending.
 - **Learning objective:** Research evidence-backed positioning and product claims.
-- **Prerequisites and reuse:** [D01-M03](day-01-mini-projects.md#d01-m03) — Web Search Tool; [D01-M07](day-01-mini-projects.md#d01-m07) — Grounded Claim Extraction; [D11-M01](day-11-mini-projects.md#d11-m01) — Multi-Agent Coverage Plan and Shared Schemas.
+- **Prerequisites and reuse:** [D01-M03](day-01-mini-projects.md#d01-m03) — Web Search Tool; [D01-M07](day-01-mini-projects.md#d01-m07) — Grounded Claim Extraction; [D11-M01](day-11-mini-projects.md#d11-m01) — Multi-Agent Coverage Plan and Shared Schemas; [D01-M26](day-01-mini-projects.md#d01-m26) — Model Messages, Prompt Templates and Response Controls.
 - **Build brief:** Build an independently testable subagent for positioning, target users and major features using search/fetch with scoped context and evidence. Return a structured concise summary with URLs, no more than 300 words, and explicit gaps. Run the research specialist for the own product as well and return citations or explicitly unknown facts.
 - **Example input:** Own product and competitor fixture pages.
 - **Expected output:** ≤300-word structured company profile with sourced facts/gaps.
@@ -96,7 +98,7 @@ Source: [original Day 11 workbook instructions](day-11-multi-agent-team.md). Rea
 
 - **Status:** Required pending.
 - **Learning objective:** Delegate independent dimensions and check coverage.
-- **Prerequisites and reuse:** [D11-M06](day-11-mini-projects.md#d11-m06) — Agents-as-Tools Delegation Adapter; [D01-M10](day-01-mini-projects.md#d01-m10) — Parallel Researchers with LangGraph Send.
+- **Prerequisites and reuse:** [D11-M06](day-11-mini-projects.md#d11-m06) — Agents-as-Tools Delegation Adapter; [D01-M10](day-01-mini-projects.md#d01-m10) — Parallel Researchers with LangGraph Send; [D01-M24](day-01-mini-projects.md#d01-m24) — Asynchronous I/O and Bounded Task Concurrency.
 - **Build brief:** Build a supervisor that plans 3 competitors × 4 dimensions, delegates independent specialist calls concurrently and merges structured outputs without losing evidence. Track the coverage matrix; allow no more than two follow-up rounds for missing cells. Plan the own-product baseline plus the three competitors. The 12-cell benchmark remains competitor-only; separately check own-product positioning/feature claims before comparison.
 - **Example input:** Three competitors plus own product with one missing cell.
 - **Expected output:** Parallel tool trace, 12-cell matrix and own baseline, follow-up results.
@@ -142,7 +144,7 @@ Source: [original Day 11 workbook instructions](day-11-multi-agent-team.md). Rea
 
 - **Status:** Required pending.
 - **Learning objective:** Compare team vs single-agent quality and context efficiency.
-- **Prerequisites and reuse:** [D11-M09](day-11-mini-projects.md#d11-m09) — Evidence-Grounded Battlecard Writer; [D11-M10](day-11-mini-projects.md#d11-m10) — Comparable Single-Agent Baseline.
+- **Prerequisites and reuse:** [D11-M09](day-11-mini-projects.md#d11-m09) — Evidence-Grounded Battlecard Writer; [D11-M10](day-11-mini-projects.md#d11-m10) — Comparable Single-Agent Baseline; [D01-M25](day-01-mini-projects.md#d01-m25) — Evaluation Dataset and Metrics Calculator.
 - **Build brief:** Evaluate the team versus single-agent baseline across five markets: 12-cell coverage, ten source-checked claims per report, tokens/cost, latency, peak context and failure cases. Report whether specialization truly helped rather than assuming it did.
 - **Example input:** Five markets × two configurations.
 - **Expected output:** Coverage/checked claims/tokens/cost/latency/peak context table.
@@ -158,4 +160,3 @@ Source: [original Day 11 workbook instructions](day-11-multi-agent-team.md). Rea
 - **Example input:** Own + three competitors; one contact-sales missing price.
 - **Expected output:** Live delegation, sourced battlecard/download and measured comparison.
 - **Acceptance criteria:** All four specialists scoped; budget, data gaps and citation tests; no fabricated comparisons.
-

@@ -2,23 +2,25 @@
 
 Source: [original Day 18 workbook instructions](day-18-observability.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 11 mini-project specifications; 0 completed, 11 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the explicit dependencies; reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 11 mini-project specifications; 0 completed, 11 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
-## Project index
+**Just-in-time tool readiness:** Supported tracing callback and OpenTelemetry/OTLP local collector or in-memory exporter, fixture runs/plotting; optional self-hosted dashboard and approved alert delivery. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
-| ID | Mini-project | Status |
-|---|---|---|
-| [D18-M01](#d18-m01) | Trace and Span Contract | Required pending |
-| [D18-M02](#d18-m02) | LangChain and LangGraph Trace Integration | Required pending |
-| [D18-M03](#d18-m03) | Agent Framework OpenTelemetry Integration | Required pending |
-| [D18-M04](#d18-m04) | Baseline Dashboard and Hotspot Ranking | Required pending |
-| [D18-M05](#d18-m05) | Per-Role Model Tiering | Required pending |
-| [D18-M06](#d18-m06) | Safe Retrieval and Prompt Caching | Required pending |
-| [D18-M07](#d18-m07) | Independent Subtask Parallelism | Required pending |
-| [D18-M08](#d18-m08) | Context Trimming and Summary Budgets | Required pending |
-| [D18-M09](#d18-m09) | Trace Alerts and Failure Grouping | Required pending |
-| [D18-M10](#d18-m10) | Before-and-After Quality-Guarded Benchmark | Required pending |
-| [D18-M11](#d18-m11) | Agent Observability and Optimization Suite (Day 18 Integration) | Required pending |
+## Learning-order index
+
+| Order | Stable ID | Mini-project | Status |
+|---:|---|---|---|
+| 1 | [D18-M01](#d18-m01) | Trace and Span Contract | Required pending |
+| 2 | [D18-M02](#d18-m02) | LangChain and LangGraph Trace Integration | Required pending |
+| 3 | [D18-M03](#d18-m03) | Agent Framework OpenTelemetry Integration | Required pending |
+| 4 | [D18-M04](#d18-m04) | Baseline Dashboard and Hotspot Ranking | Required pending |
+| 5 | [D18-M05](#d18-m05) | Per-Role Model Tiering | Required pending |
+| 6 | [D18-M06](#d18-m06) | Safe Retrieval and Prompt Caching | Required pending |
+| 7 | [D18-M07](#d18-m07) | Independent Subtask Parallelism | Required pending |
+| 8 | [D18-M08](#d18-m08) | Context Trimming and Summary Budgets | Required pending |
+| 9 | [D18-M09](#d18-m09) | Trace Alerts and Failure Grouping | Required pending |
+| 10 | [D18-M10](#d18-m10) | Before-and-After Quality-Guarded Benchmark | Required pending |
+| 11 | [D18-M11](#d18-m11) | Agent Observability and Optimization Suite (Day 18 Integration) | Required pending |
 
 ## Trace collection and analysis
 
@@ -38,7 +40,7 @@ Source: [original Day 18 workbook instructions](day-18-observability.md). Read t
 
 - **Status:** Required pending.
 - **Learning objective:** Instrument nested LangGraph/LLM/tool calls.
-- **Prerequisites and reuse:** [D11-M12](day-11-mini-projects.md#d11-m12) — Competitive Intelligence Supervisor Team (Day 11 Integration); [D18-M01](day-18-mini-projects.md#d18-m01) — Trace and Span Contract.
+- **Prerequisites and reuse:** [D11-M12](day-11-mini-projects.md#d11-m12) — Competitive Intelligence Supervisor Team (Day 11 Integration); [D18-M01](day-18-mini-projects.md#d18-m01) — Trace and Span Contract; [D01-M17](day-01-mini-projects.md#d01-m17) — Research Run Metrics and Cost Tracking.
 - **Build brief:** Attach supported top-level tracing instrumentation to Day 11 and verify propagation across supervisor, subagents and tool calls; add app/prompt/session/user/task tags using pseudonymous user IDs. Redact secrets and private payloads by default; test nested spans and error capture.
 - **Example input:** Fixture team run and tool exception.
 - **Expected output:** Correlated child spans with safe metadata.
@@ -49,8 +51,8 @@ Source: [original Day 18 workbook instructions](day-18-observability.md). Read t
 
 - **Status:** Required pending.
 - **Learning objective:** Correlate Agent Framework spans through OpenTelemetry.
-- **Prerequisites and reuse:** [D13-M10](day-13-mini-projects.md#d13-m10) — Multi-Agent Debate Fact-Checker (Day 13 Integration); [D18-M01](day-18-mini-projects.md#d18-m01) — Trace and Span Contract.
-- **Build brief:** Instrument the Day 13 Agent Framework system with OpenTelemetry and a local OTLP exporter or supported collector so both architectures have comparable span types. Test context propagation and unreachable collector without losing agent functionality.
+- **Prerequisites and reuse:** [D13-M10](day-13-mini-projects.md#d13-m10) — Multi-Agent Debate Fact-Checker (Day 13 Integration); [D18-M01](day-18-mini-projects.md#d18-m01) — Trace and Span Contract; [D08-M12](day-08-mini-projects.md#d08-m12) — Microsoft Agent Framework Single-Agent Foundations.
+- **Build brief:** Instrument the Day 13 Agent Framework system with OpenTelemetry and a local OTLP exporter or supported collector so both architectures have comparable span types. Test context propagation and unreachable collector without losing agent functionality. Reuse D08-M12's minimal Agent Framework application and D13's debate integration; instrument rather than rebuild either.
 - **Example input:** Debate workflow and unreachable collector.
 - **Expected output:** OTLP/local trace with parent IDs and safe failure behavior.
 - **Acceptance criteria:** Context propagated; unavailable collector doesn't corrupt run; redact data.
@@ -95,8 +97,8 @@ Source: [original Day 18 workbook instructions](day-18-observability.md). Read t
 
 - **Status:** Required pending.
 - **Learning objective:** Compare sequential and bounded parallel independent work.
-- **Prerequisites and reuse:** [D11-M07](day-11-mini-projects.md#d11-m07) — Supervisor Coverage and Parallel Delegation; [D18-M04](day-18-mini-projects.md#d18-m04) — Baseline Dashboard and Hotspot Ranking.
-- **Build brief:** Use existing Day 11 delegation pattern to compare sequential and bounded independent parallel calls with the same output contracts. Measure wall-clock time, cancellation/failure and backend load; respect rate limits and dependency ordering.
+- **Prerequisites and reuse:** [D11-M07](day-11-mini-projects.md#d11-m07) — Supervisor Coverage and Parallel Delegation; [D18-M04](day-18-mini-projects.md#d18-m04) — Baseline Dashboard and Hotspot Ranking; [D01-M24](day-01-mini-projects.md#d01-m24) — Asynchronous I/O and Bounded Task Concurrency.
+- **Build brief:** Use existing Day 11 delegation pattern to compare sequential and bounded independent parallel calls with the same output contracts. Measure wall-clock time, cancellation/failure and backend load; respect rate limits and dependency ordering. Reuse the bounded gather/semaphore/timeout helper from D01-M24 and compare actual serial/parallel dependency-equivalent runs.
 - **Example input:** Two independent slow fixture tools and dependent step.
 - **Expected output:** Concurrent trace, timing comparison and outcomes.
 - **Acceptance criteria:** Preserve dependency order, rate limit and result equivalence; record failure/cancel.
@@ -130,7 +132,7 @@ Source: [original Day 18 workbook instructions](day-18-observability.md). Read t
 
 - **Status:** Required pending.
 - **Learning objective:** Require quality guard before accepting savings.
-- **Prerequisites and reuse:** [D18-M05](day-18-mini-projects.md#d18-m05) — Per-Role Model Tiering; [D18-M06](day-18-mini-projects.md#d18-m06) — Safe Retrieval and Prompt Caching; [D18-M07](day-18-mini-projects.md#d18-m07) — Independent Subtask Parallelism; [D18-M08](day-18-mini-projects.md#d18-m08) — Context Trimming and Summary Budgets; [D17-M07](day-17-mini-projects.md#d17-m07) — Repeated-Run Reliability and Report.
+- **Prerequisites and reuse:** [D18-M05](day-18-mini-projects.md#d18-m05) — Per-Role Model Tiering; [D18-M06](day-18-mini-projects.md#d18-m06) — Safe Retrieval and Prompt Caching; [D18-M07](day-18-mini-projects.md#d18-m07) — Independent Subtask Parallelism; [D18-M08](day-18-mini-projects.md#d18-m08) — Context Trimming and Summary Budgets; [D17-M07](day-17-mini-projects.md#d17-m07) — Repeated-Run Reliability and Report; [D01-M25](day-01-mini-projects.md#d01-m25) — Evaluation Dataset and Metrics Calculator.
 - **Build brief:** Re-run identical 20 tasks after each accepted optimization or an explicitly defined combination. Compare cost/run, latency p50/p95, coverage and source spot-check accuracy using Day 11 metrics or Day 17 judge; roll back or disclose quality regression rather than claiming savings alone.
 - **Example input:** Identical 20 tasks pre/post and source checks.
 - **Expected output:** Before-after quality/cost/latency report by change.
@@ -146,4 +148,3 @@ Source: [original Day 18 workbook instructions](day-18-observability.md). Read t
 - **Example input:** 20 fixture tasks and exceptional run.
 - **Expected output:** Trace explorer/dashboard, alerts, before-after report and checklist.
 - **Acceptance criteria:** End-to-end nested trace, privacy, actual metrics and no unsupported cost/quality claims.
-

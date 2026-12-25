@@ -2,26 +2,28 @@
 
 Source: [original Day 07 workbook instructions](day-07-plan-and-execute.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 14 mini-project specifications; 0 completed, 14 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the explicit dependencies; reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 14 mini-project specifications; 0 completed, 14 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
-## Project index
+**Just-in-time tool readiness:** Fixture historical data, local numeric/table/chart helpers, optional yfinance/Tavily; actual data timestamps and units required, no trading or investment actions. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
-| ID | Mini-project | Status |
-|---|---|---|
-| [D07-M01](#d07-m01) | Research Tool Provenance and Reproducible Cache | Required pending |
-| [D07-M02](#d07-m02) | Historical Financial Statements Tool | Required pending |
-| [D07-M03](#d07-m03) | Price History and Benchmark Tool | Required pending |
-| [D07-M04](#d07-m04) | Peer Metrics Comparison Tool | Required pending |
-| [D07-M05](#d07-m05) | Dated News and Catalyst Evidence Tool | Required pending |
-| [D07-M06](#d07-m06) | Safe Financial Calculation Tool | Required pending |
-| [D07-M07](#d07-m07) | Structured Equity Research Planner | Required pending |
-| [D07-M08](#d07-m08) | Step-Scoped ReAct Executor | Required pending |
-| [D07-M09](#d07-m09) | Adaptive Replanner | Required pending |
-| [D07-M10](#d07-m10) | Plan-and-Execute LangGraph Orchestration | Required pending |
-| [D07-M11](#d07-m11) | Provenance-Backed Report and Chart Renderer | Required pending |
-| [D07-M12](#d07-m12) | Numeric Report Verification and Repair Gate | Required pending |
-| [D07-M13](#d07-m13) | Plain ReAct Baseline and Architecture Benchmark | Required pending |
-| [D07-M14](#d07-m14) | Plan-and-Execute Equity Research Analyst (Day 07 Integration) | Required pending |
+## Learning-order index
+
+| Order | Stable ID | Mini-project | Status |
+|---:|---|---|---|
+| 1 | [D07-M01](#d07-m01) | Research Tool Provenance and Reproducible Cache | Required pending |
+| 2 | [D07-M02](#d07-m02) | Historical Financial Statements Tool | Required pending |
+| 3 | [D07-M03](#d07-m03) | Price History and Benchmark Tool | Required pending |
+| 4 | [D07-M04](#d07-m04) | Peer Metrics Comparison Tool | Required pending |
+| 5 | [D07-M05](#d07-m05) | Dated News and Catalyst Evidence Tool | Required pending |
+| 6 | [D07-M06](#d07-m06) | Safe Financial Calculation Tool | Required pending |
+| 7 | [D07-M07](#d07-m07) | Structured Equity Research Planner | Required pending |
+| 8 | [D07-M08](#d07-m08) | Step-Scoped ReAct Executor | Required pending |
+| 9 | [D07-M09](#d07-m09) | Adaptive Replanner | Required pending |
+| 10 | [D07-M10](#d07-m10) | Plan-and-Execute LangGraph Orchestration | Required pending |
+| 11 | [D07-M11](#d07-m11) | Provenance-Backed Report and Chart Renderer | Required pending |
+| 12 | [D07-M12](#d07-m12) | Numeric Report Verification and Repair Gate | Required pending |
+| 13 | [D07-M13](#d07-m13) | Plain ReAct Baseline and Architecture Benchmark | Required pending |
+| 14 | [D07-M14](#d07-m14) | Plan-and-Execute Equity Research Analyst (Day 07 Integration) | Required pending |
 
 ## Source-backed data and calculations
 
@@ -30,7 +32,7 @@ Source: [original Day 07 workbook instructions](day-07-plan-and-execute.md). Rea
 
 - **Status:** Required pending.
 - **Learning objective:** Define common source-backed tool results and caching.
-- **Prerequisites and reuse:** [D01-M03](day-01-mini-projects.md#d01-m03) — Web Search Tool; [D01-M17](day-01-mini-projects.md#d01-m17) — Research Run Metrics and Cost Tracking.
+- **Prerequisites and reuse:** [D01-M03](day-01-mini-projects.md#d01-m03) — Web Search Tool; [D01-M17](day-01-mini-projects.md#d01-m17) — Research Run Metrics and Cost Tracking; [D01-M23](day-01-mini-projects.md#d01-m23) — HTTP and JSON API Client Fundamentals.
 - **Build brief:** Define a reusable typed tool result containing data, call ID, tool name, normalized arguments, retrieval timestamp, source and as-of period. Wrap public data queries in a disk cache keyed by function, arguments and date, with explicit refresh and cached/fresh status; use dated synthetic fixtures for repeatable tests, handle missing fields and never invent figures.
 - **Example input:** Fixture ticker/date/function call repeated.
 - **Expected output:** Result with call ID, source, timestamps, cache state.
@@ -98,7 +100,7 @@ Source: [original Day 07 workbook instructions](day-07-plan-and-execute.md). Rea
 
 - **Status:** Required pending.
 - **Learning objective:** Plan a complete report with dependency-aware tool steps.
-- **Prerequisites and reuse:** [D07-M02](day-07-mini-projects.md#d07-m02) — Historical Financial Statements Tool; [D07-M03](day-07-mini-projects.md#d07-m03) — Price History and Benchmark Tool; [D07-M04](day-07-mini-projects.md#d07-m04) — Peer Metrics Comparison Tool; [D07-M05](day-07-mini-projects.md#d07-m05) — Dated News and Catalyst Evidence Tool; [D07-M06](day-07-mini-projects.md#d07-m06) — Safe Financial Calculation Tool.
+- **Prerequisites and reuse:** [D07-M02](day-07-mini-projects.md#d07-m02) — Historical Financial Statements Tool; [D07-M03](day-07-mini-projects.md#d07-m03) — Price History and Benchmark Tool; [D07-M04](day-07-mini-projects.md#d07-m04) — Peer Metrics Comparison Tool; [D07-M05](day-07-mini-projects.md#d07-m05) — Dated News and Catalyst Evidence Tool; [D07-M06](day-07-mini-projects.md#d07-m06) — Safe Financial Calculation Tool; [D01-M26](day-01-mini-projects.md#d01-m26) — Model Messages, Prompt Templates and Response Controls.
 - **Build brief:** Define `Plan(steps: list[Step])` with step ID, goal, approved tool hint and expected output. For a ticker, construct 6–10 ordered steps covering the report requirements and dependencies; validate unique IDs, allowed tools and missing sections. Test three fictional ticker cases; document Plan-and-Execute versus ReWOO placeholder plans and LLMCompiler DAG parallelism without implementing those alternatives. Include company profile research as an explicit planned step so the final business summary has facts backed by a source.
 - **Example input:** Ticker ACME + eight report sections.
 - **Expected output:** Validated 6–10 steps with IDs/goal/tool/expected output, including company profile.
@@ -144,7 +146,7 @@ Source: [original Day 07 workbook instructions](day-07-plan-and-execute.md). Rea
 
 - **Status:** Required pending.
 - **Learning objective:** Render report from source-backed figures and company facts.
-- **Prerequisites and reuse:** [D04-M10](day-04-mini-projects.md#d04-m10) — DataFrame Result Presenter and Chart Builder; [D07-M02](day-07-mini-projects.md#d07-m02) — Historical Financial Statements Tool; [D07-M06](day-07-mini-projects.md#d07-m06) — Safe Financial Calculation Tool; [D07-M10](day-07-mini-projects.md#d07-m10) — Plan-and-Execute LangGraph Orchestration.
+- **Prerequisites and reuse:** [D04-M10](day-04-mini-projects.md#d04-m10) — DataFrame Result Presenter and Chart Builder; [D07-M02](day-07-mini-projects.md#d07-m02) — Historical Financial Statements Tool; [D07-M06](day-07-mini-projects.md#d07-m06) — Safe Financial Calculation Tool; [D07-M10](day-07-mini-projects.md#d07-m10) — Plan-and-Execute LangGraph Orchestration; [D04-M15](day-04-mini-projects.md#d04-m15) — Pandas DataFrame and Chart Fundamentals.
 - **Build brief:** Render a 2–3 page educational initiation-style note using Jinja2/Markdown, with numeric values inserted from validated state variables rather than generated freehand. Include business summary, historical revenue/margin trends, valuation comparisons with three peers, news/catalysts, risks, charts for revenue/margins, price versus benchmark and peer multiples, and a Data Provenance appendix mapping figures and derived formulas to call IDs, sources, timestamps and periods. Use neutral narrative and mark unavailable figures explicitly. Populate the business summary from get_company_profile evidence, not model memory, and identify the source for nonnumeric facts as well.
 - **Example input:** Fixture report state with historical metrics, profile and 3 peers.
 - **Expected output:** 2–3 page style note, three charts and provenance appendix.
@@ -166,7 +168,7 @@ Source: [original Day 07 workbook instructions](day-07-plan-and-execute.md). Rea
 
 - **Status:** Required pending.
 - **Learning objective:** Compare fair architecture quality/efficiency.
-- **Prerequisites and reuse:** [D01-M18](day-01-mini-projects.md#d01-m18) — Research Baseline and Evaluation Harness; [D07-M10](day-07-mini-projects.md#d07-m10) — Plan-and-Execute LangGraph Orchestration; [D07-M12](day-07-mini-projects.md#d07-m12) — Numeric Report Verification and Repair Gate.
+- **Prerequisites and reuse:** [D01-M18](day-01-mini-projects.md#d01-m18) — Research Baseline and Evaluation Harness; [D07-M10](day-07-mini-projects.md#d07-m10) — Plan-and-Execute LangGraph Orchestration; [D07-M12](day-07-mini-projects.md#d07-m12) — Numeric Report Verification and Repair Gate; [D01-M25](day-01-mini-projects.md#d01-m25) — Evaluation Dataset and Metrics Calculator.
 - **Build brief:** Use an isolated original stock-research baseline on two fixture/authorized tickers and build a plain single-agent ReAct comparator with the same tools, prompt, data snapshots and comparable budgets as Plan-and-Execute. Compare both architectures on five tickers using an eight-section completeness checklist, ten source-checked numbers per report, total/duplicate tool calls, tokens/cost and latency; report actual outcomes, not assumed superiority.
 - **Example input:** Five fictional tickers, identical snapshots and single-agent vs plan runs.
 - **Expected output:** Coverage, accuracy, tool duplication, cost/latency comparative table.
@@ -182,4 +184,3 @@ Source: [original Day 07 workbook instructions](day-07-plan-and-execute.md). Rea
 - **Example input:** ACME ticker scenario with one unavailable peer value.
 - **Expected output:** Plan trace, sourced report/charts and Markdown/PDF preview.
 - **Acceptance criteria:** Validate figures, citations, caps, missing data and educational disclaimer; benchmark documented.
-

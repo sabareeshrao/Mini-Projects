@@ -9,6 +9,36 @@ This is a documentation-only handoff for future contributors. It does not change
 3. Check whether the exact requested project and its required upstream components are implemented. If any are missing, identify the missing IDs and ask before deviating from the requested implementation order; create only the selected project. Never mark a description or mock result as completed implementation.
 4. There is no minimum or maximum number of projects or replay steps. Each ID has a distinct learning objective; supporting functions, configuration, tests, integration plumbing and setup belong inside the relevant project. Add a distinct prerequisite only when justified by learner understanding or a real interface dependency. Preserve already-published IDs and code; when adding a future brief, allocate a new stable ID and update the explicit dependency links, not existing published IDs.
 
+
+## Prerequisite audit and just-in-time readiness
+
+The stable project ID is an identifier, not a sequence number. A newly discovered foundation is inserted in the learning-order index before the first project that needs it using a new ID, preserving existing IDs, direct references and completed artifacts. Follow the index and the actual dependency links. Before coding, distinguish:
+
+- A **knowledge prerequisite**: demonstrate the earlier concept with its runnable fixture; reuse it instead of teaching the same material again. A learner who already knows the concept may elect to skip its lesson, but this does not mark the source implementation completed.
+- A **component prerequisite**: verify the prior public interface, pinned version and tests; a fixture may stand in for it only when clearly labeled and the actual integration remains unverified. Do not claim downstream implementation is complete when required real integration has never been exercised.
+- A **tool/readiness prerequisite**: check the platform, package install, runtime and optional permissions/credentials just before use, using the per-day readiness note. Do not install all cloud/model/media dependencies on day one or spend money without permission. If a required tool cannot run, keep results as mock/expected and state what needs actual verification.
+
+The second audit identified these prerequisite mini-projects; they are **required pending**, not built or claimed complete:
+
+| Stable ID | Before learning |
+|---|---|
+| [D01-M21](day-01-mini-projects.md#d01-m21) | Modular Python packaging and pytest |
+| [D01-M22](day-01-mini-projects.md#d01-m22) | Python records, typing, JSON and structured model schemas |
+| [D01-M26](day-01-mini-projects.md#d01-m26) | Model message roles, prompt templates and token/response controls |
+| [D01-M23](day-01-mini-projects.md#d01-m23) | HTTP request/response client behavior |
+| [D01-M24](day-01-mini-projects.md#d01-m24) | Asynchronous task execution and concurrency |
+| [D01-M25](day-01-mini-projects.md#d01-m25) | Reusable evaluation math/dataset hygiene |
+| [D02-M19](day-02-mini-projects.md#d02-m19) | Container lifecycle, local port and persistent volume |
+| [D04-M15](day-04-mini-projects.md#d04-m15) | DataFrame operations and charts |
+| [D08-M12](day-08-mini-projects.md#d08-m12) | Agent Framework agent/client/tool basics |
+| [D09-M12](day-09-mini-projects.md#d09-m12) | Git commits, branches and unified diff |
+| [D10-M15](day-10-mini-projects.md#d10-m15) | Trusted authentication/session/role boundary |
+| [D12-M11](day-12-mini-projects.md#d12-m11) | CrewAI agent/task/crew before Flows |
+| [D15-M11](day-15-mini-projects.md#d15-m11) | Browser DOM and local navigation before browser agent |
+| [D16-M11](day-16-mini-projects.md#d16-m11) | Local media inspection/extraction before Whisper |
+
+Shared foundations must be used downstream rather than reimplemented as repetitive tutorials. In particular, reuse the generic eval metrics and dataset IDs when implementing RAG, grading, reviewer, support, fact-checking or security evaluation; add only the domain-specific metrics. Reuse HTTP contracts, container lifecycle, data transformations, auth session context and local framework setup where applicable. Distinguish actual runtime/verified source from expected simulator output.
+
 ## Standard description fields
 
 - **Learning objective:** the specific skill the learner should be able to demonstrate.

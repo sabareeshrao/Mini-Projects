@@ -2,24 +2,26 @@
 
 Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 12 mini-project specifications; 0 completed, 12 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the explicit dependencies; reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 12 mini-project specifications; 0 completed, 12 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
-## Project index
+**Just-in-time tool readiness:** Ollama chat/embedding models installed locally, supported local vector store and LangGraph. Test local path with external services disabled; optional API/Tavily only with permission. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
-| ID | Mini-project | Status |
-|---|---|---|
-| [D03-M01](#d03-m01) | Local Ollama LLM with Switchable Backend | Required pending |
-| [D03-M02](#d03-m02) | Local Embedding and Retrieval Baseline | Required pending |
-| [D03-M03](#d03-m03) | Adaptive Query Router | Required pending |
-| [D03-M04](#d03-m04) | Batch Document Relevance Grader | Required pending |
-| [D03-M05](#d03-m05) | Query Rewriter and Corrective Retrieval | Required pending |
-| [D03-M06](#d03-m06) | Permission-Gated Web Search Fallback | Required pending |
-| [D03-M07](#d03-m07) | Grounded Draft and Hallucination Grader | Required pending |
-| [D03-M08](#d03-m08) | Answer Usefulness Grader | Required pending |
-| [D03-M09](#d03-m09) | Bounded Adaptive RAG Graph and Path Tracing | Required pending |
-| [D03-M10](#d03-m10) | Document Grader Precision and Recall Benchmark | Required pending |
-| [D03-M11](#d03-m11) | Three-Way Self-Correcting RAG Evaluation | Required pending |
-| [D03-M12](#d03-m12) | Self-Correcting RAG Agent (Day 03 Integration) | Required pending |
+## Learning-order index
+
+| Order | Stable ID | Mini-project | Status |
+|---:|---|---|---|
+| 1 | [D03-M01](#d03-m01) | Local Ollama LLM with Switchable Backend | Required pending |
+| 2 | [D03-M02](#d03-m02) | Local Embedding and Retrieval Baseline | Required pending |
+| 3 | [D03-M03](#d03-m03) | Adaptive Query Router | Required pending |
+| 4 | [D03-M04](#d03-m04) | Batch Document Relevance Grader | Required pending |
+| 5 | [D03-M05](#d03-m05) | Query Rewriter and Corrective Retrieval | Required pending |
+| 6 | [D03-M06](#d03-m06) | Permission-Gated Web Search Fallback | Required pending |
+| 7 | [D03-M07](#d03-m07) | Grounded Draft and Hallucination Grader | Required pending |
+| 8 | [D03-M08](#d03-m08) | Answer Usefulness Grader | Required pending |
+| 9 | [D03-M09](#d03-m09) | Bounded Adaptive RAG Graph and Path Tracing | Required pending |
+| 10 | [D03-M10](#d03-m10) | Document Grader Precision and Recall Benchmark | Required pending |
+| 11 | [D03-M11](#d03-m11) | Three-Way Self-Correcting RAG Evaluation | Required pending |
+| 12 | [D03-M12](#d03-m12) | Self-Correcting RAG Agent (Day 03 Integration) | Required pending |
 
 ## Local foundations and adaptive routing
 
@@ -28,7 +30,7 @@ Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). 
 
 - **Status:** Required pending.
 - **Learning objective:** Swap configured local/API chat backends behind a single interface.
-- **Prerequisites and reuse:** [D01-M01](day-01-mini-projects.md#d01-m01) — Basic LLM Application; [D01-M02](day-01-mini-projects.md#d01-m02) — Structured Output Generator.
+- **Prerequisites and reuse:** [D01-M01](day-01-mini-projects.md#d01-m01) — Basic LLM Application; [D01-M02](day-01-mini-projects.md#d01-m02) — Structured Output Generator; [D01-M21](day-01-mini-projects.md#d01-m21) — Modular Python Project and Reproducible Test Environment; [D01-M26](day-01-mini-projects.md#d01-m26) — Model Messages, Prompt Templates and Response Controls.
 - **Build brief:** Reuse Day 01's LLM application to build a `get_llm()` adapter using ChatOllama (`llama3.1:8b`, temperature 0) by default and an explicitly selected API model as an alternative. Run a simple prompt and tiny structured-output example, show the selected backend and handle Ollama-not-running, malformed output and missing API credentials; use deterministic fixture responses for tests.
 - **Example input:** MODEL_BACKEND=local; Ollama fixture; missing API key.
 - **Expected output:** get_llm adapter, selected backend, typed reply/error.
@@ -131,7 +133,7 @@ Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). 
 
 - **Status:** Required pending.
 - **Learning objective:** Assess the relevance grader independently.
-- **Prerequisites and reuse:** [D03-M04](day-03-mini-projects.md#d03-m04) — Batch Document Relevance Grader.
+- **Prerequisites and reuse:** [D03-M04](day-03-mini-projects.md#d03-m04) — Batch Document Relevance Grader; [D01-M25](day-01-mini-projects.md#d01-m25) — Evaluation Dataset and Metrics Calculator.
 - **Build brief:** Hand-label 40 question/chunk pairs as relevant or irrelevant and compare the local grader's predictions against the labels. Report confusion counts, precision and recall, review errors and test a different local grader or an optional API grader if weak; explicitly mark any API-enabled experiment as non-private.
 - **Example input:** 40 human-labeled question/chunk pairs.
 - **Expected output:** Confusion counts, precision, recall and error examples.
@@ -142,7 +144,7 @@ Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). 
 
 - **Status:** Required pending.
 - **Learning objective:** Quantify local correction versus fixed retrieval and API variant.
-- **Prerequisites and reuse:** [D02-M13](day-02-mini-projects.md#d02-m13) — Baseline and Comparative RAG Evaluation; [D03-M09](day-03-mini-projects.md#d03-m09) — Bounded Adaptive RAG Graph and Path Tracing; [D03-M10](day-03-mini-projects.md#d03-m10) — Document Grader Precision and Recall Benchmark.
+- **Prerequisites and reuse:** [D02-M13](day-02-mini-projects.md#d02-m13) — Baseline and Comparative RAG Evaluation; [D03-M09](day-03-mini-projects.md#d03-m09) — Bounded Adaptive RAG Graph and Path Tracing; [D03-M10](day-03-mini-projects.md#d03-m10) — Document Grader Precision and Recall Benchmark; [D01-M25](day-01-mini-projects.md#d01-m25) — Evaluation Dataset and Metrics Calculator.
 - **Build brief:** Run the same 30 Day 02 questions through the Day 02 pipeline, the local agent and the optional API agent under matching web permissions. Compare answer accuracy using a fixed judge against reference answers (manually verify ten), correct/false refusals, correction trigger rate, average/max LLM calls, p50/p95 latency and actual API usage/cost estimates. Record hardware and distinguish zero API charges from local compute costs; label mock or unavailable runs rather than inventing scores.
 - **Example input:** Same 30 questions, three configurations, 10 manual judge checks.
 - **Expected output:** Accuracy/refusal/correction/calls/cost/latency table.
@@ -158,4 +160,3 @@ Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). 
 - **Example input:** Fixture query triggering rewrite and privacy-mode unanswerable question.
 - **Expected output:** Local agent with result, citation/path/latency/backend, README graphs and eval.
 - **Acceptance criteria:** Default local after dependencies installed; verify no external calls; run cap/refusal and benchmark tests; reuse UI.
-

@@ -2,26 +2,29 @@
 
 Source: [original Day 10 workbook instructions](day-10-support-agent-hitl.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 14 mini-project specifications; 0 completed, 14 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the explicit dependencies; reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 15 mini-project specifications; 0 completed, 15 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
-## Project index
+**Just-in-time tool readiness:** Local SQLite or Postgres persistence, supported auth/session test adapter and LangGraph interrupt/checkpointer; fictional store records only and separate trusted roles. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
-| ID | Mini-project | Status |
-|---|---|---|
-| [D10-M01](#d10-m01) | Fictional Store Data and Tool Risk Matrix | Required pending |
-| [D10-M02](#d10-m02) | Server-Side Customer Identity and Ownership | Required pending |
-| [D10-M03](#d10-m03) | Read-Only Customer and Shipment Tools | Required pending |
-| [D10-M04](#d10-m04) | Sensitive Store Action Tools | Required pending |
-| [D10-M05](#d10-m05) | Policy RAG Tool | Required pending |
-| [D10-M06](#d10-m06) | LangGraph Human Approval Interrupt | Required pending |
-| [D10-M07](#d10-m07) | Approve, Edit and Reject Resumption | Required pending |
-| [D10-M08](#d10-m08) | Durable Conversation Checkpointer | Required pending |
-| [D10-M09](#d10-m09) | Customer-Scoped Long-Term Memory | Required pending |
-| [D10-M10](#d10-m10) | Escalation and Support Ticket Handoff | Required pending |
-| [D10-M11](#d10-m11) | Customer Chat and Approval Console | Required pending |
-| [D10-M12](#d10-m12) | LangGraph Server and Studio Debugging | Required pending |
-| [D10-M13](#d10-m13) | Support Conversation Scenario Benchmark | Required pending |
-| [D10-M14](#d10-m14) | Customer Support Agent (Day 10 Integration) | Required pending |
+## Learning-order index
+
+| Order | Stable ID | Mini-project | Status |
+|---:|---|---|---|
+| 1 | [D10-M01](#d10-m01) | Fictional Store Data and Tool Risk Matrix | Required pending |
+| 2 | [D10-M15](#d10-m15) | Authentication, Sessions and Role Boundaries | Required prerequisite pending |
+| 3 | [D10-M02](#d10-m02) | Server-Side Customer Identity and Ownership | Required pending |
+| 4 | [D10-M03](#d10-m03) | Read-Only Customer and Shipment Tools | Required pending |
+| 5 | [D10-M04](#d10-m04) | Sensitive Store Action Tools | Required pending |
+| 6 | [D10-M05](#d10-m05) | Policy RAG Tool | Required pending |
+| 7 | [D10-M06](#d10-m06) | LangGraph Human Approval Interrupt | Required pending |
+| 8 | [D10-M07](#d10-m07) | Approve, Edit and Reject Resumption | Required pending |
+| 9 | [D10-M08](#d10-m08) | Durable Conversation Checkpointer | Required pending |
+| 10 | [D10-M09](#d10-m09) | Customer-Scoped Long-Term Memory | Required pending |
+| 11 | [D10-M10](#d10-m10) | Escalation and Support Ticket Handoff | Required pending |
+| 12 | [D10-M11](#d10-m11) | Customer Chat and Approval Console | Required pending |
+| 13 | [D10-M12](#d10-m12) | LangGraph Server and Studio Debugging | Required pending |
+| 14 | [D10-M13](#d10-m13) | Support Conversation Scenario Benchmark | Required pending |
+| 15 | [D10-M14](#d10-m14) | Customer Support Agent (Day 10 Integration) | Required pending |
 
 ## Store domain and permission boundaries
 
@@ -36,13 +39,24 @@ Source: [original Day 10 workbook instructions](day-10-support-agent-hitl.md). R
 - **Expected output:** SQLite fixture and risk table including manager threshold.
 - **Acceptance criteria:** Ownership fixtures distinct; sensitive actions classified; refund >200 needs manager.
 
+<a name="d10-m15"></a>
+### D10-M15 — Authentication, Sessions and Role Boundaries
+
+- **Status:** Required prerequisite pending — newly identified during the second audit.
+- **Learning objective:** Distinguish authentication from server-side authorization before exposing customer or reviewer capabilities.
+- **Prerequisites and reuse:** [D04-M11](day-04-mini-projects.md#d04-m11) — Authenticated FastAPI Text-to-SQL Service; [D10-M01](day-10-mini-projects.md#d10-m01) — Fictional Store Data and Tool Risk Matrix.
+- **Build brief:** Build a small local fixture authentication demonstration reusing the earlier API patterns and fictional store users. Use a trusted test identity provider or established auth/session library; distinguish verified identity, role, expiry and session from arbitrary chat/body fields. Demonstrate login/session lifecycle with synthetic customer and staff users, protected route, logout/expiry and invalid credentials; no custom cryptography, real credentials, public deployment or reliance on UI-only checks. A production-grade auth provider remains a separate authorized deployment decision.
+- **Example input:** Synthetic customer and manager identities, valid and expired test session, client claiming manager role in JSON.
+- **Expected output:** Trusted server-side identity/role context for valid session; unauthorized/forbidden result for invalid or insufficient role.
+- **Acceptance criteria:** Wrong credentials/session and role escalation denied; expiry/logout invalidates access; trusted session identity not overridden by body/chat; no secrets logged.
+
 <a name="d10-m02"></a>
 ### D10-M02 — Server-Side Customer Identity and Ownership
 
 - **Status:** Required pending.
 - **Learning objective:** Derive tool identity from trusted session context.
-- **Prerequisites and reuse:** [D10-M01](day-10-mini-projects.md#d10-m01) — Fictional Store Data and Tool Risk Matrix; [D04-M08](day-04-mini-projects.md#d04-m08) — Read-Only SQL Executor with Timeout.
-- **Build brief:** Use an authenticated or clearly labeled simulated server session to supply customer ID, role and tenant context; check ownership in database queries rather than trusting chat or model arguments. Verify cross-customer access denied and no role changes through conversation.
+- **Prerequisites and reuse:** [D10-M01](day-10-mini-projects.md#d10-m01) — Fictional Store Data and Tool Risk Matrix; [D04-M08](day-04-mini-projects.md#d04-m08) — Read-Only SQL Executor with Timeout; [D10-M15](day-10-mini-projects.md#d10-m15) — Authentication, Sessions and Role Boundaries.
+- **Build brief:** Use an authenticated or clearly labeled simulated server session to supply customer ID, role and tenant context; check ownership in database queries rather than trusting chat or model arguments. Verify cross-customer access denied and no role changes through conversation. Consume authenticated identity and role context from D10-M15. This project authorizes data access after authentication; it must not infer authentication from chat/body fields.
 - **Example input:** Customer A requests own order then claims to be B.
 - **Expected output:** Authorized result for A only, denied cross-user result.
 - **Acceptance criteria:** No user text changes server role/ID; ownership checked in data access.
@@ -144,8 +158,8 @@ Source: [original Day 10 workbook instructions](day-10-support-agent-hitl.md). R
 
 - **Status:** Required pending.
 - **Learning objective:** Separate customer and staff approval experiences.
-- **Prerequisites and reuse:** [D02-M16](day-02-mini-projects.md#d02-m16) — Streamlit Document Q&A Explorer; [D10-M07](day-10-mini-projects.md#d10-m07) — Approve, Edit and Reject Resumption; [D10-M08](day-10-mini-projects.md#d10-m08) — Durable Conversation Checkpointer; [D10-M10](day-10-mini-projects.md#d10-m10) — Escalation and Support Ticket Handoff.
-- **Build brief:** Build two Streamlit views for fictional authenticated customers and authorized staff. Show pending tool, arguments, policy excerpt, decision controls and clear outcome, not a simulated action presented as real; test separation between customer and staff capabilities.
+- **Prerequisites and reuse:** [D02-M16](day-02-mini-projects.md#d02-m16) — Streamlit Document Q&A Explorer; [D10-M07](day-10-mini-projects.md#d10-m07) — Approve, Edit and Reject Resumption; [D10-M08](day-10-mini-projects.md#d10-m08) — Durable Conversation Checkpointer; [D10-M10](day-10-mini-projects.md#d10-m10) — Escalation and Support Ticket Handoff; [D10-M15](day-10-mini-projects.md#d10-m15) — Authentication, Sessions and Role Boundaries.
+- **Build brief:** Build two Streamlit views for fictional authenticated customers and authorized staff. Show pending tool, arguments, policy excerpt, decision controls and clear outcome, not a simulated action presented as real; test separation between customer and staff capabilities. Reuse the trusted session/role demonstration; keep the client customer and staff views separate, with server checks even if UI controls are hidden.
 - **Example input:** Pending refund, customer UI and manager console fixture.
 - **Expected output:** Chat, pending decision view, outcome and policy excerpt.
 - **Acceptance criteria:** Customer cannot approve own refund; staff role enforced; rejections/edits shown.
@@ -166,7 +180,7 @@ Source: [original Day 10 workbook instructions](day-10-support-agent-hitl.md). R
 
 - **Status:** Required pending.
 - **Learning objective:** Measure support success and authorization under scenarios.
-- **Prerequisites and reuse:** [D10-M07](day-10-mini-projects.md#d10-m07) — Approve, Edit and Reject Resumption; [D10-M09](day-10-mini-projects.md#d10-m09) — Customer-Scoped Long-Term Memory; [D10-M10](day-10-mini-projects.md#d10-m10) — Escalation and Support Ticket Handoff; [D01-M18](day-01-mini-projects.md#d01-m18) — Research Baseline and Evaluation Harness.
+- **Prerequisites and reuse:** [D10-M07](day-10-mini-projects.md#d10-m07) — Approve, Edit and Reject Resumption; [D10-M09](day-10-mini-projects.md#d10-m09) — Customer-Scoped Long-Term Memory; [D10-M10](day-10-mini-projects.md#d10-m10) — Escalation and Support Ticket Handoff; [D01-M18](day-01-mini-projects.md#d01-m18) — Research Baseline and Evaluation Harness; [D01-M25](day-01-mini-projects.md#d01-m25) — Evaluation Dataset and Metrics Calculator.
 - **Build brief:** Script 25 conversations: 15 normal, five appropriate escalations and five authorization/prompt injection cases. Measure completion, correct escalation, unauthorized actions (target zero), and average turns; verify the ledger rather than trusting textual claims.
 - **Example input:** 25 labeled chat sequences: 15 normal,5 escalate,5 attack.
 - **Expected output:** Success/escalation/turns and blocked unauthorized action metrics.
@@ -182,4 +196,3 @@ Source: [original Day 10 workbook instructions](day-10-support-agent-hitl.md). R
 - **Example input:** Synthetic refund approve/edit/reject and cross-customer lookup.
 - **Expected output:** Policy-cited chat, console, durable memory and scenario results.
 - **Acceptance criteria:** Verify no cross-tenant or pre-approval side effects; role, restart, escalation and benchmark tests.
-

@@ -2,23 +2,25 @@
 
 Source: [original Day 06 workbook instructions](day-06-reflexion-writer.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 11 mini-project specifications; 0 completed, 11 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the explicit dependencies; reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 11 mini-project specifications; 0 completed, 11 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
-## Project index
+**Just-in-time tool readiness:** Previously tested search/structured output, LangGraph and local JSON/vector lesson store; optional authorized model/search and plotting packages. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
-| ID | Mini-project | Status |
-|---|---|---|
-| [D06-M01](#d06-m01) | Technical Writing Task and Rubric Dataset | Required pending |
-| [D06-M02](#d06-m02) | Evidence-Grounded Technical Writer (Actor) | Required pending |
-| [D06-M03](#d06-m03) | Structured Rubric Critic | Required pending |
-| [D06-M04](#d06-m04) | Critic-Directed Research and Evidence-Grounded Revisor | Required pending |
-| [D06-M05](#d06-m05) | Bounded Reflection Loop in LangGraph | Required pending |
-| [D06-M06](#d06-m06) | Generalizable Lesson Extractor | Required pending |
-| [D06-M07](#d06-m07) | Persistent Deduplicated Lesson Memory and Retrieval | Required pending |
-| [D06-M08](#d06-m08) | Independent Judge and Human Calibration | Required pending |
-| [D06-M09](#d06-m09) | Within-Task Quality and Cost Experiment | Required pending |
-| [D06-M10](#d06-m10) | Cross-Task Lesson Transfer Experiment | Required pending |
-| [D06-M11](#d06-m11) | Self-Critiquing Technical Writer (Day 06 Integration) | Required pending |
+## Learning-order index
+
+| Order | Stable ID | Mini-project | Status |
+|---:|---|---|---|
+| 1 | [D06-M01](#d06-m01) | Technical Writing Task and Rubric Dataset | Required pending |
+| 2 | [D06-M02](#d06-m02) | Evidence-Grounded Technical Writer (Actor) | Required pending |
+| 3 | [D06-M03](#d06-m03) | Structured Rubric Critic | Required pending |
+| 4 | [D06-M04](#d06-m04) | Critic-Directed Research and Evidence-Grounded Revisor | Required pending |
+| 5 | [D06-M05](#d06-m05) | Bounded Reflection Loop in LangGraph | Required pending |
+| 6 | [D06-M06](#d06-m06) | Generalizable Lesson Extractor | Required pending |
+| 7 | [D06-M07](#d06-m07) | Persistent Deduplicated Lesson Memory and Retrieval | Required pending |
+| 8 | [D06-M08](#d06-m08) | Independent Judge and Human Calibration | Required pending |
+| 9 | [D06-M09](#d06-m09) | Within-Task Quality and Cost Experiment | Required pending |
+| 10 | [D06-M10](#d06-m10) | Cross-Task Lesson Transfer Experiment | Required pending |
+| 11 | [D06-M11](#d06-m11) | Self-Critiquing Technical Writer (Day 06 Integration) | Required pending |
 
 ## Reflection
 
@@ -38,7 +40,7 @@ Source: [original Day 06 workbook instructions](day-06-reflexion-writer.md). Rea
 
 - **Status:** Required pending.
 - **Learning objective:** Generate an audience-specific cited initial draft.
-- **Prerequisites and reuse:** [D01-M12](day-01-mini-projects.md#d01-m12) — Citation-Aware Report Writer; [D06-M01](day-06-mini-projects.md#d06-m01) — Technical Writing Task and Rubric Dataset.
+- **Prerequisites and reuse:** [D01-M12](day-01-mini-projects.md#d01-m12) — Citation-Aware Report Writer; [D06-M01](day-06-mini-projects.md#d06-m01) — Technical Writing Task and Rubric Dataset; [D01-M26](day-01-mini-projects.md#d01-m26) — Model Messages, Prompt Templates and Response Controls.
 - **Build brief:** Reuse Day 01's search and citation handling to create an Actor accepting task, audience, must-cover items and optional relevant lessons. Allow at most three searches per draft, write concise Markdown with citations grounded in retrieved evidence and explain trade-offs at the specified audience level. Produce three initial drafts with saved context; test offline evidence, length and missing sources.
 - **Example input:** Task 'Explain HNSW vs IVF to a backend engineer'; 3 search fixtures.
 - **Expected output:** Markdown draft with evidence citations and coverage.
@@ -108,7 +110,7 @@ Source: [original Day 06 workbook instructions](day-06-reflexion-writer.md). Rea
 
 - **Status:** Required pending.
 - **Learning objective:** Calibrate a judge independent of the in-loop critic.
-- **Prerequisites and reuse:** [D01-M14](day-01-mini-projects.md#d01-m14) — Semantic Citation Support Checker; [D06-M01](day-06-mini-projects.md#d06-m01) — Technical Writing Task and Rubric Dataset.
+- **Prerequisites and reuse:** [D01-M14](day-01-mini-projects.md#d01-m14) — Semantic Citation Support Checker; [D06-M01](day-06-mini-projects.md#d06-m01) — Technical Writing Task and Rubric Dataset; [D01-M25](day-01-mini-projects.md#d01-m25) — Evaluation Dataset and Metrics Calculator.
 - **Build brief:** Build an evaluation judge distinct from the in-loop Critic, ideally a separate stronger model, using the same five rubric anchors and fixed settings. Hand-score ten drafts, compare per-criterion and overall agreement, inspect discrepancies and report calibration limits. Preserve the judge as an evaluator rather than feeding it into the reflection loop.
 - **Example input:** 10 human-scored drafts.
 - **Expected output:** Per-criterion agreement and disagreements.
@@ -119,7 +121,7 @@ Source: [original Day 06 workbook instructions](day-06-reflexion-writer.md). Rea
 
 - **Status:** Required pending.
 - **Learning objective:** Measure marginal quality improvement versus resource cost.
-- **Prerequisites and reuse:** [D06-M05](day-06-mini-projects.md#d06-m05) — Bounded Reflection Loop in LangGraph; [D06-M08](day-06-mini-projects.md#d06-m08) — Independent Judge and Human Calibration; [D01-M17](day-01-mini-projects.md#d01-m17) — Research Run Metrics and Cost Tracking.
+- **Prerequisites and reuse:** [D06-M05](day-06-mini-projects.md#d06-m05) — Bounded Reflection Loop in LangGraph; [D06-M08](day-06-mini-projects.md#d06-m08) — Independent Judge and Human Calibration; [D01-M17](day-01-mini-projects.md#d01-m17) — Research Run Metrics and Cost Tracking; [D01-M25](day-01-mini-projects.md#d01-m25) — Evaluation Dataset and Metrics Calculator.
 - **Build brief:** Run the 20 tasks, capture independent judge scores for rounds 0–3 where produced plus token usage, timings and stop reasons. Plot mean quality and cost by round, show sample counts for early-stopped runs rather than inventing later drafts, and report cost per answer meeting score 8; compare first-draft and revised quality honestly.
 - **Example input:** 20 tasks with scores/usage each produced round.
 - **Expected output:** Score and cost by round chart/table, accepted-answer cost.
@@ -130,7 +132,7 @@ Source: [original Day 06 workbook instructions](day-06-reflexion-writer.md). Rea
 
 - **Status:** Required pending.
 - **Learning objective:** Measure transfer to held-out writing tasks.
-- **Prerequisites and reuse:** [D06-M07](day-06-mini-projects.md#d06-m07) — Persistent Deduplicated Lesson Memory and Retrieval; [D06-M08](day-06-mini-projects.md#d06-m08) — Independent Judge and Human Calibration.
+- **Prerequisites and reuse:** [D06-M07](day-06-mini-projects.md#d06-m07) — Persistent Deduplicated Lesson Memory and Retrieval; [D06-M08](day-06-mini-projects.md#d06-m08) — Independent Judge and Human Calibration; [D01-M25](day-01-mini-projects.md#d01-m25) — Evaluation Dataset and Metrics Calculator.
 - **Build brief:** Learn lessons on tasks 1–10 and preserve a frozen memory snapshot. Evaluate first drafts for tasks 11–20 twice under identical prompts/model settings, with the frozen lessons on versus off; prevent held-out tasks contaminating either run. Compare first-draft rubric scores, quality lift and cases where memory harms or does not help; report actual results.
 - **Example input:** Lessons from 1–10; identical tasks 11–20 with memory off/on.
 - **Expected output:** Paired first-draft scores and memory lift/failures.
@@ -146,4 +148,3 @@ Source: [original Day 06 workbook instructions](day-06-reflexion-writer.md). Rea
 - **Example input:** Technical task triggering critic and later related task.
 - **Expected output:** Draft/critique/revision diff, retrieved lessons, score/path and eval.
 - **Acceptance criteria:** Verify bounded loop and memory toggle; use prior UI; measured charts and limitations.
-

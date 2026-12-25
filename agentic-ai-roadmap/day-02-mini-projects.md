@@ -2,30 +2,33 @@
 
 Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 18 mini-project specifications; 0 completed, 18 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the explicit dependencies; reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 19 mini-project specifications; 0 completed, 19 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
-## Project index
+**Just-in-time tool readiness:** pypdf/LlamaIndex, local embedding and cross-encoder models, Docker/Qdrant, BM25, RAGAS, FastAPI/Streamlit; verify Docker and index readiness before live integration. Fixture mode is not proof of service startup. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
-| ID | Mini-project | Status |
-|---|---|---|
-| [D02-M01](#d02-m01) | Document Corpus and Gold-Standard Q&A Dataset | Required pending |
-| [D02-M02](#d02-m02) | Page-Aware PDF Ingestion and Cleanup | Required pending |
-| [D02-M03](#d02-m03) | Token-Based Document Chunker | Required pending |
-| [D02-M04](#d02-m04) | Local Text Embedding and Semantic Similarity | Required pending |
-| [D02-M05](#d02-m05) | Persistent Qdrant Document Index | Required pending |
-| [D02-M06](#d02-m06) | Dense Vector Document Retriever | Required pending |
-| [D02-M07](#d02-m07) | Chunk-Size Benchmark and Hit Rate@5 | Required pending |
-| [D02-M08](#d02-m08) | BM25 Keyword Retriever | Required pending |
-| [D02-M09](#d02-m09) | Hybrid Retrieval with Reciprocal Rank Fusion | Required pending |
-| [D02-M10](#d02-m10) | Cross-Encoder Reranker | Required pending |
-| [D02-M11](#d02-m11) | Citation-Grounded Document Q&A Generator | Required pending |
-| [D02-M12](#d02-m12) | Confidence Calibration and Refusal Gate | Required pending |
-| [D02-M13](#d02-m13) | Baseline and Comparative RAG Evaluation | Required pending |
-| [D02-M14](#d02-m14) | RAG Failure Analysis Dashboard | Required pending |
-| [D02-M15](#d02-m15) | FastAPI Document Q&A Service | Required pending |
-| [D02-M16](#d02-m16) | Streamlit Document Q&A Explorer | Required pending |
-| [D02-M17](#d02-m17) | Dockerized RAG Stack | Required pending |
-| [D02-M18](#d02-m18) | Production-Grade Document Q&A (Day 02 Integration) | Required pending |
+## Learning-order index
+
+| Order | Stable ID | Mini-project | Status |
+|---:|---|---|---|
+| 1 | [D02-M01](#d02-m01) | Document Corpus and Gold-Standard Q&A Dataset | Required pending |
+| 2 | [D02-M02](#d02-m02) | Page-Aware PDF Ingestion and Cleanup | Required pending |
+| 3 | [D02-M03](#d02-m03) | Token-Based Document Chunker | Required pending |
+| 4 | [D02-M04](#d02-m04) | Local Text Embedding and Semantic Similarity | Required pending |
+| 5 | [D02-M19](#d02-m19) | Local Docker Service Lifecycle and Persistent Volumes | Required prerequisite pending |
+| 6 | [D02-M05](#d02-m05) | Persistent Qdrant Document Index | Required pending |
+| 7 | [D02-M06](#d02-m06) | Dense Vector Document Retriever | Required pending |
+| 8 | [D02-M07](#d02-m07) | Chunk-Size Benchmark and Hit Rate@5 | Required pending |
+| 9 | [D02-M08](#d02-m08) | BM25 Keyword Retriever | Required pending |
+| 10 | [D02-M09](#d02-m09) | Hybrid Retrieval with Reciprocal Rank Fusion | Required pending |
+| 11 | [D02-M10](#d02-m10) | Cross-Encoder Reranker | Required pending |
+| 12 | [D02-M11](#d02-m11) | Citation-Grounded Document Q&A Generator | Required pending |
+| 13 | [D02-M12](#d02-m12) | Confidence Calibration and Refusal Gate | Required pending |
+| 14 | [D02-M13](#d02-m13) | Baseline and Comparative RAG Evaluation | Required pending |
+| 15 | [D02-M14](#d02-m14) | RAG Failure Analysis Dashboard | Required pending |
+| 16 | [D02-M15](#d02-m15) | FastAPI Document Q&A Service | Required pending |
+| 17 | [D02-M16](#d02-m16) | Streamlit Document Q&A Explorer | Required pending |
+| 18 | [D02-M17](#d02-m17) | Dockerized RAG Stack | Required pending |
+| 19 | [D02-M18](#d02-m18) | Production-Grade Document Q&A (Day 02 Integration) | Required pending |
 
 ## Corpus and ingestion
 
@@ -67,21 +70,32 @@ Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read 
 
 - **Status:** Required pending.
 - **Learning objective:** Understand embeddings and semantic similarity in isolation.
-- **Prerequisites and reuse:** [D02-M03](day-02-mini-projects.md#d02-m03) — Token-Based Document Chunker.
-- **Build brief:** Encode passages and a query using a local Hugging Face embedding model (e.g., BGE-small), compare cosine similarities and rank paraphrases against unrelated texts. Show vector dimensions and scores; use fixed mock vectors offline and explain why model/version consistency matters.
+- **Prerequisites and reuse:** [D02-M03](day-02-mini-projects.md#d02-m03) — Token-Based Document Chunker; [D01-M22](day-01-mini-projects.md#d01-m22) — Python Typed Records and JSON Serialization.
+- **Build brief:** Encode passages and a query using a local Hugging Face embedding model (e.g., BGE-small), compare cosine similarities and rank paraphrases against unrelated texts. Show vector dimensions and scores; use fixed mock vectors offline and explain why model/version consistency matters. Explain dimensions, dot product, norm and zero-vector handling through a hand-computable fixture before using a local embedding model.
 - **Example input:** Query 'fast database lookups'; matching paraphrase and unrelated passage; fixed vectors.
 - **Expected output:** Vector dimensions, similarity scores and ranked passages.
 - **Acceptance criteria:** Cosine fixture ordering exactly expected; same model for query/text; empty/mismatched inputs fail safely.
 
 ## Retrieval and ranking
 
+<a name="d02-m19"></a>
+### D02-M19 — Local Docker Service Lifecycle and Persistent Volumes
+
+- **Status:** Required prerequisite pending — newly identified during the second audit.
+- **Learning objective:** Understand images, containers, isolated services, ports, logs, health checks and persistence before using Qdrant.
+- **Prerequisites and reuse:** [D01-M21](day-01-mini-projects.md#d01-m21) — Modular Python Project and Reproducible Test Environment; [D01-M23](day-01-mini-projects.md#d01-m23) — HTTP and JSON API Client Fundamentals.
+- **Build brief:** Run a tiny local fixture HTTP service in a non-privileged container with loopback-only port mapping and an explicitly named data volume. Teach image versus container, build/pull, run/stop/remove, inspect/logs/health, environment config and data survival across container recreation. Avoid host/credential mounts and explain actual Docker runtime versus static replay. Container image/runtime are real prerequisites for true service integration; use fixture transcript only when unavailable and label unverified.
+- **Example input:** Local service storing one sample record; stop/remove and recreate container with the same disposable volume.
+- **Expected output:** Health response, port/logs, sample record retained after recreation and cleanup transcript.
+- **Acceptance criteria:** Verify actual local Docker when available, loopback-only service, persistent record after restart, explicit failed-health example and no privileged/host-secret mounts.
+
 <a name="d02-m05"></a>
 ### D02-M05 — Persistent Qdrant Document Index
 
 - **Status:** Required pending.
 - **Learning objective:** Persist vectors and metadata in a real index.
-- **Prerequisites and reuse:** [D02-M03](day-02-mini-projects.md#d02-m03) — Token-Based Document Chunker; [D02-M04](day-02-mini-projects.md#d02-m04) — Local Text Embedding and Semantic Similarity.
-- **Build brief:** Write embedded nodes through LlamaIndex QdrantVectorStore to a local Qdrant collection, save embedding model identity and persist file/page metadata. Inspect the point count and a sample node; verify search after restart and reject or rebuild an incompatible collection when model identity changes.
+- **Prerequisites and reuse:** [D02-M03](day-02-mini-projects.md#d02-m03) — Token-Based Document Chunker; [D02-M04](day-02-mini-projects.md#d02-m04) — Local Text Embedding and Semantic Similarity; [D02-M19](day-02-mini-projects.md#d02-m19) — Local Docker Service Lifecycle and Persistent Volumes.
+- **Build brief:** Write embedded nodes through LlamaIndex QdrantVectorStore to a local Qdrant collection, save embedding model identity and persist file/page metadata. Inspect the point count and a sample node; verify search after restart and reject or rebuild an incompatible collection when model identity changes. Reuse D02-M19's actual container lifecycle, health/port and volume handling with local Qdrant; do not recopy the generic Docker lesson.
 - **Example input:** Three embedded chunks with file/page; incompatible model ID.
 - **Expected output:** Qdrant collection with inspectable metadata and restarted lookup.
 - **Acceptance criteria:** Node count matches; index persists; incompatible model rejected/rebuilt explicitly; optional local service setup.
@@ -102,8 +116,8 @@ Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read 
 
 - **Status:** Required pending.
 - **Learning objective:** Choose chunk size with a controlled retrieval experiment.
-- **Prerequisites and reuse:** [D02-M01](day-02-mini-projects.md#d02-m01) — Document Corpus and Gold-Standard Q&A Dataset; [D02-M03](day-02-mini-projects.md#d02-m03) — Token-Based Document Chunker; [D02-M06](day-02-mini-projects.md#d02-m06) — Dense Vector Document Retriever.
-- **Build brief:** Build separate indexes at 256, 512 and 1024 tokens with 10–15% overlap while holding corpus, model and search settings constant. For the 20 single-passage questions, compute whether a gold page appears among the top five results; save each hit rate and choose the winning chunk size from measured results.
+- **Prerequisites and reuse:** [D02-M01](day-02-mini-projects.md#d02-m01) — Document Corpus and Gold-Standard Q&A Dataset; [D02-M03](day-02-mini-projects.md#d02-m03) — Token-Based Document Chunker; [D02-M06](day-02-mini-projects.md#d02-m06) — Dense Vector Document Retriever; [D01-M25](day-01-mini-projects.md#d01-m25) — Evaluation Dataset and Metrics Calculator.
+- **Build brief:** Build separate indexes at 256, 512 and 1024 tokens with 10–15% overlap while holding corpus, model and search settings constant. For the 20 single-passage questions, compute whether a gold page appears among the top five results; save each hit rate and choose the winning chunk size from measured results. Use the shared hit-rate utility and freeze corpus/query IDs and expected gold pages per config.
 - **Example input:** Three index configs and 20 single-passage questions.
 - **Expected output:** Hit-rate@5 table and measured winning config.
 - **Acceptance criteria:** Same corpus/model/settings; calculate hits against gold pages; report tie/limitations rather than assume winner.
@@ -172,8 +186,8 @@ Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read 
 
 - **Status:** Required pending.
 - **Learning objective:** Evaluate retrieval and answer generation fairly across configurations.
-- **Prerequisites and reuse:** [D02-M07](day-02-mini-projects.md#d02-m07) — Chunk-Size Benchmark and Hit Rate@5; [D02-M09](day-02-mini-projects.md#d02-m09) — Hybrid Retrieval with Reciprocal Rank Fusion; [D02-M10](day-02-mini-projects.md#d02-m10) — Cross-Encoder Reranker; [D02-M12](day-02-mini-projects.md#d02-m12) — Confidence Calibration and Refusal Gate; [D01-M18](day-01-mini-projects.md#d01-m18) — Research Baseline and Evaluation Harness.
-- **Build brief:** Run or adapt the original single-PDF baseline in an isolated environment for five examples, then evaluate all 30 benchmark questions through vector-only default chunking, hybrid, and hybrid plus reranking. Preserve contexts, answers/citations and question types; report RAGAS faithfulness, answer relevancy, context precision/recall with a fixed judge temperature 0 (mean of two runs), refusal accuracy, p50/p95 latency, stage timing and token-estimated cost per 1,000 queries. Separate zero local embedding API fees from compute costs and label fixture outputs versus measured results.
+- **Prerequisites and reuse:** [D02-M07](day-02-mini-projects.md#d02-m07) — Chunk-Size Benchmark and Hit Rate@5; [D02-M09](day-02-mini-projects.md#d02-m09) — Hybrid Retrieval with Reciprocal Rank Fusion; [D02-M10](day-02-mini-projects.md#d02-m10) — Cross-Encoder Reranker; [D02-M12](day-02-mini-projects.md#d02-m12) — Confidence Calibration and Refusal Gate; [D01-M18](day-01-mini-projects.md#d01-m18) — Research Baseline and Evaluation Harness; [D01-M25](day-01-mini-projects.md#d01-m25) — Evaluation Dataset and Metrics Calculator.
+- **Build brief:** Run or adapt the original single-PDF baseline in an isolated environment for five examples, then evaluate all 30 benchmark questions through vector-only default chunking, hybrid, and hybrid plus reranking. Preserve contexts, answers/citations and question types; report RAGAS faithfulness, answer relevancy, context precision/recall with a fixed judge temperature 0 (mean of two runs), refusal accuracy, p50/p95 latency, stage timing and token-estimated cost per 1,000 queries. Separate zero local embedding API fees from compute costs and label fixture outputs versus measured results. Reuse D01-M25's dataset validation, denominator and latency helpers; RAGAS-specific metrics remain this project's new evaluation skill.
 - **Example input:** 30 frozen questions, vector-only/hybrid/rerank configs, baseline snapshots.
 - **Expected output:** Three-config RAGAS, refusal, stage p50/p95 and cost table.
 - **Acceptance criteria:** Same settings/data; fixed judge, two runs; preserve contexts and answers; real versus mock usage clearly labeled.
@@ -194,8 +208,8 @@ Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read 
 
 - **Status:** Required pending.
 - **Learning objective:** Serve the RAG pipeline by a stable API contract.
-- **Prerequisites and reuse:** [D02-M12](day-02-mini-projects.md#d02-m12) — Confidence Calibration and Refusal Gate.
-- **Build brief:** Expose POST `/ask` accepting a validated question and returning answer, citations containing file/page/snippet, and latency_ms; expose GET `/health` with dependency readiness. Test successful requests, empty questions, unavailable index and standard refusal responses with a deterministic injected RAG pipeline.
+- **Prerequisites and reuse:** [D02-M12](day-02-mini-projects.md#d02-m12) — Confidence Calibration and Refusal Gate; [D01-M23](day-01-mini-projects.md#d01-m23) — HTTP and JSON API Client Fundamentals; [D01-M21](day-01-mini-projects.md#d01-m21) — Modular Python Project and Reproducible Test Environment.
+- **Build brief:** Expose POST `/ask` accepting a validated question and returning answer, citations containing file/page/snippet, and latency_ms; expose GET `/health` with dependency readiness. Test successful requests, empty questions, unavailable index and standard refusal responses with a deterministic injected RAG pipeline. Reuse the HTTP request/status/error concepts from D01-M23; teach FastAPI route/schema implementation and how client contracts map to responses.
 - **Example input:** POST /ask {'question':'What is X?'} plus empty question; dependency outage.
 - **Expected output:** answer/citations/latency_ms and /health status; validation errors.
 - **Acceptance criteria:** Test normal/refusal/invalid input and not-ready index; deterministic injected pipeline; no client credentials.
@@ -216,8 +230,8 @@ Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read 
 
 - **Status:** Required pending.
 - **Learning objective:** Package local service dependencies reproducibly.
-- **Prerequisites and reuse:** [D02-M05](day-02-mini-projects.md#d02-m05) — Persistent Qdrant Document Index; [D02-M15](day-02-mini-projects.md#d02-m15) — FastAPI Document Q&A Service; [D02-M16](day-02-mini-projects.md#d02-m16) — Streamlit Document Q&A Explorer.
-- **Build brief:** Package the API and UI with Docker and configure docker-compose to start Qdrant, API and UI with persistent index storage, health checks and environment-based settings. Verify startup, indexing, a sample query and index reuse across restart; document optional real model credentials and use a local fixture mode for reproducible demonstration.
+- **Prerequisites and reuse:** [D02-M05](day-02-mini-projects.md#d02-m05) — Persistent Qdrant Document Index; [D02-M15](day-02-mini-projects.md#d02-m15) — FastAPI Document Q&A Service; [D02-M16](day-02-mini-projects.md#d02-m16) — Streamlit Document Q&A Explorer; [D02-M19](day-02-mini-projects.md#d02-m19) — Local Docker Service Lifecycle and Persistent Volumes.
+- **Build brief:** Package the API and UI with Docker and configure docker-compose to start Qdrant, API and UI with persistent index storage, health checks and environment-based settings. Verify startup, indexing, a sample query and index reuse across restart; document optional real model credentials and use a local fixture mode for reproducible demonstration. Reuse the container lifecycle lesson and teach multi-service Compose orchestration only; retain persistent data and readiness checks.
 - **Example input:** Fresh local Docker Compose environment; sample fixture corpus.
 - **Expected output:** Qdrant/API/UI health, persistent index and sample query.
 - **Acceptance criteria:** Compose boots without secrets in fixture mode; restart retains index; document optional live setup and cleanup.
@@ -232,4 +246,3 @@ Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read 
 - **Example input:** Full corpus and frozen 30 questions; answerable/unanswerable demo.
 - **Expected output:** Page-cited QA/API/UI, results and limitation docs.
 - **Acceptance criteria:** Verify ingest→hybrid→rerank→refusal chain, restart, benchmark tables; don't claim actual production deployment.
-

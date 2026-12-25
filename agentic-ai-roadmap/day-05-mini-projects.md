@@ -2,24 +2,26 @@
 
 Source: [original Day 05 workbook instructions](day-05-resume-matcher.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 12 mini-project specifications; 0 completed, 12 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the explicit dependencies; reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 12 mini-project specifications; 0 completed, 12 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
-## Project index
+**Just-in-time tool readiness:** pypdf/python-docx, Pydantic, RapidFuzz, pandas and scipy where needed; synthetic/authorized documents and local redaction before optional model calls. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
-| ID | Mini-project | Status |
-|---|---|---|
-| [D05-M01](#d05-m01) | Resume Dataset and PDF/DOCX Text Extractor | Required pending |
-| [D05-M02](#d05-m02) | Local Resume Contact Separation and Anonymization | Required pending |
-| [D05-M03](#d05-m03) | Strict Candidate Schema and Retrying Extraction | Required pending |
-| [D05-M04](#d05-m04) | Structured Job Description Parser | Required pending |
-| [D05-M05](#d05-m05) | Canonical Skill Normalizer | Required pending |
-| [D05-M06](#d05-m06) | Experience Duration and Requirement Coverage Calculator | Required pending |
-| [D05-M07](#d05-m07) | Verified Requirement Rubric and Fit Scorecard | Required pending |
-| [D05-M08](#d05-m08) | Gap Analysis and Truthful Bullet Rewriter | Required pending |
-| [D05-M09](#d05-m09) | Anonymized Scoring Invariance Test | Required pending |
-| [D05-M10](#d05-m10) | Concurrent Resume Batch Processor and Cost Tracker | Required pending |
-| [D05-M11](#d05-m11) | Field-Level Extraction and Match Agreement Evaluation | Required pending |
-| [D05-M12](#d05-m12) | Resume-to-JD Matcher (Day 05 Integration) | Required pending |
+## Learning-order index
+
+| Order | Stable ID | Mini-project | Status |
+|---:|---|---|---|
+| 1 | [D05-M01](#d05-m01) | Resume Dataset and PDF/DOCX Text Extractor | Required pending |
+| 2 | [D05-M02](#d05-m02) | Local Resume Contact Separation and Anonymization | Required pending |
+| 3 | [D05-M03](#d05-m03) | Strict Candidate Schema and Retrying Extraction | Required pending |
+| 4 | [D05-M04](#d05-m04) | Structured Job Description Parser | Required pending |
+| 5 | [D05-M05](#d05-m05) | Canonical Skill Normalizer | Required pending |
+| 6 | [D05-M06](#d05-m06) | Experience Duration and Requirement Coverage Calculator | Required pending |
+| 7 | [D05-M07](#d05-m07) | Verified Requirement Rubric and Fit Scorecard | Required pending |
+| 8 | [D05-M08](#d05-m08) | Gap Analysis and Truthful Bullet Rewriter | Required pending |
+| 9 | [D05-M09](#d05-m09) | Anonymized Scoring Invariance Test | Required pending |
+| 10 | [D05-M10](#d05-m10) | Concurrent Resume Batch Processor and Cost Tracker | Required pending |
+| 11 | [D05-M11](#d05-m11) | Field-Level Extraction and Match Agreement Evaluation | Required pending |
+| 12 | [D05-M12](#d05-m12) | Resume-to-JD Matcher (Day 05 Integration) | Required pending |
 
 ## Private document extraction
 
@@ -50,7 +52,7 @@ Source: [original Day 05 workbook instructions](day-05-resume-matcher.md). Read 
 
 - **Status:** Required pending.
 - **Learning objective:** Define strict candidate contracts and bounded repair.
-- **Prerequisites and reuse:** [D01-M02](day-01-mini-projects.md#d01-m02) — Structured Output Generator; [D05-M02](day-05-mini-projects.md#d05-m02) — Local Resume Contact Separation and Anonymization.
+- **Prerequisites and reuse:** [D01-M02](day-01-mini-projects.md#d01-m02) — Structured Output Generator; [D05-M02](day-05-mini-projects.md#d05-m02) — Local Resume Contact Separation and Anonymization; [D01-M22](day-01-mini-projects.md#d01-m22) — Python Typed Records and JSON Serialization.
 - **Build brief:** Define Pydantic v2 Candidate, Role, ContactInfo (separate) and JobSpec with field descriptions, dates/Present handling, trimmed/deduped skills, valid interval order and explicit unknowns. Test ten date formats and invalid records. Extract only anonymized text using instructor or LangChain; retry on sanitized structured validation failures at most three times, log per-file outcome and verify factual fields against text. Use fixtures for repair/exhaustion and opt-in live calls.
 - **Example input:** Scripted invalid date, duplicate skills, corrected output and exhaustion.
 - **Expected output:** Candidate/Role/ContactInfo/JobSpec schema, validated candidate or explicit failure.
@@ -131,7 +133,7 @@ Source: [original Day 05 workbook instructions](day-05-resume-matcher.md). Read 
 
 - **Status:** Required pending.
 - **Learning objective:** Process resumes concurrently with per-file cost accounting.
-- **Prerequisites and reuse:** [D05-M03](day-05-mini-projects.md#d05-m03) — Strict Candidate Schema and Retrying Extraction; [D05-M07](day-05-mini-projects.md#d05-m07) — Verified Requirement Rubric and Fit Scorecard; [D01-M17](day-01-mini-projects.md#d01-m17) — Research Run Metrics and Cost Tracking.
+- **Prerequisites and reuse:** [D05-M03](day-05-mini-projects.md#d05-m03) — Strict Candidate Schema and Retrying Extraction; [D05-M07](day-05-mini-projects.md#d05-m07) — Verified Requirement Rubric and Fit Scorecard; [D01-M17](day-01-mini-projects.md#d01-m17) — Research Run Metrics and Cost Tracking; [D01-M24](day-01-mini-projects.md#d01-m24) — Asynchronous I/O and Bounded Task Concurrency.
 - **Build brief:** Process a local folder of up to 50 synthetic/authorized documents using asyncio with a semaphore of five, isolated per-file errors, progress and retries. Record token usage and estimated API cost per document plus batch wall-clock time; export pseudonymized JD-fit comparison CSV and Markdown evidence scorecards. Demonstrate partial failures and 50-file throughput with fixtures; distinguish mock usage from real charges.
 - **Example input:** 50 synthetic files including malformed document.
 - **Expected output:** Pseudonymized fit CSV, Markdown scorecards, retries/cost/time.
@@ -142,7 +144,7 @@ Source: [original Day 05 workbook instructions](day-05-resume-matcher.md). Read 
 
 - **Status:** Required pending.
 - **Learning objective:** Measure extraction and matching against human-labeled benchmark.
-- **Prerequisites and reuse:** [D05-M01](day-05-mini-projects.md#d05-m01) — Resume Dataset and PDF/DOCX Text Extractor; [D05-M03](day-05-mini-projects.md#d05-m03) — Strict Candidate Schema and Retrying Extraction; [D05-M07](day-05-mini-projects.md#d05-m07) — Verified Requirement Rubric and Fit Scorecard; [D05-M09](day-05-mini-projects.md#d05-m09) — Anonymized Scoring Invariance Test; [D05-M10](day-05-mini-projects.md#d05-m10) — Concurrent Resume Batch Processor and Cost Tracker.
+- **Prerequisites and reuse:** [D05-M01](day-05-mini-projects.md#d05-m01) — Resume Dataset and PDF/DOCX Text Extractor; [D05-M03](day-05-mini-projects.md#d05-m03) — Strict Candidate Schema and Retrying Extraction; [D05-M07](day-05-mini-projects.md#d05-m07) — Verified Requirement Rubric and Fit Scorecard; [D05-M09](day-05-mini-projects.md#d05-m09) — Anonymized Scoring Invariance Test; [D05-M10](day-05-mini-projects.md#d05-m10) — Concurrent Resume Batch Processor and Cost Tracker; [D01-M25](day-01-mini-projects.md#d01-m25) — Evaluation Dataset and Metrics Calculator.
 - **Build brief:** Run the workbook's original 09-resume-parser-agent baseline on three synthetic resumes in an isolated environment; compare with the validated extractor using the 15 hand-labeled resumes. Report field-level precision/recall, exact-date accuracy, retries, missing/extraneous fields and error analysis; compare the ten synthetic profiles' job-requirement-fit scores with manual rubric order via Spearman correlation or top-three overlap. Record actual fairness and batch metrics separately; agreement is not proof of hiring quality.
 - **Example input:** 15 labeled resumes and ten rubric-fit profiles; baseline three examples.
 - **Expected output:** Field precision/recall, exact-date accuracy, ranking agreement and errors.
@@ -158,4 +160,3 @@ Source: [original Day 05 workbook instructions](day-05-resume-matcher.md). Read 
 - **Example input:** Synthetic JD plus 20–50 permitted resumes; invalid input.
 - **Expected output:** Fit scorecards/gaps, batch export and review UI.
 - **Acceptance criteria:** Ensure redaction, quote verification, truthfulness, bounded retries/cost and no automated hiring decisions.
-

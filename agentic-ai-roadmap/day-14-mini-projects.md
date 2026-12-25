@@ -2,24 +2,26 @@
 
 Source: [original Day 14 workbook instructions](day-14-mcp-server.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 12 mini-project specifications; 0 completed, 12 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the explicit dependencies; reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 12 mini-project specifications; 0 completed, 12 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
-## Project index
+**Just-in-time tool readiness:** SQLite, supported MCP SDK/FastMCP, Node.js for MCP Inspector where needed, authenticated local stdio/HTTP and supported client adapters; real remote exposure optional and authorized only. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
-| ID | Mini-project | Status |
-|---|---|---|
-| [D14-M01](#d14-m01) | MCP Interface Contract | Required pending |
-| [D14-M02](#d14-m02) | Validated SQLite Application Tracker | Required pending |
-| [D14-M03](#d14-m03) | FastMCP Read and Write Tools | Required pending |
-| [D14-M04](#d14-m04) | MCP Resources and Prompt Templates | Required pending |
-| [D14-M05](#d14-m05) | MCP Destructive-Action and Input Safety | Required pending |
-| [D14-M06](#d14-m06) | Stdio Transport and Inspector Contract Testing | Required pending |
-| [D14-M07](#d14-m07) | IDE or Claude Desktop MCP Client | Required pending |
-| [D14-M08](#d14-m08) | Authenticated Streamable HTTP Transport | Required pending |
-| [D14-M09](#d14-m09) | LangGraph MCP Client Adapter | Required pending |
-| [D14-M10](#d14-m10) | CrewAI MCP Client Adapter | Required pending |
-| [D14-M11](#d14-m11) | Cross-Client Contract and Security Regression | Required pending |
-| [D14-M12](#d14-m12) | MCP Job-Application Tracker (Day 14 Integration) | Required pending |
+## Learning-order index
+
+| Order | Stable ID | Mini-project | Status |
+|---:|---|---|---|
+| 1 | [D14-M01](#d14-m01) | MCP Interface Contract | Required pending |
+| 2 | [D14-M02](#d14-m02) | Validated SQLite Application Tracker | Required pending |
+| 3 | [D14-M03](#d14-m03) | FastMCP Read and Write Tools | Required pending |
+| 4 | [D14-M04](#d14-m04) | MCP Resources and Prompt Templates | Required pending |
+| 5 | [D14-M05](#d14-m05) | MCP Destructive-Action and Input Safety | Required pending |
+| 6 | [D14-M06](#d14-m06) | Stdio Transport and Inspector Contract Testing | Required pending |
+| 7 | [D14-M07](#d14-m07) | IDE or Claude Desktop MCP Client | Required pending |
+| 8 | [D14-M08](#d14-m08) | Authenticated Streamable HTTP Transport | Required pending |
+| 9 | [D14-M09](#d14-m09) | LangGraph MCP Client Adapter | Required pending |
+| 10 | [D14-M10](#d14-m10) | CrewAI MCP Client Adapter | Required pending |
+| 11 | [D14-M11](#d14-m11) | Cross-Client Contract and Security Regression | Required pending |
+| 12 | [D14-M12](#d14-m12) | MCP Job-Application Tracker (Day 14 Integration) | Required pending |
 
 ## Protocol and data layer
 
@@ -29,7 +31,7 @@ Source: [original Day 14 workbook instructions](day-14-mcp-server.md). Read the 
 - **Status:** Required pending.
 - **Learning objective:** Design protocol interfaces and a shared tracker schema.
 - **Prerequisites and reuse:** [D04-M11](day-04-mini-projects.md#d04-m11) — Authenticated FastAPI Text-to-SQL Service; [D10-M04](day-10-mini-projects.md#d10-m04) — Sensitive Store Action Tools.
-- **Build brief:** Design explicit tool/action, read-only resource URI and reusable prompt contracts for a job tracker. Document input schemas, side effects, confirmation requirements, output limits and error states, using synthetic records for tests. Freeze a shared application contract for Day 15 and Day 20: stable application_id, user_id from trusted context, canonical posting_url, company, role, status including found (not submitted), applied_on nullable until user has submitted, next_step_due nullable, fit_score nullable 0–100 with rubric/version and evidence reference (not hiring verdict). Provide a backward-compatible update/migration policy.
+- **Build brief:** Design explicit tool/action, read-only resource URI and reusable prompt contracts for a job tracker. Document input schemas, side effects, confirmation requirements, output limits and error states, using synthetic records for tests. Freeze a shared application contract for Day 15 and Day 20: stable application_id, user_id from trusted context, canonical posting_url, company, role, status including found (not submitted), applied_on nullable until user has submitted, next_step_due nullable, fit_score nullable 0–100 with rubric/version and evidence reference (not hiring verdict). Provide a backward-compatible update/migration policy. Teach the protocol mental model explicitly: host/client/server, initialization and capability discovery, request/result/error lifecycle, and conceptual JSON-RPC plus stdio versus streamable HTTP. The following projects implement actual tools/resources/prompts and transport tests.
 - **Example input:** Found application with URL, company, role, nullable fit_score=74, no applied date.
 - **Expected output:** Tool/resource/prompt contract including user_id from trusted context, found status, ID and fit rubric/evidence fields.
 - **Acceptance criteria:** Schema rejects invalid score/status/date; explicit side-effect confirmation; document backward compatibility.
@@ -107,8 +109,8 @@ Source: [original Day 14 workbook instructions](day-14-mcp-server.md). Read the 
 
 - **Status:** Required pending.
 - **Learning objective:** Serve the same protocol through authenticated HTTP.
-- **Prerequisites and reuse:** [D14-M05](day-14-mini-projects.md#d14-m05) — MCP Destructive-Action and Input Safety; [D04-M11](day-04-mini-projects.md#d04-m11) — Authenticated FastAPI Text-to-SQL Service.
-- **Build brief:** Serve the same MCP interface over streamable HTTP, requiring scoped bearer auth for write-capable remote use, explicit origin/access rules and environment config. Test unauthorized, expired/invalid credential and authorized requests using fixtures; keep secrets server-side.
+- **Prerequisites and reuse:** [D14-M05](day-14-mini-projects.md#d14-m05) — MCP Destructive-Action and Input Safety; [D04-M11](day-04-mini-projects.md#d04-m11) — Authenticated FastAPI Text-to-SQL Service; [D10-M15](day-10-mini-projects.md#d10-m15) — Authentication, Sessions and Role Boundaries; [D01-M23](day-01-mini-projects.md#d01-m23) — HTTP and JSON API Client Fundamentals.
+- **Build brief:** Serve the same MCP interface over streamable HTTP, requiring scoped bearer auth for write-capable remote use, explicit origin/access rules and environment config. Test unauthorized, expired/invalid credential and authorized requests using fixtures; keep secrets server-side. Reuse the trusted identity/role pattern from D10-M15; map each valid HTTP bearer credential to trusted owner/scopes on the server, never to a model-supplied user_id. Stdio binds to explicitly configured local owner identity.
 - **Example input:** Valid scoped bearer, missing/invalid token and wrong user.
 - **Expected output:** Authorized streamable HTTP response or denied request.
 - **Acceptance criteria:** Auth on every write/read ownership; no credential logging; explicit access origin rules.
@@ -153,9 +155,8 @@ Source: [original Day 14 workbook instructions](day-14-mcp-server.md). Read the 
 
 - **Status:** Required pending.
 - **Learning objective:** Package authenticated MCP tracker with three clients.
-- **Prerequisites and reuse:** [D14-M11](day-14-mini-projects.md#d14-m11) — Cross-Client Contract and Security Regression; [D02-M17](day-02-mini-projects.md#d02-m17) — Dockerized RAG Stack.
+- **Prerequisites and reuse:** [D14-M11](day-14-mini-projects.md#d14-m11) — Cross-Client Contract and Security Regression; [D02-M17](day-02-mini-projects.md#d02-m17) — Dockerized RAG Stack; [D02-M19](day-02-mini-projects.md#d02-m19) — Local Docker Service Lifecycle and Persistent Volumes.
 - **Build brief:** Package the SQLite FastMCP server and both transports, connect all three clients, add Dockerfile and optional authenticated cloud deployment instructions. Demonstrate a synthetic application lifecycle and weekly review; document interface table, client configurations/screenshots, security and measured tests without exposing secrets or deploying without authorization.
 - **Example input:** Synthetic add, update, interview and weekly review lifecycle.
 - **Expected output:** Stdio/HTTP server, Docker instructions, interface and client test evidence.
 - **Acceptance criteria:** Run protocol tests and all 3 client demos or label unavailable; deployment only authorized in future.
-
