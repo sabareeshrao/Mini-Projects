@@ -2,7 +2,7 @@
 
 Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 12 mini-project specifications; 0 fully completed, 12 required pending (6 implemented and fixture/SDK or HTTP-wire contract verified; 6 not started). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 12 mini-project specifications; 0 fully completed, 12 required pending (7 implemented and fixture/SDK or HTTP-wire contract verified; 5 not started). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** Ollama chat/embedding models installed locally, supported local vector store and LangGraph. Test local path with external services disabled; optional API/Tavily only with permission. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -16,7 +16,7 @@ Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). 
 | 4 | [D03-M04](#d03-m04) | Batch Document Relevance Grader | Implemented; 0/1/2 relevant fixtures and SDK verified; live grading pending |
 | 5 | [D03-M05](#d03-m05) | Query Rewriter and Corrective Retrieval | Implemented; fixture rank improvement 1 → 2 and bounded SDK verified; real model pending |
 | 6 | [D03-M06](#d03-m06) | Permission-Gated Web Search Fallback | Implemented; both denied routes zero requests, sanitized HTTP fixture verified; live search pending |
-| 7 | [D03-M07](#d03-m07) | Grounded Draft and Hallucination Grader | Required pending |
+| 7 | [D03-M07](#d03-m07) | Grounded Draft and Hallucination Grader | Implemented; strict citation and separate direct-validation fixture/SDK verified; D01-M14/D02-M11 and live accuracy pending |
 | 8 | [D03-M08](#d03-m08) | Answer Usefulness Grader | Required pending |
 | 9 | [D03-M09](#d03-m09) | Bounded Adaptive RAG Graph and Path Tracing | Required pending |
 | 10 | [D03-M10](#d03-m10) | Document Grader Precision and Recall Benchmark | Required pending |
@@ -94,9 +94,9 @@ Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). 
 - **Acceptance criteria:** Deny before search; sanitize query; tests spy on zero calls and allowed fixture results.
 
 <a name="d03-m07"></a>
-### D03-M07 — Grounded Draft and Hallucination Grader
+### D03-M07 — [Grounded Draft and Hallucination Grader](../ai-d03-m07-grounded-draft-hallucination-grader/)
 
-- **Status:** Required pending.
+- **Status:** Implemented using actual D03-M06 evidence and D03-M03/05 packages: 32 pytest checks, 12 observed CLI scenarios, exact source IDs, independent per-claim cited-context support, explicit abstention, separate exact and semantic direct validators, actual SDK mock-wire contract and guided replay. D01-M14 and D02-M11 are unimplemented; this project uses provisional compatible contracts, not completed upstream integrations. Actual model accuracy and usefulness remain pending; not counted as fully completed. [Runnable source](../ai-d03-m07-grounded-draft-hallucination-grader/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d03-m07-grounded-draft-hallucination-grader/#step=0).
 - **Learning objective:** Separate grounded draft verification from direct-task validation.
 - **Prerequisites and reuse:** [D02-M11](day-02-mini-projects.md#d02-m11) — Citation-Grounded Document Q&A Generator; [D01-M14](day-01-mini-projects.md#d01-m14) — Semantic Citation Support Checker; [D03-M03](day-03-mini-projects.md#d03-m03) — Adaptive Query Router; [D03-M06](day-03-mini-projects.md#d03-m06) — Permission-Gated Web Search Fallback.
 - **Build brief:** Reuse Day 02's citation-grounded generator to draft from relevant local or permitted web evidence, preserving source IDs and original question, including direct-route responses needing no sources. Implement a structured grounding judge with boolean verdict and unsupported claims; validate citations in code too and treat invalid grader results as failure. Test multi-passage, fabricated reference, unsupported claim and insufficient evidence. Use separate validation for the direct route: verify it answers the requested non-factual transformation without introducing factual assertions; do not compare a source-free result with an empty evidence set.

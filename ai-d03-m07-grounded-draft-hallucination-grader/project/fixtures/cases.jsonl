@@ -1,0 +1,12 @@
+{"id": "G01", "question": "How does an index map keys and narrow the query?", "draft": {"claims": [{"text": "Index maps keys to fast lookup.", "citation_ids": ["E2"]}, {"text": "Index lookup narrows the query to relevant records.", "citation_ids": ["E8"]}]}, "verdict": {"grounded": true, "unsupported_claims": []}}
+{"id": "G02", "question": "How does an index map keys and narrow the query?", "draft": {"claims": [{"text": "Index maps keys to fast lookup.", "citation_ids": ["E999"]}]}, "verdict": {"grounded": true, "unsupported_claims": []}}
+{"id": "G03", "question": "How does an index map keys and narrow the query?", "draft": {"claims": [{"text": "Index lookup encrypts all stored records.", "citation_ids": ["E8"]}]}, "verdict": {"grounded": false, "unsupported_claims": [1]}}
+{"id": "G04", "question": "How does an index map keys and narrow the query?", "draft": {"claims": [{"text": "Index maps keys to fast lookup.", "citation_ids": ["E2"]}, {"text": "Index lookup narrows the query to relevant records.", "citation_ids": ["E8"]}]}, "verdict": {"grounded": "true", "unsupported_claims": []}}
+{"id": "G05", "question": "Which backup protects data from power outages?", "draft": null, "verdict": null}
+{"id": "G06", "question": "Uppercase this text: \"local retrieval\"", "draft": {"text": "LOCAL RETRIEVAL"}, "verdict": null}
+{"id": "G07", "question": "Uppercase this text: \"local retrieval\"", "draft": {"text": "LOCAL RETRIEVAL IS ALWAYS ACCURATE"}, "verdict": null}
+{"id": "G08", "question": "vector index", "draft": {"claims": [{"text": "An index organizes vectors for similarity search.", "citation_ids": ["W1"]}]}, "verdict": {"grounded": true, "unsupported_claims": []}}
+{"id": "G09", "question": "Summarize this sentence: \"The cache stores repeated query results in memory.\"", "draft": {"text": "The cache keeps repeated query results in memory."}, "verdict": {"valid": true, "introduced_claims": [], "reason": "Preserves the source meaning."}}
+{"id": "G10", "question": "Summarize this sentence: \"The cache stores repeated query results in memory.\"", "draft": {"text": "The cache keeps repeated results in memory for exactly 24 hours."}, "verdict": {"valid": false, "introduced_claims": ["for exactly 24 hours"], "reason": "Adds an unsupported duration."}}
+{"id": "G11", "question": "Lowercase this text: \"VECTOR INDEX\"", "draft": {"text": "vector index"}, "verdict": null}
+{"id": "G12", "question": "How does an index map keys and narrow the query?", "draft": {"claims": []}, "verdict": null}

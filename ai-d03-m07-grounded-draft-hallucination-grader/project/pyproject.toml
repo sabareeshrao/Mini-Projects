@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grounded-draft"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "permission-gated-web-fallback==0.1.0",
+    "adaptive-router==0.1.0", "corrective-retrieval==0.1.0",
+    "local-retrieval==0.1.0", "switchable-llm==0.1.0",
+    "document-grader==0.1.0", "web-search-tool==0.1.0",
+    "pydantic==2.12.5", "httpx[socks]==0.28.1",
+]
+
+[tool.uv.sources]
+permission-gated-web-fallback = {path = "../../ai-d03-m06-permission-gated-web-fallback/project"}
+adaptive-router = {path = "../../ai-d03-m03-adaptive-query-router/project"}
+corrective-retrieval = {path = "../../ai-d03-m05-query-rewriter-corrective-retrieval/project"}
+local-retrieval = {path = "../../ai-d03-m02-local-embedding-retrieval/project"}
+switchable-llm = {path = "../../ai-d03-m01-local-ollama-backend/project"}
+document-grader = {path = "../../ai-d03-m04-batch-document-relevance-grader/project"}
+web-search-tool = {path = "../../ai-d01-m03-web-search-tool/project"}
+
+[project.scripts]
+grounded-draft = "grounded_draft.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[dependency-groups]
+dev = ["pytest==8.3.5"]
