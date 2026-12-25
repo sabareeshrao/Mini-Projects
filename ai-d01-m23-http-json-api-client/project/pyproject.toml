@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "http-json-client"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["httpx==0.28.1", "source-catalog==0.1.0"]
+
+[project.scripts]
+http-json = "http_json_client.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv.sources]
+source-catalog = { path = "../../ai-d01-m22-python-typed-records/project" }
+
+[dependency-groups]
+dev = ["pytest==8.3.5"]

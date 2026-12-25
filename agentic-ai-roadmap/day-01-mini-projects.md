@@ -2,7 +2,7 @@
 
 Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 26 mini-project specifications; 5 completed, 21 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 26 mini-project specifications; 6 completed, 20 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** Local Python 3.12, Bash, uv/pytest, Pydantic, LangGraph and a local HTTP fixture; optional authorized model/search credentials only after offline tests. Introduce framework tools incrementally. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -15,7 +15,7 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 | 3 | [D01-M22](#d01-m22) | Python Typed Records and JSON Serialization | Completed |
 | 4 | [D01-M26](#d01-m26) | Model Messages, Prompt Templates and Response Controls | Completed |
 | 5 | [D01-M02](#d01-m02) | Structured Output Generator | Completed |
-| 6 | [D01-M23](#d01-m23) | HTTP and JSON API Client Fundamentals | Required prerequisite pending |
+| 6 | [D01-M23](#d01-m23) | HTTP and JSON API Client Fundamentals | Completed |
 | 7 | [D01-M03](#d01-m03) | Web Search Tool | Required pending |
 | 8 | [D01-M04](#d01-m04) | Tool-Calling LLM Application | Required pending |
 | 9 | [D01-M05](#d01-m05) | Framework-Free ReAct Agent | Required pending |
@@ -95,9 +95,9 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Acceptance criteria:** Reject malformed JSON and wrong field types; bounded retry or explicit failure; deterministic fixture test.
 
 <a name="d01-m23"></a>
-### D01-M23 — HTTP and JSON API Client Fundamentals
+### D01-M23 — [HTTP and JSON API Client Fundamentals](../ai-d01-m23-http-json-api-client/) (Completed)
 
-- **Status:** Required prerequisite pending — newly identified during the second audit.
+- **Status:** Completed — installed and reused the actual D01-M22 typed source catalog, HTTPX GET/POST contract, classified errors, sanitized measured trace, bounded safe-read retry, real localhost HTTP and timeout, 22 pytest checks, installed CLI and replay verified. CLI uses local fixtures only. [Runnable source and instructions](../ai-d01-m23-http-json-api-client/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d01-m23-http-json-api-client/#step=0).
 - **Learning objective:** Understand the request/response protocol that SDKs and later API tools encapsulate.
 - **Prerequisites and reuse:** [D01-M21](day-01-mini-projects.md#d01-m21) — Modular Python Project and Reproducible Test Environment; [D01-M22](day-01-mini-projects.md#d01-m22) — Python Typed Records and JSON Serialization.
 - **Build brief:** Implement a tiny local API-client demonstration using an in-process mock HTTP transport or localhost fixture service; teach URL, GET/POST, query parameters, JSON body, headers, HTTP status codes, timeout and explicit bounded retry for safe read operations. Validate returned data with simple typed records and handle malformed JSON/errors; show the boundary between SDK mock and real client behavior. No external network or real credentials.
@@ -331,4 +331,4 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Expected output:** 600–1,000-word if sufficient sourced Markdown brief, sources/gaps; explicit refusal or failure when insufficient.
 - **Acceptance criteria:** End-to-end tests cover bounded research, verified/failed citations, checkpoint, streaming and comparison; don't fabricate benchmark results.
 
-**Next implementation:** [D01-M23 — HTTP and JSON API Client Fundamentals](#d01-m23), then the exact dependency order above, only when requested.
+**Next implementation:** [D01-M03 — Web Search Tool](#d01-m03), then the exact dependency order above, only when requested.
