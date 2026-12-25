@@ -33,4 +33,9 @@ Contact contact = <span class="kw">new</span> Contact(
     prompt = prompt.strip()
     <span class="kw">if</span> not prompt:
         raise ValueError(<span class="str">"Prompt cannot be empty."</span>)
-    <span class="active">return f"[{model}] {prompt}"</span></pre><div class="response">7 pytest tests pass from an isolated directory.</div></div></article></section><footer>Browser replay is static and interactive. Run each included project in its own local language environment for live execution.</footer></main></body></html>
+    <span class="active">return f"[{model}] {prompt}"</span></pre><div class="response">7 pytest tests pass from an isolated directory.</div></div></article><article class="project"><div><div class="tag">Beginner · AI 01 · Deep Research prerequisite</div><h3>Python Typed Records and JSON Serialization</h3><p>Validate local JSON, normalize typed records, preserve unique identifiers and null values, and serialize a reliable source catalog.</p><div class="stats">Introduction + 74 guided steps · Python 3.12 · TypedDict · dataclasses · pytest</div><a class="launch" href="ai-d01-m22-python-typed-records/#step=0">Open simulator ↗</a></div><div class="preview" aria-label="Preview of a typed source record"><div class="preview-top">records.py · Typed record</div><pre><span class="kw">@dataclass</span>(frozen=True)
+<span class="kw">class</span> SourceRecord:
+    id: str
+    title: str
+    <span class="active">tags: tuple[str, ...]</span>
+    url: str | None = None</pre><div class="response">17 pytest cases passed · stable IDs and nulls preserved.</div></div></article></section><footer>Browser replay is static and interactive. Run each included project in its own local language environment for live execution.</footer></main></body></html>

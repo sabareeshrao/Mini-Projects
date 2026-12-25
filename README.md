@@ -9,12 +9,13 @@ Beginner-first backend projects with the GradStudio original black/orange code r
 | Contact Management REST API | Java 17, Spring Boot, Maven, HashMap, JUnit | [Introduction + 86 steps](https://sabareeshrao.github.io/Mini-Projects/contact-management-api/#step=0) | [Runnable source](contact-management-api/project/) |
 | Basic LLM Application | Python 3.12, unittest, optional OpenAI Responses API | [Introduction + 47 steps](https://sabareeshrao.github.io/Mini-Projects/basic-llm-application/#step=0) | [Runnable source](basic-llm-application/project/) |
 | Modular Python Project and Reproducible Test Environment | Python 3.12, uv, setuptools, pytest | [Introduction + 49 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d01-m21-modular-python-project/#step=0) | [Runnable source](ai-d01-m21-modular-python-project/project/) |
+| Python Typed Records and JSON Serialization | Python 3.12, uv, dataclasses, TypedDict, JSON, pytest | [Introduction + 74 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d01-m22-python-typed-records/#step=0) | [Runnable source](ai-d01-m22-python-typed-records/project/) |
 
 Start from the [project catalog](https://sabareeshrao.github.io/Mini-Projects/). The browser is a static guided replay; terminal transcripts are expected demonstrations, not executed commands. Java tests, HTTP smoke checks, and Python CLI tests are configured in the verify workflow.
 
 ## Agentic AI learning roadmap
 
-[All 20 days and mini-project specifications](agentic-ai-roadmap/README.md) — including the completed Basic LLM Application, modular Python foundation, and pending learning projects. Read the [implementation contract](agentic-ai-roadmap/IMPLEMENTATION_CONTRACT.md) for prerequisites, shared interfaces and future acceptance criteria. The roadmap is a plan, not a live catalog of implemented apps.
+[All 20 days and mini-project specifications](agentic-ai-roadmap/README.md) — including the completed Basic LLM Application, modular Python foundation, typed records and JSON serialization, and pending learning projects. Read the [implementation contract](agentic-ai-roadmap/IMPLEMENTATION_CONTRACT.md) for prerequisites, shared interfaces and future acceptance criteria. The roadmap is a plan, not a live catalog of implemented apps.
 
 ## Build the next project (AI contributors)
 - Read [AGENTS.md](AGENTS.md) for mandatory rules and [PROJECT_CREATION_GUIDE.md](PROJECT_CREATION_GUIDE.md) for the exact implementation and release format.

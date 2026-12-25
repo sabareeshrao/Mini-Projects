@@ -2,7 +2,7 @@
 
 Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 26 mini-project specifications; 2 completed, 24 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 26 mini-project specifications; 3 completed, 23 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** Local Python 3.12, Bash, uv/pytest, Pydantic, LangGraph and a local HTTP fixture; optional authorized model/search credentials only after offline tests. Introduce framework tools incrementally. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -12,7 +12,7 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 |---:|---|---|---|
 | 1 | [D01-M01](#d01-m01) | Basic LLM Application | Completed |
 | 2 | [D01-M21](#d01-m21) | Modular Python Project and Reproducible Test Environment | Completed |
-| 3 | [D01-M22](#d01-m22) | Python Typed Records and JSON Serialization | Required prerequisite pending |
+| 3 | [D01-M22](#d01-m22) | Python Typed Records and JSON Serialization | Completed |
 | 4 | [D01-M26](#d01-m26) | Model Messages, Prompt Templates and Response Controls | Required prerequisite pending |
 | 5 | [D01-M02](#d01-m02) | Structured Output Generator | Required pending |
 | 6 | [D01-M23](#d01-m23) | HTTP and JSON API Client Fundamentals | Required prerequisite pending |
@@ -62,12 +62,12 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Acceptance criteria:** Clean environment sync and package import work; at least one success and invalid-input pytest case; configuration missing/override tested; no keys in repo or tests.
 
 <a name="d01-m22"></a>
-### D01-M22 — Python Typed Records and JSON Serialization
+### D01-M22 — [Python Typed Records and JSON Serialization](../ai-d01-m22-python-typed-records/) (Completed)
 
-- **Status:** Required prerequisite pending — newly identified during the second audit.
+- **Status:** Completed — installed CLI, deterministic typed normalization, real JSON round trips, 17 pytest cases and replay verified.
 - **Learning objective:** Understand the Python containers and type shapes used by Pydantic and graph state before introducing framework schemas.
 - **Prerequisites and reuse:** [D01-M21](day-01-mini-projects.md#d01-m21) — Modular Python Project and Reproducible Test Environment.
-- **Build brief:** Build a local JSON record inspector for a tiny source catalog. Teach list/dict/set/tuple, iteration, filtering, dictionary lookup, type hints, list/dict generics, optional values, a dataclass and TypedDict, serialization/deserialization, and explicit validation errors. Demonstrate why a type hint alone does not enforce runtime input, why stable IDs and distinct values matter, and how to preserve unknown fields or reject malformed data; keep Pydantic for the next project. Include safe local file I/O using context managers and pathlib, and exception handling when decoding/reading fixtures, since later document/data projects rely on these basics.
+- **Build brief:** Build a local JSON record inspector for a tiny source catalog. Teach list/dict/set/tuple, iteration, filtering, dictionary lookup, type hints, list/dict generics, optional values, a dataclass and TypedDict, serialization/deserialization, and explicit validation errors. Demonstrate why a type hint alone does not enforce runtime input, why stable IDs and distinct values matter, and how to preserve unknown fields or reject malformed data; keep Pydantic for the next project. Include safe local file I/O using context managers and pathlib, and exception handling when decoding/reading fixtures, since later document/data projects rely on these basics. [Runnable source and instructions](../ai-d01-m22-python-typed-records/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d01-m22-python-typed-records/#step=0).
 - **Example input:** Two JSON records {id:'E1',title:'Intro',tags:['AI','AI']} and a record missing required id.
 - **Expected output:** Normalized typed records, distinct tags, serialized JSON, and a clear validation failure for the invalid item.
 - **Acceptance criteria:** Load/dump round trip preserves IDs and null values; deterministic deduplication; invalid/missing fields and malformed JSON handled; no LLM.
@@ -331,4 +331,4 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Expected output:** 600–1,000-word if sufficient sourced Markdown brief, sources/gaps; explicit refusal or failure when insufficient.
 - **Acceptance criteria:** End-to-end tests cover bounded research, verified/failed citations, checkpoint, streaming and comparison; don't fabricate benchmark results.
 
-**Next implementation:** [D01-M22 — Python Typed Records and JSON Serialization](#d01-m22), then the exact dependency order above, only when requested.
+**Next implementation:** [D01-M26 — Model Messages, Prompt Templates and Response Controls](#d01-m26), then the exact dependency order above, only when requested.
