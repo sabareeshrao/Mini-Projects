@@ -2,7 +2,7 @@
 
 Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 26 mini-project specifications; 12 completed, 14 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 26 mini-project specifications; 13 completed, 13 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** Local Python 3.12, Bash, uv/pytest, Pydantic, LangGraph and a local HTTP fixture; optional authorized model/search credentials only after offline tests. Introduce framework tools incrementally. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -22,7 +22,7 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 | 10 | [D01-M06](#d01-m06) | Search Evidence Store and Stable Source Registry | Completed |
 | 11 | [D01-M07](#d01-m07) | Grounded Claim Extraction | Completed |
 | 12 | [D01-M08](#d01-m08) | LangGraph State and Reducer Basics | Completed |
-| 13 | [D01-M09](#d01-m09) | Research Question Planner | Required pending |
+| 13 | [D01-M09](#d01-m09) | Research Question Planner | Completed |
 | 14 | [D01-M24](#d01-m24) | Asynchronous I/O and Bounded Task Concurrency | Required prerequisite pending |
 | 15 | [D01-M10](#d01-m10) | Parallel Researchers with LangGraph Send | Required pending |
 | 16 | [D01-M11](#d01-m11) | Reflection and Bounded Research Loop | Required pending |
@@ -174,9 +174,9 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Acceptance criteria:** Show reducer prevents overwritten branch data; freeze baseline question set before tuning; graph terminates.
 
 <a name="d01-m09"></a>
-### D01-M09 — Research Question Planner
+### D01-M09 — [Research Question Planner](../ai-d01-m09-research-question-planner/) (Completed)
 
-- **Status:** Required pending.
+- **Status:** Completed — actual prior strict Pydantic policy, role/budget helper and ResearchState reused; 3–5 distinct topical subtasks, unique normalized facets, pairwise lexical overlap under 0.65, exactly one explicit counter-evidence question, validated partial graph update preserving existing fields. Five practice samples verified; actual ChatOpenAI structured tool adapter tested with valid and invalid mock HTTP replies. 32 pytest cases and replay verified; one upstream pending-deprecation warning. Optional live model requires explicit selection and key; no real model request made. Lexical checks do not prove semantic non-overlap. Frozen benchmark unchanged. [Runnable source and instructions](../ai-d01-m09-research-question-planner/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d01-m09-research-question-planner/#step=0).
 - **Learning objective:** Convert a broad question into independently searchable subtasks.
 - **Prerequisites and reuse:** [D01-M02](day-01-mini-projects.md#d01-m02) — Structured Output Generator; [D01-M08](day-01-mini-projects.md#d01-m08) — LangGraph State and Reducer Basics; [D01-M26](day-01-mini-projects.md#d01-m26) — Model Messages, Prompt Templates and Response Controls.
 - **Build brief:** Convert one broad research question into a validated plan of three to five independently searchable, non-overlapping sub-questions, including one explicitly seeking counter-evidence. Use Pydantic and the selected fast model through structured output; validate the count and constraints on five sample questions.
@@ -331,4 +331,4 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Expected output:** 600–1,000-word if sufficient sourced Markdown brief, sources/gaps; explicit refusal or failure when insufficient.
 - **Acceptance criteria:** End-to-end tests cover bounded research, verified/failed citations, checkpoint, streaming and comparison; don't fabricate benchmark results.
 
-**Next implementation:** [D01-M09 — Research Question Planner](#d01-m09), then the exact dependency order above, only when requested.
+**Next implementation:** [D01-M24 — Asynchronous I/O and Bounded Task Concurrency](#d01-m24), then the exact dependency order above, only when requested.
