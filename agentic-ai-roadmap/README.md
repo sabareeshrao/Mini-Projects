@@ -2,7 +2,7 @@
 
 Each daily worksheet from the [original Excel workbook](https://docs.google.com/spreadsheets/u/0/d/1c_cSw83P9VxskJicTn9qtjJ5INYW3bKd/htmlview) is copied here as a separate Markdown reference. The source instructions, links, commands, build steps, evaluation targets, interview prep, resume examples, post templates and checklists are retained. This is a reference import, not a claim that the projects or evaluations are complete.
 
-Read the [shared setup guide](setup-guide.md) before starting a major project. For actual GradStudio mini-project implementation, follow the repository’s [AGENTS.md](../AGENTS.md) and [creation guide](../PROJECT_CREATION_GUIDE.md). The existing [Basic LLM Application](../basic-llm-application/) is the first prerequisite mini-project for Day 01. See the [Day 01 mini-project build briefs](day-01-mini-projects.md) and [Day 02 mini-project build briefs](day-02-mini-projects.md) for their implementation sequences. Future mini-projects for Days 03–20 can be derived from their original instructions.
+Read the [shared setup guide](setup-guide.md) before starting a major project. For actual GradStudio mini-project implementation, follow the repository’s [AGENTS.md](../AGENTS.md) and [creation guide](../PROJECT_CREATION_GUIDE.md). The existing [Basic LLM Application](../basic-llm-application/) is the first prerequisite mini-project for Day 01. See the [Day 01 mini-project build briefs](day-01-mini-projects.md), [Day 02 mini-project build briefs](day-02-mini-projects.md) and [Day 03 mini-project build briefs](day-03-mini-projects.md) for their implementation sequences. Future mini-projects for Days 04–20 can be derived from their original instructions.
 
 | Day | Major project | Workbook tab |
 |---|---|---|
