@@ -1,0 +1,5 @@
+{"id": "R1", "question": "How does an index map keys and narrow the query?", "datasource": "vectorstore"}
+{"id": "R2", "question": "How does the query lookup work, not the cache, vector, model or backup?", "datasource": "vectorstore"}
+{"id": "R3", "question": "Which backup protects data from power outages?", "datasource": "vectorstore"}
+{"id": "R4", "question": "Uppercase this text: \"local retrieval\"", "datasource": "direct"}
+{"id": "R5", "question": "vector index", "datasource": "web"}

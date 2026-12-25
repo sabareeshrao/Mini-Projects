@@ -2,7 +2,7 @@
 
 Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 12 mini-project specifications; 0 fully completed, 12 required pending (7 implemented and fixture/SDK or HTTP-wire contract verified; 5 not started). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 12 mini-project specifications; 0 fully completed, 12 required pending (8 implemented and fixture/SDK or HTTP-wire contract verified; 4 not started). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** Ollama chat/embedding models installed locally, supported local vector store and LangGraph. Test local path with external services disabled; optional API/Tavily only with permission. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -17,7 +17,7 @@ Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). 
 | 5 | [D03-M05](#d03-m05) | Query Rewriter and Corrective Retrieval | Implemented; fixture rank improvement 1 → 2 and bounded SDK verified; real model pending |
 | 6 | [D03-M06](#d03-m06) | Permission-Gated Web Search Fallback | Implemented; both denied routes zero requests, sanitized HTTP fixture verified; live search pending |
 | 7 | [D03-M07](#d03-m07) | Grounded Draft and Hallucination Grader | Implemented; strict citation and separate direct-validation fixture/SDK verified; D01-M14/D02-M11 and live accuracy pending |
-| 8 | [D03-M08](#d03-m08) | Answer Usefulness Grader | Required pending |
+| 8 | [D03-M08](#d03-m08) | Answer Usefulness Grader | Implemented; strict separate usefulness, actual rewrite handoff and shared credit fixture/SDK verified; live accuracy pending |
 | 9 | [D03-M09](#d03-m09) | Bounded Adaptive RAG Graph and Path Tracing | Required pending |
 | 10 | [D03-M10](#d03-m10) | Document Grader Precision and Recall Benchmark | Required pending |
 | 11 | [D03-M11](#d03-m11) | Three-Way Self-Correcting RAG Evaluation | Required pending |
@@ -105,9 +105,9 @@ Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). 
 - **Acceptance criteria:** Check citation IDs/support; no factual claim introduced on direct route; direct isn't judged against empty context.
 
 <a name="d03-m08"></a>
-### D03-M08 — Answer Usefulness Grader
+### D03-M08 — [Answer Usefulness Grader](../ai-d03-m08-answer-usefulness-grader/)
 
-- **Status:** Required pending.
+- **Status:** Implemented using actual D03-M07 and D03-M05 interfaces: 22 pytest checks, 11 captured CLI outcomes, exact original-question payload, independent usefulness yes/no and short reason, supported but off-topic E1 claim rejected, actual validated rewrite handoff only with remaining credit, prior correction credit captured, malformed judgment refusal, direct route without retrieval rewrite, and actual SDK mock-wire contract. Subsequent retrieval/global graph belongs to D03-M09; real semantic model accuracy and upstream D03-M07 pending integrations remain pending. Not counted as fully completed. [Runnable source](../ai-d03-m08-answer-usefulness-grader/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d03-m08-answer-usefulness-grader/#step=0).
 - **Learning objective:** Distinguish task usefulness from factual support.
 - **Prerequisites and reuse:** [D03-M07](day-03-mini-projects.md#d03-m07) — Grounded Draft and Hallucination Grader.
 - **Build brief:** Judge separately whether a grounded draft actually answers the original question using a structured yes/no result with a short reason. Demonstrate an evidence-supported but off-topic answer versus a useful answer; feed an unsuccessful judgment into query rewriting rather than treating grounding alone as success.
