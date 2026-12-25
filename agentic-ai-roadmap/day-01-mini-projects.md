@@ -2,7 +2,7 @@
 
 Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 26 mini-project specifications; 11 completed, 15 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 26 mini-project specifications; 12 completed, 14 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** Local Python 3.12, Bash, uv/pytest, Pydantic, LangGraph and a local HTTP fixture; optional authorized model/search credentials only after offline tests. Introduce framework tools incrementally. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -21,7 +21,7 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 | 9 | [D01-M05](#d01-m05) | Framework-Free ReAct Agent | Completed |
 | 10 | [D01-M06](#d01-m06) | Search Evidence Store and Stable Source Registry | Completed |
 | 11 | [D01-M07](#d01-m07) | Grounded Claim Extraction | Completed |
-| 12 | [D01-M08](#d01-m08) | LangGraph State and Reducer Basics | Required pending |
+| 12 | [D01-M08](#d01-m08) | LangGraph State and Reducer Basics | Completed |
 | 13 | [D01-M09](#d01-m09) | Research Question Planner | Required pending |
 | 14 | [D01-M24](#d01-m24) | Asynchronous I/O and Bounded Task Concurrency | Required prerequisite pending |
 | 15 | [D01-M10](#d01-m10) | Parallel Researchers with LangGraph Send | Required pending |
@@ -163,9 +163,9 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Acceptance criteria:** Reject forged URL/snippet and unsupported empty results; test claim-to-source mapping.
 
 <a name="d01-m08"></a>
-### D01-M08 — LangGraph State and Reducer Basics
+### D01-M08 — [LangGraph State and Reducer Basics](../ai-d01-m08-langgraph-state-reducers/) (Completed)
 
-- **Status:** Required pending.
+- **Status:** Completed — original single-search agent inspected at pinned revision; three gaps documented and 15 questions across three domains frozen before graph implementation in [freeze commit](https://github.com/sabareeshrao/Mini-Projects/commit/4aeb2a60289cfc989748abc0ab5caf1f562cc12e). Actual LangGraph 1.0.5 StateGraph with seven typed workbook fields, prior Finding and SourceRecord models, two independent branch lists merged with operator.add, real concurrent ordinary-channel rejection and serial replacement, named streamed updates, join and termination. 12 pytest cases and replay verified; one upstream pending-deprecation warning. Offline fixtures only, original baseline execution and comparative metrics pending. [Runnable source and instructions](../ai-d01-m08-langgraph-state-reducers/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d01-m08-langgraph-state-reducers/#step=0).
 - **Learning objective:** Understand typed graph state and reducer semantics.
 - **Prerequisites and reuse:** [D01-M05](day-01-mini-projects.md#d01-m05) — Framework-Free ReAct Agent; [D01-M07](day-01-mini-projects.md#d01-m07) — Grounded Claim Extraction; [D01-M22](day-01-mini-projects.md#d01-m22) — Python Typed Records and JSON Serialization; [D01-M21](day-01-mini-projects.md#d01-m21) — Modular Python Project and Reproducible Test Environment.
 - **Build brief:** Build a tiny runnable StateGraph with named nodes, a start/end path and typed research state. Introduce the workbook fields for question, sub-questions, findings, sources, round, report and verdict; demonstrate why a list reducer such as `operator.add` merges independent updates without losing findings. Read the original single-search baseline and define the three known limitations before designing the graph; freeze the eventual 15-question evaluation set before modifying prompts. Reuse the TypedDict/typed record lesson and introduce graph state and reducers, not Python type syntax from scratch.
@@ -331,4 +331,4 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Expected output:** 600–1,000-word if sufficient sourced Markdown brief, sources/gaps; explicit refusal or failure when insufficient.
 - **Acceptance criteria:** End-to-end tests cover bounded research, verified/failed citations, checkpoint, streaming and comparison; don't fabricate benchmark results.
 
-**Next implementation:** [D01-M08 — LangGraph State and Reducer Basics](#d01-m08), then the exact dependency order above, only when requested.
+**Next implementation:** [D01-M09 — Research Question Planner](#d01-m09), then the exact dependency order above, only when requested.
