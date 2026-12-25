@@ -1,0 +1,20 @@
+[
+  {
+    "file": "nist-800-30r1.pdf",
+    "pages": 95,
+    "sha256": "f214087f0bdb35932a28c16eb93932a33c67a6edfb5e6f1638866bd201c98e04",
+    "url": "https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-30r1.pdf"
+  },
+  {
+    "file": "nist-800-37r2.pdf",
+    "pages": 183,
+    "sha256": "4f75e1136bb905a654f1bcd9eefefb4108f47597276ee5eec0688f6d96f6a01d",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf"
+  },
+  {
+    "file": "nist-800-39.pdf",
+    "pages": 88,
+    "sha256": "cf680760d171fc590396c1d98eef184af96efa971ef9880830cd2912ea1a54a8",
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-39.pdf"
+  }
+]

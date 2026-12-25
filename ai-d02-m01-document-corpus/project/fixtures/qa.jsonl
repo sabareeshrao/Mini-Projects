@@ -1,0 +1,3 @@
+{"id": "F01", "kind": "single", "question": "How many pages does the blue notebook have?", "reference_answer": "12 pages.", "gold": [{"file": "tiny.pdf", "page": 1, "anchor": "has 12 pages"}]}
+{"id": "F02", "kind": "multi", "question": "How many pages does the blue notebook have, and what does the green notebook cost?", "reference_answer": "12 pages and five dollars.", "gold": [{"file": "tiny.pdf", "page": 1, "anchor": "has 12 pages"}, {"file": "tiny.pdf", "page": 2, "anchor": "costs five dollars"}]}
+{"id": "F03", "kind": "unanswerable", "question": "What is the red notebook made of?", "reference_answer": null, "gold": []}

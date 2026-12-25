@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "page-aware-ingestion"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["pypdf==6.21.4", "corpus-benchmark==0.1.0"]
+
+[project.scripts]
+pdf-ingest = "page_ingest.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv.sources]
+corpus-benchmark = { path = "../../ai-d02-m01-document-corpus/project", editable = true }
+
+[dependency-groups]
+dev = ["pytest==8.3.5"]

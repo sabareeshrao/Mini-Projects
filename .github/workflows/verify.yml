@@ -295,3 +295,43 @@ jobs:
         run: python -m pip install uv==0.13.15
       - name: Verify real SQLite queries, locked CLI, pytest and replay
         run: node tests/verify-sql-fundamentals.cjs
+
+  document-corpus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the tested uv version
+        run: python -m pip install uv==0.13.15
+      - name: Verify the fixture, installed package, pytest and replay
+        run: node tests/verify-document-corpus.cjs
+      - name: Download exact public corpus sources
+        working-directory: ai-d02-m01-document-corpus/project
+        run: bash data/download.sh
+      - name: Verify real PDF counts, hashes, gold pages and 30 labels
+        run: node tests/verify-document-corpus.cjs --full
+
+  page-aware-ingestion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the tested uv version
+        run: python -m pip install uv==0.13.15
+      - name: Verify page fixture, real dependency, tests and replay
+        run: node tests/verify-page-ingestion.cjs
+      - name: Download the prior project's exact frozen sources
+        working-directory: ai-d02-m01-document-corpus/project
+        run: bash data/download.sh
+      - name: Verify full PDF ingestion and original gold evidence
+        run: node tests/verify-page-ingestion.cjs --full

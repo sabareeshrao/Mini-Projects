@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "corpus-benchmark"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["pypdf==6.21.4"]
+
+[project.scripts]
+corpus-benchmark = "corpus_benchmark.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[dependency-groups]
+dev = ["pytest==8.3.5"]

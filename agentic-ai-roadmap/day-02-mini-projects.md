@@ -2,7 +2,7 @@
 
 Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 19 mini-project specifications; 0 completed, 19 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 19 mini-project specifications; 2 completed, 17 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** pypdf/LlamaIndex, local embedding and cross-encoder models, Docker/Qdrant, BM25, RAGAS, FastAPI/Streamlit; verify Docker and index readiness before live integration. Fixture mode is not proof of service startup. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -10,8 +10,8 @@ Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read 
 
 | Order | Stable ID | Mini-project | Status |
 |---:|---|---|---|
-| 1 | [D02-M01](#d02-m01) | Document Corpus and Gold-Standard Q&A Dataset | Required pending |
-| 2 | [D02-M02](#d02-m02) | Page-Aware PDF Ingestion and Cleanup | Required pending |
+| 1 | [D02-M01](#d02-m01) | Document Corpus and Gold-Standard Q&A Dataset | Completed |
+| 2 | [D02-M02](#d02-m02) | Page-Aware PDF Ingestion and Cleanup | Completed |
 | 3 | [D02-M03](#d02-m03) | Token-Based Document Chunker | Required pending |
 | 4 | [D02-M04](#d02-m04) | Local Text Embedding and Semantic Similarity | Required pending |
 | 5 | [D02-M19](#d02-m19) | Local Docker Service Lifecycle and Persistent Volumes | Required prerequisite pending |
@@ -33,9 +33,9 @@ Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read 
 ## Corpus and ingestion
 
 <a name="d02-m01"></a>
-### D02-M01 — Document Corpus and Gold-Standard Q&A Dataset
+### D02-M01 — [Document Corpus and Gold-Standard Q&A Dataset](../ai-d02-m01-document-corpus/) (Completed)
 
-- **Status:** Required pending.
+- **Status:** Completed independently at the learner’s request; verified all three original public PDFs (366 physical pages), 30 labels and anchors, real fixture CLI, 17 pytest cases, and replay. D01-M18 knowledge prerequisite deferred; no integration or retrieval score claimed. [Runnable project](../ai-d02-m01-document-corpus/project/) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d02-m01-document-corpus/#step=0).
 - **Learning objective:** Design a retrieval/generation benchmark before tuning.
 - **Prerequisites and reuse:** [D01-M18](day-01-mini-projects.md#d01-m18) — Research Baseline and Evaluation Harness.
 - **Build brief:** Select 3–5 public PDFs totaling at least 300 pages, credit each source URL in `data/SOURCES.md`, and create `evals/qa.jsonl` before tuning retrieval. Include 20 single-passage, 5 multi-passage and 5 unanswerable questions with reference answers and gold file/page evidence (all supporting pages for multi-passage cases; no invented evidence for unanswerable cases). Validate counts and schema; demonstrate with a small synthetic PDF fixture.
@@ -44,9 +44,9 @@ Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read 
 - **Acceptance criteria:** Validate counts and gold references; no evidence for unanswerable; tiny synthetic fixture works.
 
 <a name="d02-m02"></a>
-### D02-M02 — Page-Aware PDF Ingestion and Cleanup
+### D02-M02 — [Page-Aware PDF Ingestion and Cleanup](../ai-d02-m02-page-aware-pdf-ingestion/) (Completed)
 
-- **Status:** Required pending.
+- **Status:** Completed locally — actual prior corpus-benchmark package reused; 366 physical pages preserved, 362 recurring edge lines removed, all 30 gold references retained in original and cleaned text, 17 pytest checks and replay verified. Real synthetic PDF covers text, no-text and image-only pages; unreadable case tested with a controlled exception. [Runnable project](../ai-d02-m02-page-aware-pdf-ingestion/project/) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d02-m02-page-aware-pdf-ingestion/#step=0).
 - **Learning objective:** Preserve document provenance while cleaning repeated layout noise.
 - **Prerequisites and reuse:** [D02-M01](day-02-mini-projects.md#d02-m01) — Document Corpus and Gold-Standard Q&A Dataset.
 - **Build brief:** Read PDF pages separately with pypdf/LlamaIndex, preserving file name, page label and original text. Detect and remove recurring headers/footers while retaining meaningful repeated body text, and flag missing/image-only/unreadable text. Demonstrate before/after metadata and test preservation of original page evidence.
