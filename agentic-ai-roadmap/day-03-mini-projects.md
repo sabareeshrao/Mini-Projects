@@ -2,7 +2,7 @@
 
 Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 12 mini-project specifications; 0 completed, 12 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 12 mini-project specifications; 0 fully completed, 12 required pending (1 implemented and fixture/SDK-contract verified; 11 not started). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** Ollama chat/embedding models installed locally, supported local vector store and LangGraph. Test local path with external services disabled; optional API/Tavily only with permission. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -10,7 +10,7 @@ Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). 
 
 | Order | Stable ID | Mini-project | Status |
 |---:|---|---|---|
-| 1 | [D03-M01](#d03-m01) | Local Ollama LLM with Switchable Backend | Required pending |
+| 1 | [D03-M01](#d03-m01) | Local Ollama LLM with Switchable Backend | Implemented; fixture/SDK verified; live model and upstream integration pending |
 | 2 | [D03-M02](#d03-m02) | Local Embedding and Retrieval Baseline | Required pending |
 | 3 | [D03-M03](#d03-m03) | Adaptive Query Router | Required pending |
 | 4 | [D03-M04](#d03-m04) | Batch Document Relevance Grader | Required pending |
@@ -26,9 +26,9 @@ Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). 
 ## Local foundations and adaptive routing
 
 <a name="d03-m01"></a>
-### D03-M01 — Local Ollama LLM with Switchable Backend
+### D03-M01 — [Local Ollama LLM with Switchable Backend](../ai-d03-m01-local-ollama-backend/)
 
-- **Status:** Required pending.
+- **Status:** Implemented with fixture and actual SDK wire-contract verification (15 pytest checks; installed CLI and replay verified). Successful real Ollama inference and integration with fixture-only D01-M26 and pending D01-M02 remain unverified, so not counted as fully completed. [Runnable source](../ai-d03-m01-local-ollama-backend/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d03-m01-local-ollama-backend/#step=0).
 - **Learning objective:** Swap configured local/API chat backends behind a single interface.
 - **Prerequisites and reuse:** [D01-M01](day-01-mini-projects.md#d01-m01) — Basic LLM Application; [D01-M02](day-01-mini-projects.md#d01-m02) — Structured Output Generator; [D01-M21](day-01-mini-projects.md#d01-m21) — Modular Python Project and Reproducible Test Environment; [D01-M26](day-01-mini-projects.md#d01-m26) — Model Messages, Prompt Templates and Response Controls.
 - **Build brief:** Reuse Day 01's LLM application to build a `get_llm()` adapter using ChatOllama (`llama3.1:8b`, temperature 0) by default and an explicitly selected API model as an alternative. Run a simple prompt and tiny structured-output example, show the selected backend and handle Ollama-not-running, malformed output and missing API credentials; use deterministic fixture responses for tests.

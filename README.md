@@ -11,6 +11,7 @@ Beginner-first backend projects with the GradStudio original black/orange code r
 | Modular Python Project and Reproducible Test Environment | Python 3.12, uv, setuptools, pytest | [Introduction + 49 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d01-m21-modular-python-project/#step=0) | [Runnable source](ai-d01-m21-modular-python-project/project/) |
 | Python Typed Records and JSON Serialization | Python 3.12, uv, dataclasses, TypedDict, JSON, pytest | [Introduction + 74 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d01-m22-python-typed-records/#step=0) | [Runnable source](ai-d01-m22-python-typed-records/project/) |
 | Model Messages, Prompt Templates and Response Controls | Python 3.12, uv, TypedDict, dataclasses, pytest, fixture client | [Introduction + 80 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d01-m26-model-messages-and-prompts/#step=0) | [Runnable source](ai-d01-m26-model-messages-and-prompts/project/) |
+| Local Ollama LLM with Switchable Backend (D03-M01) | Python 3.12, uv, LangChain, Ollama, Pydantic, pytest | [Introduction + 80 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d03-m01-local-ollama-backend/#step=0) | [Runnable source; fixture/SDK verified, live model pending](ai-d03-m01-local-ollama-backend/project/) |
 
 Start from the [project catalog](https://sabareeshrao.github.io/Mini-Projects/). The browser is a static guided replay; terminal transcripts are expected demonstrations, not executed commands. Java tests, HTTP smoke checks, and Python CLI tests are configured in the verify workflow.
 
