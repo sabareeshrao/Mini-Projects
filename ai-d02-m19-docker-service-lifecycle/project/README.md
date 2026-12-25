@@ -41,6 +41,6 @@ POST replaces the single record atomically through a temporary file on the same 
 
 ## Read the results
 
-The browser is an interactive **static replay**: container IDs, ports, timestamps and build logs vary. Docker-specific output is explicitly expected until the actual script succeeds; native test results are from real local tests. The GitHub Actions job `docker-service-lifecycle` runs both test modes on a Docker-capable Linux runner and checks all eight lifecycle checkpoints. Inspect the job transcript for actual Docker output.
+The browser is an interactive **static replay**: container IDs, ports, timestamps and build logs vary. Manual per-command output is expected replay; native test results are from real local tests. The [successful GitHub Actions Docker job](https://github.com/sabareeshrao/Mini-Projects/actions/runs/51708516387/job/159846744022) ran both test modes using Docker 29.4.2: 10 native tests and all 8 actual lifecycle checkpoints passed, including restart, recreation, 503/unhealthy, and cleanup. The final script transcript is captured from that run.
 
 See [Docker volumes](https://docs.docker.com/engine/storage/volumes/) and [Docker HEALTHCHECK](https://docs.docker.com/reference/dockerfile/#healthcheck). Next use these lifecycle concepts with Qdrant in D02-M05.

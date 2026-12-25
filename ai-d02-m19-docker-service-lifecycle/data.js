@@ -26,7 +26,7 @@ globalThis.MINI_PROJECT = {
     "goal": "Run a small isolated HTTP service and prove named volume persistence independently of container identity.",
     "mentor": [
       "A RAG application needs a separately running vector database, and its indexed data should survive replacing the service container. Build a tiny Python HTTP fixture that stores one JSON record in a named volume. Package it as an isolated Docker image, restrict its host port to loopback, verify readiness and logs, then recreate it without losing the example record.",
-      "Complete D01-M21 and D01-M23. Use Python 3.12, Bash/Git Bash, curl and a running local Docker Engine/Desktop (28 or newer required, Linux containers). The pinned base image needs an initial registry pull. No credentials, host bind mounts, privileges or cloud services. Docker CLI and daemon are separate; static replay cannot execute either. Ten native HTTP tests passed locally; the Docker lifecycle transcript is expected and the GitHub Actions job runs the actual engine."
+      "Complete D01-M21 and D01-M23. Use Python 3.12, Bash/Git Bash, curl and a running local Docker Engine/Desktop (28 or newer required, Linux containers). The pinned base image needs an initial registry pull. No credentials, host bind mounts, privileges or cloud services. Docker CLI and daemon are separate; static replay cannot execute either. Ten native HTTP tests passed locally; all eight actual Docker lifecycle checkpoints passed on GitHub Actions (Docker 29.4.2). Manual per-command outputs are expected replay; the full script terminal output is captured from CI."
     ],
     "check": "Why must a future Qdrant index have a named volume?",
     "links": [],
@@ -65,7 +65,7 @@ globalThis.MINI_PROJECT = {
           "body": "{\"text\":\"vector index ready\"}"
         }
       ],
-      "prerequisites": "Complete D01-M21 and D01-M23. Use Python 3.12, Bash/Git Bash, curl and a running local Docker Engine/Desktop (28 or newer required, Linux containers). The pinned base image needs an initial registry pull. No credentials, host bind mounts, privileges or cloud services. Docker CLI and daemon are separate; static replay cannot execute either. Ten native HTTP tests passed locally; the Docker lifecycle transcript is expected and the GitHub Actions job runs the actual engine.",
+      "prerequisites": "Complete D01-M21 and D01-M23. Use Python 3.12, Bash/Git Bash, curl and a running local Docker Engine/Desktop (28 or newer required, Linux containers). The pinned base image needs an initial registry pull. No credentials, host bind mounts, privileges or cloud services. Docker CLI and daemon are separate; static replay cannot execute either. Ten native HTTP tests passed locally; all eight actual Docker lifecycle checkpoints passed on GitHub Actions (Docker 29.4.2). Manual per-command outputs are expected replay; the full script terminal output is captured from CI.",
       "roadmap": [
         "Understand images and containers, host loopback and independent named volumes.",
         "Implement a real one-record JSON HTTP service and controlled health failure.",
@@ -968,7 +968,7 @@ globalThis.MINI_PROJECT = {
       ],
       "check": "What does HTTP 200 on /health prove?",
       "links": [],
-      "command": "curl --noproxy \"*\" -sS -w \"\nHTTP %{http_code}\n\" \"$base/health\"",
+      "command": "curl --noproxy \"*\" -sS --max-time 5 -w \"\\nHTTP %{http_code}\\n\" \"$base/health\"",
       "output": "Expected Docker response:\n{\"status\":\"ok\"}\nHTTP 200",
       "focus": null,
       "eventId": "step:41"
@@ -986,7 +986,7 @@ globalThis.MINI_PROJECT = {
       ],
       "check": "Why can /health return 200 while /record returns 404?",
       "links": [],
-      "command": "curl --noproxy \"*\" -sS -w \"\nHTTP %{http_code}\n\" \"$base/record\"",
+      "command": "curl --noproxy \"*\" -sS --max-time 5 -w \"\\nHTTP %{http_code}\\n\" \"$base/record\"",
       "output": "Expected Docker response:\n{\"error\":\"record not found\"}\nHTTP 404",
       "focus": null,
       "eventId": "step:42"
@@ -1004,7 +1004,7 @@ globalThis.MINI_PROJECT = {
       ],
       "check": "Where does the service persist the record?",
       "links": [],
-      "command": "curl --noproxy \"*\" -sS -w \"\\nHTTP %{http_code}\\n\" -H 'Content-Type: application/json' -d '{\"text\":\"vector index ready\"}' \"$base/record\"",
+      "command": "curl --noproxy \"*\" -sS --max-time 5 -w \"\\nHTTP %{http_code}\\n\" -H 'Content-Type: application/json' -d '{\"text\":\"vector index ready\"}' \"$base/record\"",
       "output": "Expected Docker response:\n{\"text\":\"vector index ready\"}\nHTTP 201",
       "focus": null,
       "eventId": "step:43"
@@ -1022,7 +1022,7 @@ globalThis.MINI_PROJECT = {
       ],
       "check": "Why check GET after POST?",
       "links": [],
-      "command": "curl --noproxy \"*\" -sS -w \"\nHTTP %{http_code}\n\" \"$base/record\"",
+      "command": "curl --noproxy \"*\" -sS --max-time 5 -w \"\\nHTTP %{http_code}\\n\" \"$base/record\"",
       "output": "Expected Docker response:\n{\"text\":\"vector index ready\"}\nHTTP 200",
       "focus": null,
       "eventId": "step:44"
@@ -1076,7 +1076,7 @@ globalThis.MINI_PROJECT = {
       ],
       "check": "Why verify readiness again after restart?",
       "links": [],
-      "command": "for i in {1..45}; do state=$(docker inspect -f '{{.State.Health.Status}}' \"$container\"); [[ \"$state\" == healthy ]] && break; sleep 1; done; test \"$state\" = healthy && echo \"$state\"; base=\"http://$(docker port \"$container\" 8080/tcp)\"",
+      "command": "for i in {1..45}; do state=$(docker inspect -f '{{.State.Health.Status}}' \"$container\"); [[ \"$state\" == healthy ]] && break; sleep 1; done; test \"$state\" = healthy && echo \"$state\" && base=\"http://$(docker port \"$container\" 8080/tcp)\"",
       "output": "Expected: healthy; base contains the current port.",
       "focus": null,
       "eventId": "step:47"
@@ -1094,7 +1094,7 @@ globalThis.MINI_PROJECT = {
       ],
       "check": "Does surviving restart prove survival after container deletion?",
       "links": [],
-      "command": "curl --noproxy \"*\" -sS -w \"\nHTTP %{http_code}\n\" \"$base/record\"",
+      "command": "curl --noproxy \"*\" -sS --max-time 5 -w \"\\nHTTP %{http_code}\\n\" \"$base/record\"",
       "output": "Expected Docker response:\n{\"text\":\"vector index ready\"}\nHTTP 200",
       "focus": null,
       "eventId": "step:48"
@@ -1220,7 +1220,7 @@ globalThis.MINI_PROJECT = {
       ],
       "check": "What retained the record across recreation?",
       "links": [],
-      "command": "curl --noproxy \"*\" -sS -w \"\nHTTP %{http_code}\n\" \"$base/record\"",
+      "command": "curl --noproxy \"*\" -sS --max-time 5 -w \"\\nHTTP %{http_code}\\n\" \"$base/record\"",
       "output": "Expected Docker response:\n{\"text\":\"vector index ready\"}\nHTTP 200",
       "focus": null,
       "eventId": "step:55"
@@ -1310,7 +1310,7 @@ globalThis.MINI_PROJECT = {
       ],
       "check": "Which status did the health probe receive when readiness was disabled?",
       "links": [],
-      "command": "curl --noproxy \"*\" -sS -w \"\nHTTP %{http_code}\n\" \"$base/health\"",
+      "command": "curl --noproxy \"*\" -sS --max-time 5 -w \"\\nHTTP %{http_code}\\n\" \"$base/health\"",
       "output": "Expected Docker response:\n{\"status\":\"unavailable\"}\nHTTP 503",
       "focus": null,
       "eventId": "step:60"
@@ -2232,7 +2232,7 @@ globalThis.MINI_PROJECT = {
       "check": "When can we call the Docker integration verified?",
       "links": [],
       "command": "bash scripts/lifecycle.sh",
-      "output": "Expected Docker transcript (variable IDs, ports, timestamps and build logs omitted):\nPASS 1: healthy, loopback only, non-root, read-only root, named volume\nHTTP 200 {\"status\":\"ok\"}\nHTTP 404 {\"error\":\"record not found\"}\nPASS 2: health and initially empty store\nHTTP 201 {\"text\":\"vector index ready\"}\nHTTP 200 {\"text\":\"vector index ready\"}\nPASS 3: write and read\nPASS 4: app logs expose startup and successful write\nHTTP 200 {\"text\":\"vector index ready\"}\nPASS 5: same container restart retained record\nHTTP 200 {\"text\":\"vector index ready\"}\nPASS 6: new container, same named volume, same record\nHTTP 503 {\"status\":\"unavailable\"}\nPASS 7: deliberate HTTP 503 causes Docker unhealthy\nPASS 8: removed only the disposable container, volume and image\n8 Docker lifecycle checkpoints passed",
+      "output": "Observed GitHub Actions · Docker 29.4.2 (selected actual log lines; build details and variable timestamps omitted):\nDocker server 29.4.2\nPASS 1: healthy, loopback only, non-root, read-only root, named volume\n127.0.0.1:32768\nHTTP 200 {\"status\":\"ok\"}\nHTTP 404 {\"error\":\"record not found\"}\nPASS 2: health and initially empty store\nHTTP 201 {\"text\":\"vector index ready\"}\nHTTP 200 {\"text\":\"vector index ready\"}\nPASS 3: write and read\nPASS 4: app logs expose startup and successful write\nHTTP 200 {\"text\":\"vector index ready\"}\nPASS 5: same container restart retained record\nHTTP 200 {\"text\":\"vector index ready\"}\nPASS 6: new container, same named volume, same record\nHTTP 503 {\"status\":\"unavailable\"}\nPASS 7: deliberate HTTP 503 causes Docker unhealthy\nPASS 8: removed only the disposable container, volume and image\n8 Docker lifecycle checkpoints passed",
       "focus": null,
       "eventId": "step:102"
     }
@@ -2240,7 +2240,7 @@ globalThis.MINI_PROJECT = {
   "result": {
     "id": 103,
     "title": "Finished isolated Docker service lifecycle",
-    "description": "Expected Docker walkthrough outputs paired with the real native HTTP test result. Run the integration script on a Docker-capable host; its actual GitHub Actions transcript is the verification record. The simulator itself does not run Docker.",
+    "description": "Expected per-command Docker walkthrough outputs paired with the real native HTTP test result and captured GitHub Actions integration transcript. All eight Docker lifecycle checkpoints passed on Docker 29.4.2. The simulator itself does not run Docker.",
     "examples": [
       {
         "title": "Ready service",
@@ -2291,9 +2291,9 @@ globalThis.MINI_PROJECT = {
         "title": "Eight lifecycle checkpoints",
         "url": "bash scripts/lifecycle.sh",
         "method": "CLI",
-        "status": "Expected exit 0",
-        "body": "Expected Docker transcript (variable IDs, ports, timestamps and build logs omitted):\nPASS 1: healthy, loopback only, non-root, read-only root, named volume\nHTTP 200 {\"status\":\"ok\"}\nHTTP 404 {\"error\":\"record not found\"}\nPASS 2: health and initially empty store\nHTTP 201 {\"text\":\"vector index ready\"}\nHTTP 200 {\"text\":\"vector index ready\"}\nPASS 3: write and read\nPASS 4: app logs expose startup and successful write\nHTTP 200 {\"text\":\"vector index ready\"}\nPASS 5: same container restart retained record\nHTTP 200 {\"text\":\"vector index ready\"}\nPASS 6: new container, same named volume, same record\nHTTP 503 {\"status\":\"unavailable\"}\nPASS 7: deliberate HTTP 503 causes Docker unhealthy\nPASS 8: removed only the disposable container, volume and image\n8 Docker lifecycle checkpoints passed",
-        "bodyLabel": "Expected Docker transcript",
+        "status": "Verified exit 0 · CI",
+        "body": "Observed GitHub Actions · Docker 29.4.2 (selected actual log lines; build details and variable timestamps omitted):\nDocker server 29.4.2\nPASS 1: healthy, loopback only, non-root, read-only root, named volume\n127.0.0.1:32768\nHTTP 200 {\"status\":\"ok\"}\nHTTP 404 {\"error\":\"record not found\"}\nPASS 2: health and initially empty store\nHTTP 201 {\"text\":\"vector index ready\"}\nHTTP 200 {\"text\":\"vector index ready\"}\nPASS 3: write and read\nPASS 4: app logs expose startup and successful write\nHTTP 200 {\"text\":\"vector index ready\"}\nPASS 5: same container restart retained record\nHTTP 200 {\"text\":\"vector index ready\"}\nPASS 6: new container, same named volume, same record\nHTTP 503 {\"status\":\"unavailable\"}\nPASS 7: deliberate HTTP 503 causes Docker unhealthy\nPASS 8: removed only the disposable container, volume and image\n8 Docker lifecycle checkpoints passed",
+        "bodyLabel": "Captured CI output · actual Docker run",
         "step": 102
       }
     ],
@@ -2305,7 +2305,7 @@ globalThis.MINI_PROJECT = {
       "result": "10/10 native HTTP tests passed locally",
       "step": 78
     },
-    "note": "Docker output is a clearly labeled expected transcript; the Docker integration job runs the real script. Volume removal permanently deletes the sample. This is not a production service."
+    "note": "Ten real native HTTP tests and eight actual Docker lifecycle checkpoints passed. Only manual per-command outputs are expected replay; the final script output is captured from GitHub Actions. Volume removal permanently deletes the sample. This is not a production service."
   },
   "review": {
     "id": 104,

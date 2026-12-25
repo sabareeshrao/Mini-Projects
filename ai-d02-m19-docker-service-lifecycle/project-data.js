@@ -1376,7 +1376,7 @@ window.MINI_REPLAY_DATA = {
       "blockId": null,
       "phase": "04 · Explore the Docker service lifecycle",
       "snapshot": null,
-      "command": "curl --noproxy \"*\" -sS -w \"\nHTTP %{http_code}\n\" \"$base/health\"",
+      "command": "curl --noproxy \"*\" -sS --max-time 5 -w \"\\nHTTP %{http_code}\\n\" \"$base/health\"",
       "output": "Expected Docker response:\n{\"status\":\"ok\"}\nHTTP 200"
     },
     {
@@ -1387,7 +1387,7 @@ window.MINI_REPLAY_DATA = {
       "blockId": null,
       "phase": "04 · Explore the Docker service lifecycle",
       "snapshot": null,
-      "command": "curl --noproxy \"*\" -sS -w \"\nHTTP %{http_code}\n\" \"$base/record\"",
+      "command": "curl --noproxy \"*\" -sS --max-time 5 -w \"\\nHTTP %{http_code}\\n\" \"$base/record\"",
       "output": "Expected Docker response:\n{\"error\":\"record not found\"}\nHTTP 404"
     },
     {
@@ -1398,7 +1398,7 @@ window.MINI_REPLAY_DATA = {
       "blockId": null,
       "phase": "04 · Explore the Docker service lifecycle",
       "snapshot": null,
-      "command": "curl --noproxy \"*\" -sS -w \"\\nHTTP %{http_code}\\n\" -H 'Content-Type: application/json' -d '{\"text\":\"vector index ready\"}' \"$base/record\"",
+      "command": "curl --noproxy \"*\" -sS --max-time 5 -w \"\\nHTTP %{http_code}\\n\" -H 'Content-Type: application/json' -d '{\"text\":\"vector index ready\"}' \"$base/record\"",
       "output": "Expected Docker response:\n{\"text\":\"vector index ready\"}\nHTTP 201"
     },
     {
@@ -1409,7 +1409,7 @@ window.MINI_REPLAY_DATA = {
       "blockId": null,
       "phase": "04 · Explore the Docker service lifecycle",
       "snapshot": null,
-      "command": "curl --noproxy \"*\" -sS -w \"\nHTTP %{http_code}\n\" \"$base/record\"",
+      "command": "curl --noproxy \"*\" -sS --max-time 5 -w \"\\nHTTP %{http_code}\\n\" \"$base/record\"",
       "output": "Expected Docker response:\n{\"text\":\"vector index ready\"}\nHTTP 200"
     },
     {
@@ -1442,7 +1442,7 @@ window.MINI_REPLAY_DATA = {
       "blockId": null,
       "phase": "04 · Explore the Docker service lifecycle",
       "snapshot": null,
-      "command": "for i in {1..45}; do state=$(docker inspect -f '{{.State.Health.Status}}' \"$container\"); [[ \"$state\" == healthy ]] && break; sleep 1; done; test \"$state\" = healthy && echo \"$state\"; base=\"http://$(docker port \"$container\" 8080/tcp)\"",
+      "command": "for i in {1..45}; do state=$(docker inspect -f '{{.State.Health.Status}}' \"$container\"); [[ \"$state\" == healthy ]] && break; sleep 1; done; test \"$state\" = healthy && echo \"$state\" && base=\"http://$(docker port \"$container\" 8080/tcp)\"",
       "output": "Expected: healthy; base contains the current port."
     },
     {
@@ -1453,7 +1453,7 @@ window.MINI_REPLAY_DATA = {
       "blockId": null,
       "phase": "04 · Explore the Docker service lifecycle",
       "snapshot": null,
-      "command": "curl --noproxy \"*\" -sS -w \"\nHTTP %{http_code}\n\" \"$base/record\"",
+      "command": "curl --noproxy \"*\" -sS --max-time 5 -w \"\\nHTTP %{http_code}\\n\" \"$base/record\"",
       "output": "Expected Docker response:\n{\"text\":\"vector index ready\"}\nHTTP 200"
     },
     {
@@ -1530,7 +1530,7 @@ window.MINI_REPLAY_DATA = {
       "blockId": null,
       "phase": "04 · Explore the Docker service lifecycle",
       "snapshot": null,
-      "command": "curl --noproxy \"*\" -sS -w \"\nHTTP %{http_code}\n\" \"$base/record\"",
+      "command": "curl --noproxy \"*\" -sS --max-time 5 -w \"\\nHTTP %{http_code}\\n\" \"$base/record\"",
       "output": "Expected Docker response:\n{\"text\":\"vector index ready\"}\nHTTP 200"
     },
     {
@@ -1585,7 +1585,7 @@ window.MINI_REPLAY_DATA = {
       "blockId": null,
       "phase": "04 · Explore the Docker service lifecycle",
       "snapshot": null,
-      "command": "curl --noproxy \"*\" -sS -w \"\nHTTP %{http_code}\n\" \"$base/health\"",
+      "command": "curl --noproxy \"*\" -sS --max-time 5 -w \"\\nHTTP %{http_code}\\n\" \"$base/health\"",
       "output": "Expected Docker response:\n{\"status\":\"unavailable\"}\nHTTP 503"
     },
     {
@@ -2048,7 +2048,7 @@ window.MINI_REPLAY_DATA = {
       "phase": "06 · Automate and verify Docker lifecycle",
       "snapshot": null,
       "command": "bash scripts/lifecycle.sh",
-      "output": "Expected Docker transcript (variable IDs, ports, timestamps and build logs omitted):\nPASS 1: healthy, loopback only, non-root, read-only root, named volume\nHTTP 200 {\"status\":\"ok\"}\nHTTP 404 {\"error\":\"record not found\"}\nPASS 2: health and initially empty store\nHTTP 201 {\"text\":\"vector index ready\"}\nHTTP 200 {\"text\":\"vector index ready\"}\nPASS 3: write and read\nPASS 4: app logs expose startup and successful write\nHTTP 200 {\"text\":\"vector index ready\"}\nPASS 5: same container restart retained record\nHTTP 200 {\"text\":\"vector index ready\"}\nPASS 6: new container, same named volume, same record\nHTTP 503 {\"status\":\"unavailable\"}\nPASS 7: deliberate HTTP 503 causes Docker unhealthy\nPASS 8: removed only the disposable container, volume and image\n8 Docker lifecycle checkpoints passed"
+      "output": "Observed GitHub Actions · Docker 29.4.2 (selected actual log lines; build details and variable timestamps omitted):\nDocker server 29.4.2\nPASS 1: healthy, loopback only, non-root, read-only root, named volume\n127.0.0.1:32768\nHTTP 200 {\"status\":\"ok\"}\nHTTP 404 {\"error\":\"record not found\"}\nPASS 2: health and initially empty store\nHTTP 201 {\"text\":\"vector index ready\"}\nHTTP 200 {\"text\":\"vector index ready\"}\nPASS 3: write and read\nPASS 4: app logs expose startup and successful write\nHTTP 200 {\"text\":\"vector index ready\"}\nPASS 5: same container restart retained record\nHTTP 200 {\"text\":\"vector index ready\"}\nPASS 6: new container, same named volume, same record\nHTTP 503 {\"status\":\"unavailable\"}\nPASS 7: deliberate HTTP 503 causes Docker unhealthy\nPASS 8: removed only the disposable container, volume and image\n8 Docker lifecycle checkpoints passed"
     },
     {
       "id": "step:103",

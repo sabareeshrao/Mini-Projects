@@ -83,8 +83,10 @@ assert.equal(shell.status,0,shell.stdout+shell.stderr);
 assert.match(src.Dockerfile.text,/^FROM python:3\.12-slim-bookworm@sha256:[a-f0-9]{64}$/m);
 assert.ok(src.Dockerfile.text.includes('USER 10001:10001'));
 assert.ok(src.Dockerfile.text.includes('HEALTHCHECK'));
-assert.ok(p.result.examples.every(x=>x.bodyLabel.startsWith('Expected Docker')));
+assert.ok(p.result.examples.slice(0,-1).every(x=>x.bodyLabel.startsWith('Expected Docker')));
 assert.ok(p.steps.filter(x=>x.command&&x.command.includes('docker run')).every(x=>x.command.includes('--publish 127.0.0.1::8080')&&x.command.includes('--read-only --cap-drop ALL --security-opt no-new-privileges')));
+assert.ok(p.result.examples.at(-1).bodyLabel.startsWith('Captured CI output'));
+assert.match(p.result.examples.at(-1).body,/8 Docker lifecycle checkpoints passed/);
 if(process.argv.includes('--docker')){
   const live=run('bash',['scripts/lifecycle.sh'],{timeout:240000,maxBuffer:8*1024*1024});
   process.stdout.write(live.stdout||'');process.stderr.write(live.stderr||'');

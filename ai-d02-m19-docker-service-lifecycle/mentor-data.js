@@ -911,7 +911,7 @@ window.MINI_MENTOR = {
     "overview": "The Docker health probe reports healthy internally. Now send a normal HTTP request through the loopback host mapping to confirm a client can receive the readiness response.",
     "lines": [
       {
-        "code": "curl --noproxy \"*\" -sS -w \"\nHTTP %{http_code}\n\" \"$base/health\"",
+        "code": "curl --noproxy \"*\" -sS --max-time 5 -w \"\\nHTTP %{http_code}\\n\" \"$base/health\"",
         "explanation": "Requests the health endpoint and prints body and status."
       }
     ],
@@ -925,7 +925,7 @@ window.MINI_MENTOR = {
     "overview": "The volume is fresh and contains no application record. Request the storage endpoint before writing anything to demonstrate that readiness does not imply that data already exists.",
     "lines": [
       {
-        "code": "curl --noproxy \"*\" -sS -w \"\nHTTP %{http_code}\n\" \"$base/record\"",
+        "code": "curl --noproxy \"*\" -sS --max-time 5 -w \"\\nHTTP %{http_code}\\n\" \"$base/record\"",
         "explanation": "Checks the initial record state through HTTP."
       }
     ],
@@ -939,7 +939,7 @@ window.MINI_MENTOR = {
     "overview": "The empty store is confirmed. Send one JSON record to the same service; the handler writes it into /data, which is backed by our named Docker volume.",
     "lines": [
       {
-        "code": "curl --noproxy \"*\" -sS -w \"\\nHTTP %{http_code}\\n\" -H 'Content-Type: application/json' -d '{\"text\":\"vector index ready\"}' \"$base/record\"",
+        "code": "curl --noproxy \"*\" -sS --max-time 5 -w \"\\nHTTP %{http_code}\\n\" -H 'Content-Type: application/json' -d '{\"text\":\"vector index ready\"}' \"$base/record\"",
         "explanation": "Posts the sample text and displays the write response."
       }
     ],
@@ -953,7 +953,7 @@ window.MINI_MENTOR = {
     "overview": "The POST returned success, but we also need to prove that the record is readable. Request it independently and compare the returned text with the submitted value.",
     "lines": [
       {
-        "code": "curl --noproxy \"*\" -sS -w \"\nHTTP %{http_code}\n\" \"$base/record\"",
+        "code": "curl --noproxy \"*\" -sS --max-time 5 -w \"\\nHTTP %{http_code}\\n\" \"$base/record\"",
         "explanation": "Reads the existing record from the service."
       }
     ],
@@ -995,7 +995,7 @@ window.MINI_MENTOR = {
     "overview": "After the restart, repeat the readiness check and resolve the current host binding again. This avoids reading before the process is ready or using an outdated address.",
     "lines": [
       {
-        "code": "for i in {1..45}; do state=$(docker inspect -f '{{.State.Health.Status}}' \"$container\"); [[ \"$state\" == healthy ]] && break; sleep 1; done; test \"$state\" = healthy && echo \"$state\"; base=\"http://$(docker port \"$container\" 8080/tcp)\"",
+        "code": "for i in {1..45}; do state=$(docker inspect -f '{{.State.Health.Status}}' \"$container\"); [[ \"$state\" == healthy ]] && break; sleep 1; done; test \"$state\" = healthy && echo \"$state\" && base=\"http://$(docker port \"$container\" 8080/tcp)\"",
         "explanation": "Checks health and obtains the current HTTP base URL."
       }
     ],
@@ -1009,7 +1009,7 @@ window.MINI_MENTOR = {
     "overview": "The same container is healthy again. Read the record without posting a new copy to check that a process restart did not erase the saved JSON data.",
     "lines": [
       {
-        "code": "curl --noproxy \"*\" -sS -w \"\nHTTP %{http_code}\n\" \"$base/record\"",
+        "code": "curl --noproxy \"*\" -sS --max-time 5 -w \"\\nHTTP %{http_code}\\n\" \"$base/record\"",
         "explanation": "Reads the unchanged record after restarting."
       }
     ],
@@ -1107,7 +1107,7 @@ window.MINI_MENTOR = {
     "overview": "The replacement is a different container and no new POST was sent. Read the sample again to demonstrate how a named volume retains data across container recreation.",
     "lines": [
       {
-        "code": "curl --noproxy \"*\" -sS -w \"\nHTTP %{http_code}\n\" \"$base/record\"",
+        "code": "curl --noproxy \"*\" -sS --max-time 5 -w \"\\nHTTP %{http_code}\\n\" \"$base/record\"",
         "explanation": "Reads the original JSON through the replacement container."
       }
     ],
@@ -1177,7 +1177,7 @@ window.MINI_MENTOR = {
     "overview": "Now make the same health request to the intentionally unhealthy instance. Its response should explicitly indicate unavailable status, linking Docker health monitoring to actual HTTP behavior.",
     "lines": [
       {
-        "code": "curl --noproxy \"*\" -sS -w \"\nHTTP %{http_code}\n\" \"$base/health\"",
+        "code": "curl --noproxy \"*\" -sS --max-time 5 -w \"\\nHTTP %{http_code}\\n\" \"$base/health\"",
         "explanation": "Requests readiness and prints the deliberate 503 response."
       }
     ],
@@ -2574,7 +2574,7 @@ window.MINI_MENTOR = {
   },
   "step:103": {
     "title": "Inspect persistence and health outcomes",
-    "overview": "The native HTTP suite passed, and the Docker script specifies eight real lifecycle assertions. Compare ready, write, recreated and unhealthy responses to understand what independent volume storage accomplishes.",
+    "overview": "The ten native HTTP tests passed, and GitHub Actions verified eight real Docker lifecycle checkpoints. Compare ready, write, recreated and unhealthy responses to understand independent volume storage.",
     "lines": [],
     "interview": {
       "question": "Why does the replacement retain data?",
@@ -2601,7 +2601,7 @@ window.MINI_MENTOR = {
       },
       {
         "title": "Prerequisites and honest execution",
-        "text": "Complete D01-M21 and D01-M23. Use Python 3.12, Bash/Git Bash, curl and a running local Docker Engine/Desktop (28 or newer required, Linux containers). The pinned base image needs an initial registry pull. No credentials, host bind mounts, privileges or cloud services. Docker CLI and daemon are separate; static replay cannot execute either. Ten native HTTP tests passed locally; the Docker lifecycle transcript is expected and the GitHub Actions job runs the actual engine."
+        "text": "Complete D01-M21 and D01-M23. Use Python 3.12, Bash/Git Bash, curl and a running local Docker Engine/Desktop (28 or newer required, Linux containers). The pinned base image needs an initial registry pull. No credentials, host bind mounts, privileges or cloud services. Docker CLI and daemon are separate; static replay cannot execute either. Ten native HTTP tests passed locally; all eight actual Docker lifecycle checkpoints passed on GitHub Actions (Docker 29.4.2). Manual per-command outputs are expected replay; the full script terminal output is captured from CI."
       },
       {
         "title": "Learning roadmap",

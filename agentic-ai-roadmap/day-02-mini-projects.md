@@ -2,7 +2,7 @@
 
 Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 19 mini-project specifications; 4 completed, 15 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 19 mini-project specifications; 5 completed, 14 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** pypdf/LlamaIndex, local embedding and cross-encoder models, Docker/Qdrant, BM25, RAGAS, FastAPI/Streamlit; verify Docker and index readiness before live integration. Fixture mode is not proof of service startup. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -14,7 +14,7 @@ Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read 
 | 2 | [D02-M02](#d02-m02) | Page-Aware PDF Ingestion and Cleanup | Completed |
 | 3 | [D02-M03](#d02-m03) | Token-Based Document Chunker | Completed |
 | 4 | [D02-M04](#d02-m04) | Local Text Embedding and Semantic Similarity | Completed |
-| 5 | [D02-M19](#d02-m19) | Local Docker Service Lifecycle and Persistent Volumes | Implemented; native verified, Docker CI pending |
+| 5 | [D02-M19](#d02-m19) | Local Docker Service Lifecycle and Persistent Volumes | Completed |
 | 6 | [D02-M05](#d02-m05) | Persistent Qdrant Document Index | Required pending |
 | 7 | [D02-M06](#d02-m06) | Dense Vector Document Retriever | Required pending |
 | 8 | [D02-M07](#d02-m07) | Chunk-Size Benchmark and Hit Rate@5 | Required pending |
@@ -79,9 +79,9 @@ Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read 
 ## Retrieval and ranking
 
 <a name="d02-m19"></a>
-### D02-M19 — [Local Docker Service Lifecycle and Persistent Volumes](../ai-d02-m19-docker-service-lifecycle/) (Implemented)
+### D02-M19 — [Local Docker Service Lifecycle and Persistent Volumes](../ai-d02-m19-docker-service-lifecycle/) (Completed)
 
-- **Status:** Implemented — real Python HTTP fixture, 10 local native tests passed, pinned non-root Docker image, loopback-only mapping, named volume, 104-step replay and 8 real Docker lifecycle checkpoints scripted; actual Docker CI verification pending (no Docker daemon in authoring environment). Docker-specific replay is expected output. [Runnable project](../ai-d02-m19-docker-service-lifecycle/project/) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d02-m19-docker-service-lifecycle/#step=0).
+- **Status:** Completed — real HTTP fixture; 10 native tests passed, pinned non-root image, loopback-only mapping and named volume. All 8 actual Docker lifecycle checkpoints passed on Docker 29.4.2 in [GitHub Actions](https://github.com/sabareeshrao/Mini-Projects/actions/runs/51708516387/job/159846744022): original record survived restart and container recreation; deliberately unhealthy instance returned HTTP 503; disposable resources removed. 104-step replay verified; manual commands show expected output and final script result is captured from CI. [Runnable project](../ai-d02-m19-docker-service-lifecycle/project/) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d02-m19-docker-service-lifecycle/#step=0).
 - **Learning objective:** Understand images, containers, isolated services, ports, logs, health checks and persistence before using Qdrant.
 - **Prerequisites and reuse:** [D01-M21](day-01-mini-projects.md#d01-m21) — Modular Python Project and Reproducible Test Environment; [D01-M23](day-01-mini-projects.md#d01-m23) — HTTP and JSON API Client Fundamentals.
 - **Build brief:** Run a tiny local fixture HTTP service in a non-privileged container with loopback-only port mapping and an explicitly named data volume. Teach image versus container, build/pull, run/stop/remove, inspect/logs/health, environment config and data survival across container recreation. Avoid host/credential mounts and explain actual Docker runtime versus static replay. Container image/runtime are real prerequisites for true service integration; use fixture transcript only when unavailable and label unverified.
