@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "framework-free-react-agent"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["tool-calling-llm==0.1.0", "web-search-tool==0.1.0"]
+
+[project.scripts]
+react-agent = "react_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv.sources]
+tool-calling-llm = { path = "../../ai-d01-m04-tool-calling-llm/project" }
+web-search-tool = { path = "../../ai-d01-m03-web-search-tool/project" }
+prompt-controls = { path = "../../ai-d01-m26-model-messages-and-prompts/project" }
+http-json-client = { path = "../../ai-d01-m23-http-json-api-client/project" }
+source-catalog = { path = "../../ai-d01-m22-python-typed-records/project" }
+
+[dependency-groups]
+dev = ["pytest==8.3.5"]

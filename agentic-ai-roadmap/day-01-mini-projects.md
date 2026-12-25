@@ -2,7 +2,7 @@
 
 Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 26 mini-project specifications; 8 completed, 18 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 26 mini-project specifications; 9 completed, 17 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** Local Python 3.12, Bash, uv/pytest, Pydantic, LangGraph and a local HTTP fixture; optional authorized model/search credentials only after offline tests. Introduce framework tools incrementally. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -18,7 +18,7 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 | 6 | [D01-M23](#d01-m23) | HTTP and JSON API Client Fundamentals | Completed |
 | 7 | [D01-M03](#d01-m03) | Web Search Tool | Completed |
 | 8 | [D01-M04](#d01-m04) | Tool-Calling LLM Application | Completed |
-| 9 | [D01-M05](#d01-m05) | Framework-Free ReAct Agent | Required pending |
+| 9 | [D01-M05](#d01-m05) | Framework-Free ReAct Agent | Completed |
 | 10 | [D01-M06](#d01-m06) | Search Evidence Store and Stable Source Registry | Required pending |
 | 11 | [D01-M07](#d01-m07) | Grounded Claim Extraction | Required pending |
 | 12 | [D01-M08](#d01-m08) | LangGraph State and Reducer Basics | Required pending |
@@ -128,9 +128,9 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Acceptance criteria:** One permitted invocation; preserve call ID; reject unknown tools/invalid args without execution.
 
 <a name="d01-m05"></a>
-### D01-M05 — Framework-Free ReAct Agent
+### D01-M05 — [Framework-Free ReAct Agent](../ai-d01-m05-framework-free-react-agent/) (Completed)
 
-- **Status:** Required pending.
+- **Status:** Completed — actual earlier tool-call validation, request and dispatch reused; ordered observed action/result trace and growing matched message history, two-search final answer, exact six-step cap with smaller limits, duplicate ID and rejected calls, service and model failure, 25 pytest cases and replay verified. Scripted offline acceptance verified; live model/current-events workbook demonstration not performed. [Runnable source and instructions](../ai-d01-m05-framework-free-react-agent/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d01-m05-framework-free-react-agent/#step=0).
 - **Learning objective:** Implement the observe–act loop yourself before using a framework.
 - **Prerequisites and reuse:** [D01-M04](day-01-mini-projects.md#d01-m04) — Tool-Calling LLM Application.
 - **Build brief:** Extend the single tool call into a repeatable observe–act loop without LangChain or LangGraph. Maintain message history, append tool results, print each step and stop when a final answer arrives or a six-step budget is reached; test both outcomes with scripted model responses.
@@ -331,4 +331,4 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Expected output:** 600–1,000-word if sufficient sourced Markdown brief, sources/gaps; explicit refusal or failure when insufficient.
 - **Acceptance criteria:** End-to-end tests cover bounded research, verified/failed citations, checkpoint, streaming and comparison; don't fabricate benchmark results.
 
-**Next implementation:** [D01-M05 — Framework-Free ReAct Agent](#d01-m05), then the exact dependency order above, only when requested.
+**Next implementation:** [D01-M06 — Search Evidence Store and Stable Source Registry](#d01-m06), then the exact dependency order above, only when requested.
