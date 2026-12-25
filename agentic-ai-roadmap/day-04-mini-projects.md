@@ -2,7 +2,7 @@
 
 Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 15 mini-project specifications; 9 implemented, 6 required pending (D04-M05/M06/M09 live model evaluation unverified). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 15 mini-project specifications; 10 implemented, 5 required pending (D04-M05/M06/M09 live model evaluation unverified). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** SQLite/Chinook or synthetic database, sqlglot, pandas/matplotlib and FastAPI; no writable production DB. Teach SQL and DataFrame foundations before generation/presentation. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -19,7 +19,7 @@ Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the
 | 7 | [D04-M07](#d04-m07) | SQL AST and Data-Access Validator | Implemented; AST/access policy, limit rewrite and prior draft integration verified |
 | 8 | [D04-M08](#d04-m08) | Read-Only SQL Executor with Timeout | Implemented; real read-only SQL, authorizer, bounds, timeout and cancellation verified |
 | 9 | [D04-M09](#d04-m09) | Bounded SQL Self-Correction Graph | Implemented; real LangGraph, fixture repair/exhaustion and SQL execution verified; live inference pending |
-| 10 | [D04-M15](#d04-m15) | Pandas DataFrame and Chart Fundamentals | Required prerequisite pending |
+| 10 | [D04-M15](#d04-m15) | Pandas DataFrame and Chart Fundamentals | Implemented; exact typed transformations, chart and guarded SQL verified |
 | 11 | [D04-M10](#d04-m10) | DataFrame Result Presenter and Chart Builder | Required pending |
 | 12 | [D04-M11](#d04-m11) | Authenticated FastAPI Text-to-SQL Service | Required pending |
 | 13 | [D04-M12](#d04-m12) | Execution-Accuracy Benchmark and Baseline Comparison | Required pending |
@@ -132,12 +132,12 @@ Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the
 ## Presentation, evaluation and delivery
 
 <a name="d04-m15"></a>
-### D04-M15 — Pandas DataFrame and Chart Fundamentals
+### D04-M15 — [Pandas DataFrame and Chart Fundamentals](../ai-d04-m15-pandas-dataframe-and-chart-fundamentals/) (Implemented)
 
-- **Status:** Required prerequisite pending — newly identified during the second audit.
+- **Status:** Implementation verified — real pandas 2.3.3, nullable types, exact before/after rows, separate filter view and full-source aggregate, safe lookup join, explicit missing-value policy, actual Matplotlib 3.10.8 PNG whose bars match computed totals, optional actual M08 guarded SQL, empty and missing-column cases, 26 pytest checks; no LLM or user data.
 - **Learning objective:** Transform tabular records into accurately computed summaries and readable charts before using presentation or financial/data-analysis agents.
 - **Prerequisites and reuse:** [D01-M21](day-01-mini-projects.md#d01-m21) — Modular Python Project and Reproducible Test Environment; [D01-M22](day-01-mini-projects.md#d01-m22) — Python Typed Records and JSON Serialization; [D04-M08](day-04-mini-projects.md#d04-m08) — Read-Only SQL Executor with Timeout.
-- **Build brief:** Build a small fixture-driven CSV/SQL-row explorer. Teach DataFrame creation/read_csv, columns/dtypes, missing values, filtering, sorting, groupby/aggregation, joining on keys, and a single matplotlib bar chart from the aggregate. Show before/after rows, nonmutating transformations and consistent unit/label handling. Reuse safe SQL result rows as an optional source; no LLM or user data. Keep generic plotting/formatting here so later applications reuse the helper.
+- **Build brief:** Build a small fixture-driven CSV/SQL-row explorer. Teach DataFrame creation/read_csv, columns/dtypes, missing values, filtering, sorting, groupby/aggregation, joining on keys, and a single matplotlib bar chart from the aggregate. Show before/after rows, nonmutating transformations and consistent unit/label handling. Reuse safe SQL result rows as an optional source; no LLM or user data. Keep generic plotting/formatting here so later applications reuse the helper. [Runnable source and instructions](../ai-d04-m15-pandas-dataframe-and-chart-fundamentals/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d04-m15-pandas-dataframe-and-chart-fundamentals/#step=0).
 - **Example input:** Rows [(Books,10),(Books,20),(Music,5),(Music,null)] with explicit missing-value handling.
 - **Expected output:** Grouped Books=30, Music=5 plus missing-value count; labeled bar chart generated from the same table.
 - **Acceptance criteria:** Assert exact row totals/dtypes and explicit null policy, missing column and empty input; chart labels/values correspond to calculated rows.

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "frame-explorer"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pandas==2.3.3", "matplotlib==3.10.8",
+    "sql-executor==0.1.0", "chinook-gold==0.1.0",
+]
+
+[tool.uv.sources]
+sql-executor = { path = "../../ai-d04-m08-read-only-sql-executor-with-timeout/project" }
+sql-validator = { path = "../../ai-d04-m07-sql-ast-and-data-access-validator/project" }
+sql-clarify = { path = "../../ai-d04-m06-ambiguous-question-clarification/project" }
+sql-draft = { path = "../../ai-d04-m05-text-to-sql-generator/project" }
+schema-link = { path = "../../ai-d04-m04-schema-linking/project" }
+business-glossary = { path = "../../ai-d04-m03-business-glossary/project" }
+chinook-gold = { path = "../../ai-d04-m02-chinook-gold-dataset/project" }
+store-sql = { path = "../../ai-d04-m01-sql-query-fundamentals/project" }
+structured-output-generator = { path = "../../ai-d01-m02-structured-output-generator/project" }
+prompt-controls = { path = "../../ai-d01-m26-model-messages-and-prompts/project" }
+
+[project.scripts]
+frame-explorer = "frame_explorer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[dependency-groups]
+dev = ["pytest==8.3.5"]
