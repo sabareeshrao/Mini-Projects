@@ -1,0 +1,30 @@
+# 20 Agentic AI Projects — Source Roadmap
+
+Each daily worksheet from the [original Excel workbook](https://docs.google.com/spreadsheets/u/0/d/1c_cSw83P9VxskJicTn9qtjJ5INYW3bKd/htmlview) is copied here as a separate Markdown reference. The source instructions, links, commands, build steps, evaluation targets, interview prep, resume examples, post templates and checklists are retained. This is a reference import, not a claim that the projects or evaluations are complete.
+
+Read the [shared setup guide](setup-guide.md) before starting a major project. For actual GradStudio mini-project implementation, follow the repository’s [AGENTS.md](../AGENTS.md) and [creation guide](../PROJECT_CREATION_GUIDE.md). The existing [Basic LLM Application](../basic-llm-application/) is the first prerequisite mini-project for Day 01. Future mini-projects can be derived from these instructions.
+
+| Day | Major project | Workbook tab |
+|---|---|---|
+| 01 | [Deep Research Agent with Verified Citations](day-01-deep-research.md) | Day 01 · Deep Research |
+| 02 | [Production-Grade Document Q&amp;A: Hybrid Search, Reranking, and RAG Evals](day-02-production-rag.md) | Day 02 · Production RAG |
+| 03 | [Self-Correcting RAG Agent (Corrective + Adaptive RAG) That Runs 100% Locally](day-03-self-correcting-rag.md) | Day 03 · Self-Correcting RAG |
+| 04 | [Text-to-SQL Analytics Agent with Guardrails](day-04-text-to-sql.md) | Day 04 · Text-to-SQL |
+| 05 | [Resume ↔ Job Description Matcher: Structured Extraction with Validation &amp; Retries](day-05-resume-matcher.md) | Day 05 · Resume Matcher |
+| 06 | [Self-Critiquing Technical Writer (Reflection + Reflexion with Lesson Memory)](day-06-reflexion-writer.md) | Day 06 · Reflexion Writer |
+| 07 | [Plan-and-Execute Equity Research Analyst](day-07-plan-and-execute.md) | Day 07 · Plan-and-Execute |
+| 08 | [Code-Interpreter Data Analyst in a Docker Sandbox (Microsoft Agent Framework)](day-08-code-sandbox.md) | Day 08 · Code Sandbox |
+| 09 | [AI Pull-Request Reviewer as a GitHub Action](day-09-pr-reviewer.md) | Day 09 · PR Reviewer |
+| 10 | [Customer Support Agent with Human Approval for Risky Actions + Short- and Long-Term Memory](day-10-support-agent-hitl.md) | Day 10 · Support Agent HITL |
+| 11 | [Supervisor Multi-Agent Competitive-Intelligence Team](day-11-multi-agent-team.md) | Day 11 · Multi-Agent Team |
+| 12 | [CrewAI Sales Lead-Scoring Flow with Human Review](day-12-crewai-lead-flow.md) | Day 12 · CrewAI Lead Flow |
+| 13 | [Multi-Agent Debate Fact-Checker (Microsoft Agent Framework Group Chat)](day-13-debate-fact-check.md) | Day 13 · Debate Fact-Check |
+| 14 | [Build Your Own MCP Server (Job-Application Tracker) and Connect 3 Different Agent Clients](day-14-mcp-server.md) | Day 14 · MCP Server |
+| 15 | [Browser-Automation Job Research Agent (stops before you click Submit)](day-15-browser-agent.md) | Day 15 · Browser Agent |
+| 16 | [Meeting Intelligence Agent: Audio/Video → Transcript → Decisions, Action Items &amp; Follow-ups](day-16-meeting-intelligence.md) | Day 16 · Meeting Intelligence |
+| 17 | [Agent Evaluation Harness: Simulated Users, Trajectory Checks, LLM-as-Judge, and a CI Regression Gate](day-17-eval-harness.md) | Day 17 · Eval Harness |
+| 18 | [Observability &amp; Cost Optimization for a Multi-Agent System](day-18-observability.md) | Day 18 · Observability |
+| 19 | [Guardrails &amp; Security Layer: PII Protection, Prompt-Injection Defense, Tool Controls, Memory Guard, and an OWASP-Mapped Red Team](day-19-guardrails.md) | Day 19 · Guardrails |
+| 20 | [Capstone: AI Career Copilot, Deployed End to End (integrates your previous projects)](day-20-capstone-copilot.md) | Day 20 · Capstone Copilot |
+
+> Workbook-only date formulas remain recorded as formulas; formatting is Markdown rather than spreadsheet cells. The original links are retained, but external references were not revalidated during this import.
