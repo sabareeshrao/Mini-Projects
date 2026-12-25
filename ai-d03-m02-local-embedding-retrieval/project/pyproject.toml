@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-retrieval"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "switchable-llm==0.1.0",
+    "langchain-core==0.3.86",
+    "langchain-ollama==0.3.10",
+    "langsmith==0.18.3",
+    "httpx[socks]==0.28.1",
+    "numpy==2.4.1",
+]
+
+[tool.uv.sources]
+switchable-llm = {path = "../../ai-d03-m01-local-ollama-backend/project"}
+
+[project.scripts]
+local-retrieve = "local_retrieval.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[dependency-groups]
+dev = ["pytest==8.3.5"]

@@ -1,0 +1,10 @@
+[
+{"id": "E1", "file": "fixture-cache.pdf", "page": 1, "text": "Cache stores repeated query results in memory."},
+{"id": "E2", "file": "fixture-index.pdf", "page": 2, "text": "Index maps keys to fast lookup."},
+{"id": "E3", "file": "fixture-embedding.pdf", "page": 3, "text": "Embedding converts text into a vector of numbers."},
+{"id": "E4", "file": "fixture-evidence.pdf", "page": 4, "text": "Page references connect a passage to its original file."},
+{"id": "E5", "file": "fixture-vector.pdf", "page": 5, "text": "Vector search compares candidates against a query."},
+{"id": "E6", "file": "fixture-model.pdf", "page": 6, "text": "Model identity must match the embedding used at indexing time."},
+{"id": "E7", "file": "fixture-backup.pdf", "page": 7, "text": "Backup copies protect data from accidental deletion."},
+{"id": "E8", "file": "fixture-search.pdf", "page": 8, "text": "Index lookup narrows the query to relevant records."}
+]

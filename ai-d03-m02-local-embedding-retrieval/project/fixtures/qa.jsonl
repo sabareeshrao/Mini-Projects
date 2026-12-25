@@ -1,0 +1,30 @@
+{"id": "Q01", "kind": "single", "question": "What stores repeated query results?", "reference_answer": "Cache", "gold_ids": ["E1"]}
+{"id": "Q02", "kind": "single", "question": "Where does the cache store repeated query results?", "reference_answer": "In memory", "gold_ids": ["E1"]}
+{"id": "Q03", "kind": "single", "question": "What is remembered by a cache?", "reference_answer": "Repeated query results", "gold_ids": ["E1"]}
+{"id": "Q04", "kind": "single", "question": "What maps keys to fast lookup?", "reference_answer": "Index", "gold_ids": ["E2"]}
+{"id": "Q05", "kind": "single", "question": "What does an index map?", "reference_answer": "Keys to fast lookup", "gold_ids": ["E2"]}
+{"id": "Q06", "kind": "single", "question": "Which structure is associated with fast lookup?", "reference_answer": "Index", "gold_ids": ["E2"]}
+{"id": "Q07", "kind": "single", "question": "What converts text into a vector?", "reference_answer": "Embedding", "gold_ids": ["E3"]}
+{"id": "Q08", "kind": "single", "question": "What does an embedding produce?", "reference_answer": "A vector of numbers", "gold_ids": ["E3"]}
+{"id": "Q09", "kind": "single", "question": "What is represented numerically by an embedding?", "reference_answer": "Text", "gold_ids": ["E3"]}
+{"id": "Q10", "kind": "single", "question": "What connects a passage to its original file?", "reference_answer": "Page references", "gold_ids": ["E4"]}
+{"id": "Q11", "kind": "single", "question": "What does a page reference preserve?", "reference_answer": "Connection to the original file", "gold_ids": ["E4"]}
+{"id": "Q12", "kind": "single", "question": "What compares candidates against a query?", "reference_answer": "Vector search", "gold_ids": ["E5"]}
+{"id": "Q13", "kind": "single", "question": "What are candidates compared against in vector search?", "reference_answer": "A query", "gold_ids": ["E5"]}
+{"id": "Q14", "kind": "single", "question": "What must match the embedding used at indexing time?", "reference_answer": "Model identity", "gold_ids": ["E6"]}
+{"id": "Q15", "kind": "single", "question": "When was the comparison embedding used?", "reference_answer": "At indexing time", "gold_ids": ["E6"]}
+{"id": "Q16", "kind": "single", "question": "What protects data from accidental deletion?", "reference_answer": "Backup copies", "gold_ids": ["E7"]}
+{"id": "Q17", "kind": "single", "question": "What risk do backup copies protect against?", "reference_answer": "Accidental deletion", "gold_ids": ["E7"]}
+{"id": "Q18", "kind": "single", "question": "What narrows the query to relevant records?", "reference_answer": "Index lookup", "gold_ids": ["E8"]}
+{"id": "Q19", "kind": "single", "question": "What does index lookup narrow?", "reference_answer": "The query", "gold_ids": ["E8"]}
+{"id": "Q20", "kind": "single", "question": "What are the target records in index lookup?", "reference_answer": "Relevant records", "gold_ids": ["E8"]}
+{"id": "Q21", "kind": "multi", "question": "What stores repeated results and what maps keys?", "reference_answer": "Cache stores repeated query results; index maps keys.", "gold_ids": ["E1", "E2"]}
+{"id": "Q22", "kind": "multi", "question": "What converts text and what compares candidates?", "reference_answer": "Embedding converts text; vector search compares candidates.", "gold_ids": ["E3", "E5"]}
+{"id": "Q23", "kind": "multi", "question": "What connects the passage and what must match the embedding?", "reference_answer": "Page references connect the source; model identity must match.", "gold_ids": ["E4", "E6"]}
+{"id": "Q24", "kind": "multi", "question": "What protects data and what stores repeated results?", "reference_answer": "Backup copies protect data; cache stores repeated results.", "gold_ids": ["E7", "E1"]}
+{"id": "Q25", "kind": "multi", "question": "What maps keys and what narrows queries?", "reference_answer": "Index maps keys; index lookup narrows the query.", "gold_ids": ["E2", "E8"]}
+{"id": "Q26", "kind": "unanswerable", "question": "Which database version is installed?", "reference_answer": null, "gold_ids": []}
+{"id": "Q27", "kind": "unanswerable", "question": "What is the model download size?", "reference_answer": null, "gold_ids": []}
+{"id": "Q28", "kind": "unanswerable", "question": "What port does Qdrant use?", "reference_answer": null, "gold_ids": []}
+{"id": "Q29", "kind": "unanswerable", "question": "What is the latency of the production search service?", "reference_answer": null, "gold_ids": []}
+{"id": "Q30", "kind": "unanswerable", "question": "Which actual PDF contains a security policy?", "reference_answer": null, "gold_ids": []}

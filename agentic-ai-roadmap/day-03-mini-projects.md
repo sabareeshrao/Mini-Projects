@@ -2,7 +2,7 @@
 
 Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 12 mini-project specifications; 0 fully completed, 12 required pending (1 implemented and fixture/SDK-contract verified; 11 not started). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 12 mini-project specifications; 0 fully completed, 12 required pending (2 implemented and fixture/SDK-contract verified; 10 not started). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** Ollama chat/embedding models installed locally, supported local vector store and LangGraph. Test local path with external services disabled; optional API/Tavily only with permission. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -11,7 +11,7 @@ Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). 
 | Order | Stable ID | Mini-project | Status |
 |---:|---|---|---|
 | 1 | [D03-M01](#d03-m01) | Local Ollama LLM with Switchable Backend | Implemented; fixture/SDK verified; live model and upstream integration pending |
-| 2 | [D03-M02](#d03-m02) | Local Embedding and Retrieval Baseline | Required pending |
+| 2 | [D03-M02](#d03-m02) | Local Embedding and Retrieval Baseline | Implemented; fixture/SDK verified; real corpus and model pending |
 | 3 | [D03-M03](#d03-m03) | Adaptive Query Router | Required pending |
 | 4 | [D03-M04](#d03-m04) | Batch Document Relevance Grader | Required pending |
 | 5 | [D03-M05](#d03-m05) | Query Rewriter and Corrective Retrieval | Required pending |
@@ -37,9 +37,9 @@ Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). 
 - **Acceptance criteria:** Default local; no external call unless explicitly configured; malformed output/connection failures tested.
 
 <a name="d03-m02"></a>
-### D03-M02 — Local Embedding and Retrieval Baseline
+### D03-M02 — [Local Embedding and Retrieval Baseline](../ai-d03-m02-local-embedding-retrieval/)
 
-- **Status:** Required pending.
+- **Status:** Implemented with real LangChain memory store, synthetic corpus and actual Ollama SDK mock HTTP tests (16 pytest checks, installed CLI and replay verified). Reuses D03-M01 settings. Actual local embedding inference and Day 02 source corpus/evaluation comparison remain pending; not counted as fully completed. [Runnable source](../ai-d03-m02-local-embedding-retrieval/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d03-m02-local-embedding-retrieval/#step=0).
 - **Learning objective:** Reuse the existing corpus with local embeddings and compatible search.
 - **Prerequisites and reuse:** [D02-M03](day-02-mini-projects.md#d02-m03) — Token-Based Document Chunker; [D02-M04](day-02-mini-projects.md#d02-m04) — Local Text Embedding and Semantic Similarity; [D02-M05](day-02-mini-projects.md#d02-m05) — Persistent Qdrant Document Index; [D03-M01](day-03-mini-projects.md#d03-m01) — Local Ollama LLM with Switchable Backend.
 - **Build brief:** Reuse Day 02's corpus, page-aware chunks and 30-question evaluation set. Embed the chunks with `OllamaEmbeddings` (`nomic-embed-text`), index them in LangChain InMemoryVectorStore or a compatible Qdrant collection, and retrieve the top six with file/page metadata. Verify the same retrieval interface works for both chat backends without mixing incompatible embeddings; preserve Day 02 results as the comparison baseline.
