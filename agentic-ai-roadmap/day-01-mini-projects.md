@@ -2,7 +2,7 @@
 
 Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 26 mini-project specifications; 10 completed, 16 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 26 mini-project specifications; 11 completed, 15 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** Local Python 3.12, Bash, uv/pytest, Pydantic, LangGraph and a local HTTP fixture; optional authorized model/search credentials only after offline tests. Introduce framework tools incrementally. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -20,7 +20,7 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 | 8 | [D01-M04](#d01-m04) | Tool-Calling LLM Application | Completed |
 | 9 | [D01-M05](#d01-m05) | Framework-Free ReAct Agent | Completed |
 | 10 | [D01-M06](#d01-m06) | Search Evidence Store and Stable Source Registry | Completed |
-| 11 | [D01-M07](#d01-m07) | Grounded Claim Extraction | Required pending |
+| 11 | [D01-M07](#d01-m07) | Grounded Claim Extraction | Completed |
 | 12 | [D01-M08](#d01-m08) | LangGraph State and Reducer Basics | Required pending |
 | 13 | [D01-M09](#d01-m09) | Research Question Planner | Required pending |
 | 14 | [D01-M24](#d01-m24) | Asynchronous I/O and Bounded Task Concurrency | Required prerequisite pending |
@@ -152,9 +152,9 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Acceptance criteria:** At most two/domain; stable IDs on repeat; no empty snippets or dangling IDs.
 
 <a name="d01-m07"></a>
-### D01-M07 — Grounded Claim Extraction
+### D01-M07 — [Grounded Claim Extraction](../ai-d01-m07-grounded-claim-extraction/) (Completed)
 
-- **Status:** Required pending.
+- **Status:** Completed — actual preceding strict model policy and EvidenceStore reused; two to four distinct complete verbatim claims, exact question/URL/full snippet validation, explicit structural insufficiency, unsupported or fabricated reference rejection, stable claim hashes and existing numeric source mappings with conflict preflight. 25 pytest cases and replay verified. Offline scripted model and invented passages; exact textual provenance, not truth or semantic entailment. [Runnable source and instructions](../ai-d01-m07-grounded-claim-extraction/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d01-m07-grounded-claim-extraction/#step=0).
 - **Learning objective:** Extract factual claims tied to exact supplied snippets.
 - **Prerequisites and reuse:** [D01-M02](day-01-mini-projects.md#d01-m02) — Structured Output Generator; [D01-M06](day-01-mini-projects.md#d01-m06) — Search Evidence Store and Stable Source Registry.
 - **Build brief:** Use structured output to extract two to four factual claims per sub-question from search evidence. Define a `Finding` with sub-question, claim, URL and supporting snippet; validate that URLs and snippets come from supplied evidence and reject fabricated references or unsupported empty outputs.
@@ -331,4 +331,4 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Expected output:** 600–1,000-word if sufficient sourced Markdown brief, sources/gaps; explicit refusal or failure when insufficient.
 - **Acceptance criteria:** End-to-end tests cover bounded research, verified/failed citations, checkpoint, streaming and comparison; don't fabricate benchmark results.
 
-**Next implementation:** [D01-M07 — Grounded Claim Extraction](#d01-m07), then the exact dependency order above, only when requested.
+**Next implementation:** [D01-M08 — LangGraph State and Reducer Basics](#d01-m08), then the exact dependency order above, only when requested.

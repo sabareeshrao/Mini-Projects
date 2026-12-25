@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grounded-claim-extraction"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["structured-output-generator==0.1.0", "search-evidence-store==0.1.0"]
+
+[project.scripts]
+grounded-claims = "grounded_claims.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv.sources]
+structured-output-generator = { path = "../../ai-d01-m02-structured-output-generator/project" }
+search-evidence-store = { path = "../../ai-d01-m06-search-evidence-store/project" }
+prompt-controls = { path = "../../ai-d01-m26-model-messages-and-prompts/project" }
+web-search-tool = { path = "../../ai-d01-m03-web-search-tool/project" }
+http-json-client = { path = "../../ai-d01-m23-http-json-api-client/project" }
+source-catalog = { path = "../../ai-d01-m22-python-typed-records/project" }
+
+[dependency-groups]
+dev = ["pytest==8.3.5"]
