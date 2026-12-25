@@ -2,7 +2,7 @@
 
 Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 19 mini-project specifications; 7 completed, 12 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 19 mini-project specifications; 8 completed, 11 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** pypdf/LlamaIndex, local embedding and cross-encoder models, Docker/Qdrant, BM25, RAGAS, FastAPI/Streamlit; verify Docker and index readiness before live integration. Fixture mode is not proof of service startup. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -17,7 +17,7 @@ Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read 
 | 5 | [D02-M19](#d02-m19) | Local Docker Service Lifecycle and Persistent Volumes | Completed |
 | 6 | [D02-M05](#d02-m05) | Persistent Qdrant Document Index | Completed |
 | 7 | [D02-M06](#d02-m06) | Dense Vector Document Retriever | Completed |
-| 8 | [D02-M07](#d02-m07) | Chunk-Size Benchmark and Hit Rate@5 | Required pending |
+| 8 | [D02-M07](#d02-m07) | Chunk-Size Benchmark and Hit Rate@5 | Completed |
 | 9 | [D02-M08](#d02-m08) | BM25 Keyword Retriever | Required pending |
 | 10 | [D02-M09](#d02-m09) | Hybrid Retrieval with Reciprocal Rank Fusion | Required pending |
 | 11 | [D02-M10](#d02-m10) | Cross-Encoder Reranker | Required pending |
@@ -112,9 +112,9 @@ Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read 
 - **Acceptance criteria:** Respect k; verify expected gold page; handle empty collection and mismatched embeddings.
 
 <a name="d02-m07"></a>
-### D02-M07 — Chunk-Size Benchmark and Hit Rate@5
+### D02-M07 — [Chunk-Size Benchmark and Hit Rate@5](../ai-d02-m07-chunk-size-benchmark/) (Completed)
 
-- **Status:** Required pending.
+- **Status:** Completed — actual 366-page frozen corpus, 20 single-page questions, separate Qdrant disk indexes, same query vectors and BGE window-pooling policy with 12.5% target overlap. Measured Hit Rate@5: 256: 8/20 (40%); 512: 6/20 (30%); 1024: 6/20 (30%). Winning size(s): 256 under this exact policy and dataset. 17 regression cases passed, all 60 ranked outcomes saved and independently audited. D01-M25 still pending; local reusable hit-rate utility only, no claim of broader metrics implementation. [Runnable source and report](../ai-d02-m07-chunk-size-benchmark/project/) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d02-m07-chunk-size-benchmark/#step=0).
 - **Learning objective:** Choose chunk size with a controlled retrieval experiment.
 - **Prerequisites and reuse:** [D02-M01](day-02-mini-projects.md#d02-m01) — Document Corpus and Gold-Standard Q&A Dataset; [D02-M03](day-02-mini-projects.md#d02-m03) — Token-Based Document Chunker; [D02-M06](day-02-mini-projects.md#d02-m06) — Dense Vector Document Retriever; [D01-M25](day-01-mini-projects.md#d01-m25) — Evaluation Dataset and Metrics Calculator.
 - **Build brief:** Build separate indexes at 256, 512 and 1024 tokens with 10–15% overlap while holding corpus, model and search settings constant. For the 20 single-passage questions, compute whether a gold page appears among the top five results; save each hit rate and choose the winning chunk size from measured results. Use the shared hit-rate utility and freeze corpus/query IDs and expected gold pages per config.

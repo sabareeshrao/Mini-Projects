@@ -46,6 +46,7 @@ Beginner-first backend projects with the GradStudio original black/orange code r
 | Local Docker Service Lifecycle and Persistent Volumes (D02-M19) | Python 3.12, Docker, Bash, curl, unittest | [Introduction + 104 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d02-m19-docker-service-lifecycle/#step=0) | [Runnable source](ai-d02-m19-docker-service-lifecycle/project/) |
 | Persistent Qdrant Document Index (D02-M05) | Python 3.12, uv, LlamaIndex, Qdrant, BGE-small, Docker, pytest | [Introduction + 111 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d02-m05-persistent-qdrant-index/#step=0) | [Runnable source](ai-d02-m05-persistent-qdrant-index/project/) |
 | Dense Vector Document Retriever (D02-M06) | Python 3.12, uv, LlamaIndex, Qdrant, BGE-small, pytest | [Introduction + 76 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d02-m06-dense-vector-retriever/#step=0) | [Runnable source](ai-d02-m06-dense-vector-retriever/project/) |
+| Chunk-Size Benchmark and Hit Rate@5 (D02-M07) | Python 3.12, uv, LlamaIndex, Qdrant, BGE-small, pytest | [Introduction + 79 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d02-m07-chunk-size-benchmark/#step=0) | [Runnable source and report](ai-d02-m07-chunk-size-benchmark/project/) |
 
 Start from the [project catalog](https://sabareeshrao.github.io/Mini-Projects/). The browser is a static guided replay; terminal transcripts are expected demonstrations, not executed commands. Java tests, HTTP smoke checks, and Python CLI tests are configured in the verify workflow.
 

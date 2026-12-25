@@ -826,3 +826,48 @@ jobs:
         run: python -m pip install uv==0.13.15
       - name: Verify actual SQLite AST, scope authorization, 56 prohibited cases, limit revalidation, prior drafts and replay
         run: node tests/verify-sql-ast-validator.cjs
+
+  chunk-size-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the tested uv version
+        run: python -m pip install uv==0.13.15
+      - name: Verify all recorded gold outcomes, native tests and replay
+        run: node tests/verify-chunk-size-benchmark.cjs
+      - name: Identify changes that require full real inference
+        id: changed
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.before || github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT" == "workflow_dispatch" ]] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            echo "full=true" >> "$GITHUB_OUTPUT"
+          elif git diff --quiet "$BASE" "$HEAD_SHA" -- ai-d02-m01-document-corpus/project ai-d02-m02-page-aware-pdf-ingestion/project ai-d02-m03-token-based-document-chunker/project ai-d02-m04-local-text-embedding/project ai-d02-m05-persistent-qdrant-index/project ai-d02-m06-dense-vector-retriever/project ai-d02-m07-chunk-size-benchmark tests/verify-chunk-size-benchmark.cjs; then
+            echo "full=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "full=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Download exact frozen corpus PDFs
+        if: steps.changed.outputs.full == 'true'
+        working-directory: ai-d02-m01-document-corpus/project
+        run: bash data/download.sh
+      - name: Download exact previous BGE model artifacts
+        if: steps.changed.outputs.full == 'true'
+        working-directory: ai-d02-m04-local-text-embedding/project
+        run: bash scripts/download-model.sh
+      - name: Rerun the actual controlled benchmark when its inputs or code change
+        if: steps.changed.outputs.full == 'true'
+        run: node tests/verify-chunk-size-benchmark.cjs --full
