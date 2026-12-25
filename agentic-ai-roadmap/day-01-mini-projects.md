@@ -2,7 +2,7 @@
 
 Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 26 mini-project specifications; 9 completed, 17 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 26 mini-project specifications; 10 completed, 16 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** Local Python 3.12, Bash, uv/pytest, Pydantic, LangGraph and a local HTTP fixture; optional authorized model/search credentials only after offline tests. Introduce framework tools incrementally. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -19,7 +19,7 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 | 7 | [D01-M03](#d01-m03) | Web Search Tool | Completed |
 | 8 | [D01-M04](#d01-m04) | Tool-Calling LLM Application | Completed |
 | 9 | [D01-M05](#d01-m05) | Framework-Free ReAct Agent | Completed |
-| 10 | [D01-M06](#d01-m06) | Search Evidence Store and Stable Source Registry | Required pending |
+| 10 | [D01-M06](#d01-m06) | Search Evidence Store and Stable Source Registry | Completed |
 | 11 | [D01-M07](#d01-m07) | Grounded Claim Extraction | Required pending |
 | 12 | [D01-M08](#d01-m08) | LangGraph State and Reducer Basics | Required pending |
 | 13 | [D01-M09](#d01-m09) | Research Question Planner | Required pending |
@@ -141,9 +141,9 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 ## Research evidence and orchestration
 
 <a name="d01-m06"></a>
-### D01-M06 — Search Evidence Store and Stable Source Registry
+### D01-M06 — [Search Evidence Store and Stable Source Registry](../ai-d01-m06-search-evidence-store/) (Completed)
 
-- **Status:** Required pending.
+- **Status:** Completed — seven-hit fixture retains three accepted evidence records and numeric source IDs; duplicate canonical URLs, short snippets, malformed URLs and third same-host result rejected; repeat no new IDs; exact snippets and guarded claim-to-source mapping preserved. Actual earlier search integration, empty context, 21 pytest cases and replay verified. Offline fixtures; stable IDs within the in-memory registry and same ordered input, reference integrity not factual verification. [Runnable source and instructions](../ai-d01-m06-search-evidence-store/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d01-m06-search-evidence-store/#step=0).
 - **Learning objective:** Create a stable deduplicated evidence and citation registry.
 - **Prerequisites and reuse:** [D01-M03](day-01-mini-projects.md#d01-m03) — Web Search Tool.
 - **Build brief:** Normalize and clean raw search results: remove empty/very short snippets, duplicate URLs and more than two results per domain. Assign stable evidence IDs and deduplicated numeric source IDs in Python, storing titles, URLs and exact snippets plus claim-to-source mappings for later numbered context. Treat retrieved text as untrusted data; verify that duplicates and malformed results never create invalid citation IDs.
@@ -331,4 +331,4 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Expected output:** 600–1,000-word if sufficient sourced Markdown brief, sources/gaps; explicit refusal or failure when insufficient.
 - **Acceptance criteria:** End-to-end tests cover bounded research, verified/failed citations, checkpoint, streaming and comparison; don't fabricate benchmark results.
 
-**Next implementation:** [D01-M06 — Search Evidence Store and Stable Source Registry](#d01-m06), then the exact dependency order above, only when requested.
+**Next implementation:** [D01-M07 — Grounded Claim Extraction](#d01-m07), then the exact dependency order above, only when requested.
