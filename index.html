@@ -99,6 +99,10 @@ executed: 0 · accuracy: unmeasured</pre><div class="response">39 pytest checks 
 <span class="active">pending · 0 model calls</span>
 Choose: top_revenue → resume
 draft · 1 completion · no execution</pre><div class="response">43 pytest checks passed · 3 benchmark cases · 10 choices.</div></div></article>
+<article class="project"><div><div class="tag">AI Day 04 · Text-to-SQL · D04-M07</div><h3>SQL AST and Data-Access Validator</h3><p>Parse one SQLite SELECT, resolve scoped aliases and CTEs against the trusted table and column policy, and clamp the outer result limit before revalidation.</p><div class="stats">Introduction + 115 guided steps · Python 3.12 · SQLGlot · pytest</div><a class="launch" href="ai-d04-m07-sql-ast-and-data-access-validator/#step=0">Open simulator ↗</a></div><div class="preview" aria-label="Preview of deterministic SQL validation"><div class="preview-top">sql-validator · SELECT</div><pre>AST → scope authorization
+<span class="active">LIMIT 800 → LIMIT 200</span>
+Restricted column → COLUMN denied
+Revalidated SQL · never executed</pre><div class="response">105 pytest checks passed · 56 prohibited inputs rejected.</div></div></article>
 <article class="project"><div><div class="tag">Beginner · AI Day 02 · RAG evaluation foundation</div><h3>Document Corpus and Gold-Standard Q&amp;A Dataset</h3><p>Freeze three public PDFs, author 30 page-grounded benchmark questions, and validate file identity, page references and unanswerable labels before retrieval.</p><div class="stats">Introduction + 96 guided steps · Python 3.12 · pypdf · JSONL · pytest</div><a class="launch" href="ai-d02-m01-document-corpus/#step=0">Open simulator ↗</a></div><div class="preview" aria-label="Preview of the benchmark validator output"><div class="preview-top">corpus-benchmark · full validation</div><pre>FULL CORPUS: 3 PDFs, 366 pages
 Questions: 30
 <span class="active">single=20 · multi=5 · unanswerable=5</span>PASS: checksums, page bounds and anchors</pre><div class="response">17 pytest tests passed · no model calls.</div></div></article>

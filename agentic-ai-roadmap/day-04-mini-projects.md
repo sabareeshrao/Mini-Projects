@@ -2,7 +2,7 @@
 
 Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 15 mini-project specifications; 6 implemented, 9 required pending (D04-M05/M06 live model evaluation unverified). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 15 mini-project specifications; 7 implemented, 8 required pending (D04-M05/M06 live model evaluation unverified). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** SQLite/Chinook or synthetic database, sqlglot, pandas/matplotlib and FastAPI; no writable production DB. Teach SQL and DataFrame foundations before generation/presentation. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -16,7 +16,7 @@ Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the
 | 4 | [D04-M04](#d04-m04) | Schema Discovery and Safe Schema Linking | Completed |
 | 5 | [D04-M05](#d04-m05) | Schema-Grounded Text-to-SQL Generator | Implemented; fixture/protocol verified, live model eval pending |
 | 6 | [D04-M06](#d04-m06) | Ambiguous Question Clarification | Implemented; benchmark pause/resume verified, live model eval pending |
-| 7 | [D04-M07](#d04-m07) | SQL AST and Data-Access Validator | Required pending |
+| 7 | [D04-M07](#d04-m07) | SQL AST and Data-Access Validator | Implemented; AST/access policy, limit rewrite and prior draft integration verified |
 | 8 | [D04-M08](#d04-m08) | Read-Only SQL Executor with Timeout | Required pending |
 | 9 | [D04-M09](#d04-m09) | Bounded SQL Self-Correction Graph | Required pending |
 | 10 | [D04-M15](#d04-m15) | Pandas DataFrame and Chart Fundamentals | Required prerequisite pending |
@@ -97,12 +97,12 @@ Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the
 - **Acceptance criteria:** All three ambiguous benchmark cases clarify; resume only after resolution.
 
 <a name="d04-m07"></a>
-### D04-M07 — SQL AST and Data-Access Validator
+### D04-M07 — [SQL AST and Data-Access Validator](../ai-d04-m07-sql-ast-and-data-access-validator/) (Implemented)
 
-- **Status:** Required pending.
+- **Status:** Implementation verified — pinned SQLGlot 28.5.0 SQLite parser, finite SELECT/nonrecursive CTE subset, real canonical table/column policy and scoped aliases, explicit qualification, outer limit ≤200 with full revalidation, 56 prohibited/malformed cases, 20 direct valid inputs, 20 actual earlier scripted drafts and resolutions, 105 pytest checks. No SQL execution or SQLite connection by validation; runtime enforcement belongs to D04-M08.
 - **Learning objective:** Validate SQL AST and access before execution.
 - **Prerequisites and reuse:** [D04-M04](day-04-mini-projects.md#d04-m04) — Schema Discovery and Safe Schema Linking; [D04-M05](day-04-mini-projects.md#d04-m05) — Schema-Grounded Text-to-SQL Generator.
-- **Build brief:** Use sqlglot's SQLite parser to allow exactly one SELECT or WITH … SELECT, validate table and column references against an explicit allowlist, resolve aliases/CTEs and reject mutations, unsafe operations, restricted fields and unauthorized functions. Enforce an outer result limit of at most 200, including excessive existing limits; revalidate rewritten SQL. Return sanitized actionable error messages without execution and test at least 15 prohibited or malformed inputs alongside valid examples.
+- **Build brief:** Use sqlglot's SQLite parser to allow exactly one SELECT or WITH … SELECT, validate table and column references against an explicit allowlist, resolve aliases/CTEs and reject mutations, unsafe operations, restricted fields and unauthorized functions. Enforce an outer result limit of at most 200, including excessive existing limits; revalidate rewritten SQL. Return sanitized actionable error messages without execution and test at least 15 prohibited or malformed inputs alongside valid examples. [Runnable source and instructions](../ai-d04-m07-sql-ast-and-data-access-validator/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d04-m07-sql-ast-and-data-access-validator/#step=0).
 - **Example input:** Allowed SELECT, unknown column, multi-statement fixture, restricted column.
 - **Expected output:** Validated one SELECT/WITH and enforced ≤200 limit or actionable denial.
 - **Acceptance criteria:** Use SQLite dialect; reject at least 15 prohibited/malformed cases; revalidate generated changes.

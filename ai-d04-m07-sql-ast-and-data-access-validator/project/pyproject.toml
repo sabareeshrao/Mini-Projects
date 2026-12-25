@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sql-validator"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "sqlglot==28.5.0", "schema-link==0.1.0", "sql-draft==0.1.0",
+    "sql-clarify==0.1.0",
+]
+
+[tool.uv.sources]
+schema-link = { path = "../../ai-d04-m04-schema-linking/project" }
+sql-draft = { path = "../../ai-d04-m05-text-to-sql-generator/project" }
+sql-clarify = { path = "../../ai-d04-m06-ambiguous-question-clarification/project" }
+business-glossary = { path = "../../ai-d04-m03-business-glossary/project" }
+chinook-gold = { path = "../../ai-d04-m02-chinook-gold-dataset/project" }
+store-sql = { path = "../../ai-d04-m01-sql-query-fundamentals/project" }
+structured-output-generator = { path = "../../ai-d01-m02-structured-output-generator/project" }
+prompt-controls = { path = "../../ai-d01-m26-model-messages-and-prompts/project" }
+
+[project.scripts]
+sql-validator = "sql_validator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[dependency-groups]
+dev = ["pytest==8.3.5"]
