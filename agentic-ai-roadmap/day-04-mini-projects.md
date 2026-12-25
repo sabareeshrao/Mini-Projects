@@ -2,7 +2,7 @@
 
 Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 15 mini-project specifications; 8 implemented, 7 required pending (D04-M05/M06 live model evaluation unverified). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 15 mini-project specifications; 9 implemented, 6 required pending (D04-M05/M06/M09 live model evaluation unverified). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** SQLite/Chinook or synthetic database, sqlglot, pandas/matplotlib and FastAPI; no writable production DB. Teach SQL and DataFrame foundations before generation/presentation. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -18,7 +18,7 @@ Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the
 | 6 | [D04-M06](#d04-m06) | Ambiguous Question Clarification | Implemented; benchmark pause/resume verified, live model eval pending |
 | 7 | [D04-M07](#d04-m07) | SQL AST and Data-Access Validator | Implemented; AST/access policy, limit rewrite and prior draft integration verified |
 | 8 | [D04-M08](#d04-m08) | Read-Only SQL Executor with Timeout | Implemented; real read-only SQL, authorizer, bounds, timeout and cancellation verified |
-| 9 | [D04-M09](#d04-m09) | Bounded SQL Self-Correction Graph | Required pending |
+| 9 | [D04-M09](#d04-m09) | Bounded SQL Self-Correction Graph | Implemented; real LangGraph, fixture repair/exhaustion and SQL execution verified; live inference pending |
 | 10 | [D04-M15](#d04-m15) | Pandas DataFrame and Chart Fundamentals | Required prerequisite pending |
 | 11 | [D04-M10](#d04-m10) | DataFrame Result Presenter and Chart Builder | Required pending |
 | 12 | [D04-M11](#d04-m11) | Authenticated FastAPI Text-to-SQL Service | Required pending |
@@ -119,12 +119,12 @@ Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the
 - **Acceptance criteria:** Read-only and authorizer enforced; ≤200 rows; deadline ~5s; database unchanged.
 
 <a name="d04-m09"></a>
-### D04-M09 — Bounded SQL Self-Correction Graph
+### D04-M09 — [Bounded SQL Self-Correction Graph](../ai-d04-m09-bounded-sql-self-correction-graph/) (Implemented; live inference pending)
 
-- **Status:** Required pending.
+- **Status:** Implementation verified — real LangGraph 0.6.11 StateGraph, fixed trusted schema, actual M06 clarification helpers, M05 grounded draft parsing, M07 exact validation and M08 guarded execution; max three observed dispatches, independent recursion limit, fixed retry guidance, real database and timeout repair, permanent invalid/DB exhaustion, redacted last approved attempted SQL preview, no pending execution, unchanged fixture, 20 previous scripted fixtures and 53 pytest checks. Optional local live model inference unverified.
 - **Learning objective:** Repair SQL only under validated bounded graph execution.
 - **Prerequisites and reuse:** [D04-M06](day-04-mini-projects.md#d04-m06) — Ambiguous Question Clarification; [D04-M07](day-04-mini-projects.md#d04-m07) — SQL AST and Data-Access Validator; [D04-M08](day-04-mini-projects.md#d04-m08) — Read-Only SQL Executor with Timeout; [D03-M09](day-03-mini-projects.md#d03-m09) — Bounded Adaptive RAG Graph and Path Tracing.
-- **Build brief:** Reuse Day 03's bounded LangGraph patterns: select schema, clarify if necessary, generate SQL, validate, execute, and feed a sanitized validation or DB error back into generation. Revalidate every retry, cap the entire run at three generation attempts including the first, log outcomes and stop with a clear failure and last attempted safe-to-display SQL when exhausted. Demonstrate successful repair and guaranteed termination without relaxing security policy.
+- **Build brief:** Reuse Day 03's bounded LangGraph patterns: select schema, clarify if necessary, generate SQL, validate, execute, and feed a sanitized validation or DB error back into generation. Revalidate every retry, cap the entire run at three generation attempts including the first, log outcomes and stop with a clear failure and last attempted safe-to-display SQL when exhausted. Demonstrate successful repair and guaranteed termination without relaxing security policy. [Runnable source and instructions](../ai-d04-m09-bounded-sql-self-correction-graph/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d04-m09-bounded-sql-self-correction-graph/#step=0).
 - **Example input:** Mock invented column then repaired SQL; permanent invalid query.
 - **Expected output:** Attempt trace and result or clear last safe-to-display failure.
 - **Acceptance criteria:** Every attempt passes validator before execution; max three generation attempts; no bypass or pending clarification execution.

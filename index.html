@@ -116,6 +116,10 @@ Revalidated SQL · never executed</pre><div class="response">105 pytest checks p
 <span class="active">COUNT(*) → 59 customers</span>
 Maximum 200 rows · 5-second budget
 Timeout → no partial results</pre><div class="response">58 pytest checks passed · actual SQLite interruption.</div></div></article>
+<article class="project"><div><div class="tag">AI Day 04 · Text-to-SQL · D04-M09</div><h3>Bounded SQL Self-Correction Graph</h3><p>Use a real LangGraph workflow to clarify, link schema, generate, validate and execute; repair safely within three total generation attempts.</p><div class="stats">Introduction + 121 guided steps · Python 3.12 · LangGraph · SQLite · pytest</div><a class="launch" href="ai-d04-m09-bounded-sql-self-correction-graph/#step=0">Open simulator ↗</a></div><div class="preview" aria-label="Preview of bounded SQL correction"><div class="preview-top">sql-correction · LangGraph</div><pre>Attempt 1 → COLUMN denied
+<span class="active">Attempt 2 → validate OK → 59 customers</span>
+Permanent failures stop at attempt 3
+Pending clarification → no execution</pre><div class="response">53 pytest checks passed · real graph and SQLite.</div></div></article>
 <article class="project"><div><div class="tag">Beginner · AI Day 02 · RAG evaluation foundation</div><h3>Document Corpus and Gold-Standard Q&amp;A Dataset</h3><p>Freeze three public PDFs, author 30 page-grounded benchmark questions, and validate file identity, page references and unanswerable labels before retrieval.</p><div class="stats">Introduction + 96 guided steps · Python 3.12 · pypdf · JSONL · pytest</div><a class="launch" href="ai-d02-m01-document-corpus/#step=0">Open simulator ↗</a></div><div class="preview" aria-label="Preview of the benchmark validator output"><div class="preview-top">corpus-benchmark · full validation</div><pre>FULL CORPUS: 3 PDFs, 366 pages
 Questions: 30
 <span class="active">single=20 · multi=5 · unanswerable=5</span>PASS: checksums, page bounds and anchors</pre><div class="response">17 pytest tests passed · no model calls.</div></div></article>
