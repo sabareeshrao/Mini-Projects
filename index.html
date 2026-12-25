@@ -133,7 +133,13 @@ if not isinstance(verdict, GroundingVerdict):
 if result.status == "direct_valid":
     return replace(state, reason="direct_unhelpful")
 if not rewrite_credit:
-    return replace(state, reason="rewrite_credit_exhausted")</pre><div class="response">22 pytest checks passed · true but off-topic E1 claim rejected · one shared rewrite credit.</div></div></article>
+    return replace(state, reason="rewrite_credit_exhausted")</pre><div class="response">22 pytest checks passed · true but off-topic E1 claim rejected · one shared rewrite credit.</div></div></article><article class="project"><div><div class="tag">AI 03 · Self-Correcting RAG · D03-M09</div><h3>Bounded Adaptive RAG Graph and Path Tracing</h3><p>Run actual conditional graph nodes, enforce independent and shared correction caps, and return an accepted answer or explicit refusal with content-free path tracing.</p><div class="stats">Introduction + 123 guided steps · Python 3.12 · LangGraph 0.6.11 · pytest</div><a class="launch" href="ai-d03-m09-bounded-adaptive-rag-graph/#step=0">Open simulator ↗</a></div><div class="preview" aria-label="Preview of the bounded correction limits"><div class="preview-top">state.py · Explicit global and separate limits</div><pre><span class="active">MAX_RETRIES = 2
+MAX_REWRITES = 1
+MAX_REGENS = 2</span>
+MAX_RETRIEVALS = 2
+MAX_WEB_GATES = 1
+MAX_MODEL_CALLS = 14
+RECURSION_LIMIT = 24</pre><div class="response">33 tests passed · 22 actual graph scenarios · shared correction budget and real recursion guard.</div></div></article>
 <article class="project"><div><div class="tag">Beginner · AI Day 02 · Local semantic embeddings</div><h3>Local Text Embedding and Semantic Similarity</h3><p>Learn cosine geometry with hand-computable vectors, execute the pinned BGE-small model locally, and rank real page-aware chunks without losing citation metadata.</p><div class="stats">Introduction + 97 guided steps · Python 3.12 · BGE-small · ONNX Runtime · pytest</div><a class="launch" href="ai-d02-m04-local-text-embedding/#step=0">Open simulator ↗</a></div><div class="preview" aria-label="Actual 384-dimensional BGE-small similarity results"><div class="preview-top">Local BGE-small · 384 dimensions</div><pre>Query: fast database lookups
 Index paraphrase  0.7857
 Database backups  0.6031

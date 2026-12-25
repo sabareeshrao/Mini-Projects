@@ -2,7 +2,7 @@
 
 Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 12 mini-project specifications; 0 fully completed, 12 required pending (8 implemented and fixture/SDK or HTTP-wire contract verified; 4 not started). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 12 mini-project specifications; 0 fully completed, 12 required pending (9 implemented and fixture/SDK or HTTP-wire contract verified; 3 not started). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** Ollama chat/embedding models installed locally, supported local vector store and LangGraph. Test local path with external services disabled; optional API/Tavily only with permission. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -18,7 +18,7 @@ Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). 
 | 6 | [D03-M06](#d03-m06) | Permission-Gated Web Search Fallback | Implemented; both denied routes zero requests, sanitized HTTP fixture verified; live search pending |
 | 7 | [D03-M07](#d03-m07) | Grounded Draft and Hallucination Grader | Implemented; strict citation and separate direct-validation fixture/SDK verified; D01-M14/D02-M11 and live accuracy pending |
 | 8 | [D03-M08](#d03-m08) | Answer Usefulness Grader | Implemented; strict separate usefulness, actual rewrite handoff and shared credit fixture/SDK verified; live accuracy pending |
-| 9 | [D03-M09](#d03-m09) | Bounded Adaptive RAG Graph and Path Tracing | Required pending |
+| 9 | [D03-M09](#d03-m09) | Bounded Adaptive RAG Graph and Path Tracing | Implemented; real LangGraph, 22 fixture paths, independent caps and privacy-safe trace verified; live inference pending |
 | 10 | [D03-M10](#d03-m10) | Document Grader Precision and Recall Benchmark | Required pending |
 | 11 | [D03-M11](#d03-m11) | Three-Way Self-Correcting RAG Evaluation | Required pending |
 | 12 | [D03-M12](#d03-m12) | Self-Correcting RAG Agent (Day 03 Integration) | Required pending |
@@ -118,9 +118,9 @@ Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). 
 ## Bounded workflow, evaluation and delivery
 
 <a name="d03-m09"></a>
-### D03-M09 — Bounded Adaptive RAG Graph and Path Tracing
+### D03-M09 — [Bounded Adaptive RAG Graph and Path Tracing](../ai-d03-m09-bounded-adaptive-rag-graph/)
 
-- **Status:** Required pending.
+- **Status:** Implemented using actual D03-M01–M08 packages and compatible LangGraph 0.6.11 (existing LangChain core 0.3.86 pin precludes 1.0.5): 33 pytest checks, 22 independent actual graph paths, 13 captured CLI reports, one search rewrite / two draft regenerations / two total corrections, max two retrievals / one web gate / 14 chat attempts / recursion limit 24, true lower-cap guard interruptions, preserved original question, direct-task separation, actual SDK mock-wire, content-free trace and explicit terminal reasons. One dependency pending-deprecation warning. Live trained models, real search and D03-M07 upstream integrations remain pending; not counted as fully completed. [Runnable source](../ai-d03-m09-bounded-adaptive-rag-graph/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d03-m09-bounded-adaptive-rag-graph/#step=0).
 - **Learning objective:** Enforce bounded corrective/adaptive graph transitions and trace.
 - **Prerequisites and reuse:** [D03-M04](day-03-mini-projects.md#d03-m04) — Batch Document Relevance Grader; [D03-M05](day-03-mini-projects.md#d03-m05) — Query Rewriter and Corrective Retrieval; [D03-M06](day-03-mini-projects.md#d03-m06) — Permission-Gated Web Search Fallback; [D03-M07](day-03-mini-projects.md#d03-m07) — Grounded Draft and Hallucination Grader; [D03-M08](day-03-mini-projects.md#d03-m08) — Answer Usefulness Grader.
 - **Build brief:** Combine router, six-chunk retrieval, batch grader, corrective query rewrite, web permission gate, draft and both graders in typed LangGraph state. If fewer than two relevant chunks, rewrite/retrieve once; regenerate ungrounded drafts at most twice and route grounded-but-unhelpful drafts to a bounded rewrite path. Enforce MAX_RETRIES=2, recursion_limit and global caps, otherwise refuse. Return node trace (route, counts, rewrite/grounding), backend, latency, calls and correction flag without sensitive content; test all edges. Use separate counters for search rewrite (one per run) and draft regeneration (two per run), with a global correction budget of two and explicit terminal reason. An unhelpful answer may reuse the remaining rewrite credit only; if none remains it must refuse. The direct route uses direct-task validation and usefulness but no evidence-only grounding check.
