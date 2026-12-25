@@ -2,7 +2,7 @@
 
 Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 19 mini-project specifications; 5 completed, 14 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 19 mini-project specifications; 6 completed, 13 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** pypdf/LlamaIndex, local embedding and cross-encoder models, Docker/Qdrant, BM25, RAGAS, FastAPI/Streamlit; verify Docker and index readiness before live integration. Fixture mode is not proof of service startup. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -15,7 +15,7 @@ Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read 
 | 3 | [D02-M03](#d02-m03) | Token-Based Document Chunker | Completed |
 | 4 | [D02-M04](#d02-m04) | Local Text Embedding and Semantic Similarity | Completed |
 | 5 | [D02-M19](#d02-m19) | Local Docker Service Lifecycle and Persistent Volumes | Completed |
-| 6 | [D02-M05](#d02-m05) | Persistent Qdrant Document Index | Implemented; disk/BGE verified, Docker CI pending |
+| 6 | [D02-M05](#d02-m05) | Persistent Qdrant Document Index | Completed |
 | 7 | [D02-M06](#d02-m06) | Dense Vector Document Retriever | Required pending |
 | 8 | [D02-M07](#d02-m07) | Chunk-Size Benchmark and Hit Rate@5 | Required pending |
 | 9 | [D02-M08](#d02-m08) | BM25 Keyword Retriever | Required pending |
@@ -90,9 +90,9 @@ Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read 
 - **Acceptance criteria:** Verify actual local Docker when available, loopback-only service, persistent record after restart, explicit failed-health example and no privileged/host-secret mounts.
 
 <a name="d02-m05"></a>
-### D02-M05 — [Persistent Qdrant Document Index](../ai-d02-m05-persistent-qdrant-index/) (Implemented)
+### D02-M05 — [Persistent Qdrant Document Index](../ai-d02-m05-persistent-qdrant-index/) (Completed)
 
-- **Status:** Implemented — actual D02-M03 chunks and D02-M04 embeddings written through LlamaIndex QdrantVectorStore; 17 local disk tests passed, actual 3 BGE points with 384 dimensions reopened and retrieved demo.pdf page 1 at cosine 0.7857. Exact model/schema metadata, deterministic UUIDs, idempotent upsert, original provenance and refusal verified. 111-step replay. Pinned real unprivileged Qdrant Docker lifecycle scripted with 7 checks; actual Docker CI verification pending. [Runnable project](../ai-d02-m05-persistent-qdrant-index/project/) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d02-m05-persistent-qdrant-index/#step=0).
+- **Status:** Completed — actual D02-M03 chunks and D02-M04 embeddings written through LlamaIndex QdrantVectorStore; 17 local disk tests passed, actual 3 BGE points with 384 dimensions reopened and retrieved demo.pdf page 1 at cosine 0.7857. Exact model/schema metadata, deterministic UUIDs, idempotent upsert, original provenance and refusal verified. 111-step replay. All 7 actual Docker service checks passed in [GitHub Actions](https://github.com/sabareeshrao/Mini-Projects/actions/runs/51710074333/job/159851881369), including persisted 384-dimensional BGE point count and same source hit after restart and a new container with the same named volume. [Runnable project](../ai-d02-m05-persistent-qdrant-index/project/) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d02-m05-persistent-qdrant-index/#step=0).
 - **Learning objective:** Persist vectors and metadata in a real index.
 - **Prerequisites and reuse:** [D02-M03](day-02-mini-projects.md#d02-m03) — Token-Based Document Chunker; [D02-M04](day-02-mini-projects.md#d02-m04) — Local Text Embedding and Semantic Similarity; [D02-M19](day-02-mini-projects.md#d02-m19) — Local Docker Service Lifecycle and Persistent Volumes.
 - **Build brief:** Write embedded nodes through LlamaIndex QdrantVectorStore to a local Qdrant collection, save embedding model identity and persist file/page metadata. Inspect the point count and a sample node; verify search after restart and reject or rebuild an incompatible collection when model identity changes. Reuse D02-M19's actual container lifecycle, health/port and volume handling with local Qdrant; do not recopy the generic Docker lesson.

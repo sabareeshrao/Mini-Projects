@@ -3361,7 +3361,7 @@ window.MINI_MENTOR = {
       },
       {
         "title": "Prerequisites and execution boundaries",
-        "text": "Complete D02-M03, D02-M04 and D02-M19 in the same checkout. Python 3.12, uv 0.13.15, Bash/Git Bash and initial dependency/tokenizer caching; fixture needs no model weights. BGE needs the earlier pinned ONNX model download. Docker 28+ and curl are required for the real server exercise. Local disk Qdrant and BGE were executed here; Docker lifecycle is a separate CI gate. The browser is an interactive static replay."
+        "text": "Complete D02-M03, D02-M04 and D02-M19 in the same checkout. Python 3.12, uv 0.13.15, Bash/Git Bash and initial dependency/tokenizer caching; fixture needs no model weights. BGE needs the earlier pinned ONNX model download. Docker 28+ and curl are required for the real server exercise. Local disk Qdrant and BGE were executed here; all seven actual Docker service checks passed in GitHub Actions. The browser is an interactive static replay."
       },
       {
         "title": "Learning roadmap",

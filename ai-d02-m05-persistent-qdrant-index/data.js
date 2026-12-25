@@ -29,7 +29,7 @@ globalThis.MINI_PROJECT = {
     "goal": "Persist actual embedded source chunks in Qdrant and verify the same evidence is accessible after reopening and service recreation.",
     "mentor": [
       "A RAG pipeline needs to retain vectors and source evidence between application runs. Reuse the previous page-aware chunker and pinned BGE encoder; convert embedded source chunks into real LlamaIndex TextNodes and upsert them into a persistent Qdrant collection. Save the model contract, inspect actual points, reopen and query the same database, refuse incompatible models, then verify the real Qdrant server through Docker volume recreation.",
-      "Complete D02-M03, D02-M04 and D02-M19 in the same checkout. Python 3.12, uv 0.13.15, Bash/Git Bash and initial dependency/tokenizer caching; fixture needs no model weights. BGE needs the earlier pinned ONNX model download. Docker 28+ and curl are required for the real server exercise. Local disk Qdrant and BGE were executed here; Docker lifecycle is a separate CI gate. The browser is an interactive static replay."
+      "Complete D02-M03, D02-M04 and D02-M19 in the same checkout. Python 3.12, uv 0.13.15, Bash/Git Bash and initial dependency/tokenizer caching; fixture needs no model weights. BGE needs the earlier pinned ONNX model download. Docker 28+ and curl are required for the real server exercise. Local disk Qdrant and BGE were executed here; all seven actual Docker service checks passed in GitHub Actions. The browser is an interactive static replay."
     ],
     "check": "Why persist embeddings rather than recompute all document vectors for each question?",
     "links": [],
@@ -68,7 +68,7 @@ globalThis.MINI_PROJECT = {
           "body": "{\n  \"point_id\": \"42179d54-8096-5532-92ab-2f24c44abaec\",\n  \"node_id\": \"db7c7dc81dbaa57935d0d800c33a2a8cfa0ed676d949a513acb1339600097ad2\",\n  \"file\": \"demo.pdf\",\n  \"page\": 1,\n  \"page_label\": \"1\",\n  \"start\": 0,\n  \"end\": 88,\n  \"text\": \"A database index lets a query locate matching records quickly without scanning each row.\",\n  \"score\": 0.7856618807480311\n}"
         }
       ],
-      "prerequisites": "Complete D02-M03, D02-M04 and D02-M19 in the same checkout. Python 3.12, uv 0.13.15, Bash/Git Bash and initial dependency/tokenizer caching; fixture needs no model weights. BGE needs the earlier pinned ONNX model download. Docker 28+ and curl are required for the real server exercise. Local disk Qdrant and BGE were executed here; Docker lifecycle is a separate CI gate. The browser is an interactive static replay.",
+      "prerequisites": "Complete D02-M03, D02-M04 and D02-M19 in the same checkout. Python 3.12, uv 0.13.15, Bash/Git Bash and initial dependency/tokenizer caching; fixture needs no model weights. BGE needs the earlier pinned ONNX model download. Docker 28+ and curl are required for the real server exercise. Local disk Qdrant and BGE were executed here; all seven actual Docker service checks passed in GitHub Actions. The browser is an interactive static replay.",
       "roadmap": [
         "Define a persisted model/schema contract and stable point identity.",
         "Adapt the original EmbeddedChunk to TextNode; preserve file, physical page, labels, span and text.",
@@ -2491,7 +2491,7 @@ globalThis.MINI_PROJECT = {
       "check": "When is server-backed persistence actually verified?",
       "links": [],
       "command": "bash scripts/service-cycle.sh",
-      "output": "Expected actual-service transcript (pending GitHub Actions; ports and logs vary):\nPASS 1: ready Qdrant, non-root, loopback and named volume\nPASS 2: three real BGE points and source payload persisted\nPASS 3: real semantic lookup returns the source page\nPASS 4: mismatched model rejected without rebuilding\nPASS 5: same container restart retained lookup\nPASS 6: new Qdrant container, same volume, same count and lookup\nPASS 7: removed only disposable container and volume\n7 real Qdrant service lifecycle checkpoints passed",
+      "output": "Observed GitHub Actions (selected actual log lines; variable build details omitted):\nDocker server 29.4.2\nPASS 1: ready Qdrant, non-root, loopback and named volume\nPASS 2: three real BGE points and source payload persisted\nPASS 3: real semantic lookup returns the source page\nPASS 4: mismatched model rejected without rebuilding\nPASS 5: same container restart retained lookup\nPASS 6: new Qdrant container, same volume, same count and lookup\nPASS 7: removed only disposable container and volume\n7 real Qdrant service lifecycle checkpoints passed",
       "focus": null,
       "eventId": "step:109"
     }
@@ -2499,7 +2499,7 @@ globalThis.MINI_PROJECT = {
   "result": {
     "id": 110,
     "title": "Finished persistent Qdrant index",
-    "description": "Real local disk-mode observations with both fixed geometry and actual BGE-small vectors. Docker-specific output is expected until the real GitHub Actions service run passes. Bootstrap and query the same stored collection without reseeding.",
+    "description": "Real local disk-mode observations with both fixed geometry and actual BGE-small vectors. All seven actual Docker-backed Qdrant lifecycle checks also passed in GitHub Actions. Bootstrap and query the same stored collection without reseeding.",
     "examples": [
       {
         "title": "Three stored fixture points",
@@ -2541,9 +2541,9 @@ globalThis.MINI_PROJECT = {
         "title": "Seven real service checks",
         "url": "bash scripts/service-cycle.sh",
         "method": "CLI",
-        "status": "Expected exit 0",
-        "body": "Expected actual-service transcript (pending GitHub Actions; ports and logs vary):\nPASS 1: ready Qdrant, non-root, loopback and named volume\nPASS 2: three real BGE points and source payload persisted\nPASS 3: real semantic lookup returns the source page\nPASS 4: mismatched model rejected without rebuilding\nPASS 5: same container restart retained lookup\nPASS 6: new Qdrant container, same volume, same count and lookup\nPASS 7: removed only disposable container and volume\n7 real Qdrant service lifecycle checkpoints passed",
-        "bodyLabel": "Expected Docker CI transcript",
+        "status": "Observed exit 0 · CI",
+        "body": "Observed GitHub Actions (selected actual log lines; variable build details omitted):\nDocker server 29.4.2\nPASS 1: ready Qdrant, non-root, loopback and named volume\nPASS 2: three real BGE points and source payload persisted\nPASS 3: real semantic lookup returns the source page\nPASS 4: mismatched model rejected without rebuilding\nPASS 5: same container restart retained lookup\nPASS 6: new Qdrant container, same volume, same count and lookup\nPASS 7: removed only disposable container and volume\n7 real Qdrant service lifecycle checkpoints passed",
+        "bodyLabel": "Observed real Docker CI transcript",
         "step": 109
       }
     ],
@@ -2555,7 +2555,7 @@ globalThis.MINI_PROJECT = {
       "result": "17 passed · real Qdrant disk-mode tests",
       "step": 89
     },
-    "note": "17 native tests and actual BGE CPU index/lookup passed locally. Docker-backed Qdrant is verified separately; browser output is static. The smoke lookup is top-one only; D02-M06 adds top-k retrieval."
+    "note": "17 native tests and actual BGE CPU index/lookup passed locally. All seven real Docker-backed Qdrant checks passed in GitHub Actions; browser output is static. The smoke lookup is top-one only; D02-M06 adds top-k retrieval."
   },
   "review": {
     "id": 111,

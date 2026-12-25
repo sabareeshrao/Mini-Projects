@@ -2573,7 +2573,7 @@ window.MINI_REPLAY_DATA = {
       "phase": "07 · Verify the Docker-backed service",
       "snapshot": null,
       "command": "bash scripts/service-cycle.sh",
-      "output": "Expected actual-service transcript (pending GitHub Actions; ports and logs vary):\nPASS 1: ready Qdrant, non-root, loopback and named volume\nPASS 2: three real BGE points and source payload persisted\nPASS 3: real semantic lookup returns the source page\nPASS 4: mismatched model rejected without rebuilding\nPASS 5: same container restart retained lookup\nPASS 6: new Qdrant container, same volume, same count and lookup\nPASS 7: removed only disposable container and volume\n7 real Qdrant service lifecycle checkpoints passed"
+      "output": "Observed GitHub Actions (selected actual log lines; variable build details omitted):\nDocker server 29.4.2\nPASS 1: ready Qdrant, non-root, loopback and named volume\nPASS 2: three real BGE points and source payload persisted\nPASS 3: real semantic lookup returns the source page\nPASS 4: mismatched model rejected without rebuilding\nPASS 5: same container restart retained lookup\nPASS 6: new Qdrant container, same volume, same count and lookup\nPASS 7: removed only disposable container and volume\n7 real Qdrant service lifecycle checkpoints passed"
     },
     {
       "id": "step:110",

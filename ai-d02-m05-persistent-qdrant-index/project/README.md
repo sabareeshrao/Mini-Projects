@@ -40,7 +40,7 @@ Docker Engine/Desktop 28+ with Linux containers, Python 3.12, curl, Bash, and lo
 bash scripts/service-cycle.sh
 ```
 
-This is the concrete reuse of M19's lifecycle: unique names, bounded real readiness polling, actual mapped port, inspected identity/mount/security settings, real BGE seed and lookup, incompatible model refusal, restart and stop/remove/recreate with the **same volume**. The script verifies point count, provenance and lookup after restart and after recreation; it removes only the disposable container and volume (keeps the image cached). No blanket prune. GitHub Actions runs the real Docker script; local authoring shell lacks Docker. The browser never runs containers or embedding models. Native observations are captured; Docker transcript is expected until CI succeeds.
+This is the concrete reuse of M19's lifecycle: unique names, bounded real readiness polling, actual mapped port, inspected identity/mount/security settings, real BGE seed and lookup, incompatible model refusal, restart and stop/remove/recreate with the **same volume**. The script verifies point count, provenance and lookup after restart and after recreation; it removes only the disposable container and volume (keeps the image cached). No blanket prune. GitHub Actions runs the real Docker script; local authoring shell lacks Docker. The browser never runs containers or embedding models. Native observations and all seven successful actual service checkpoints are captured from [GitHub Actions](https://github.com/sabareeshrao/Mini-Projects/actions/runs/51710074333/job/159851881369) (Docker server 29.4.2).
 
 ## Reusable interface and boundaries
 
