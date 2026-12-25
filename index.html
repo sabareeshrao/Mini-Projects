@@ -84,6 +84,10 @@ Profit by country → unknown</pre><div class="response">22 pytest checks passed
 <span class="active">Bridge: Track (actual foreign keys)</span>
 Selected schema: Genre · InvoiceLine · Track
 ≤3 sanitized rows/table · no contact fields</pre><div class="response">29 pytest checks passed · selected-only query trace.</div></div></article>
+<article class="project"><div><div class="tag">AI Day 04 · Text-to-SQL · D04-M05</div><h3>Schema-Grounded Text-to-SQL Generator</h3><p>Reuse linked Chinook schema, verified join keys and glossary rules to generate strict SQL drafts or clarification without executing a query.</p><div class="stats">Introduction + 107 guided steps · Python 3.12 · SQLite · Pydantic · optional Ollama · pytest</div><a class="launch" href="ai-d04-m05-text-to-sql-generator/#step=0">Open simulator ↗</a></div><div class="preview" aria-label="Preview of a typed SQL draft"><div class="preview-top">sql-draft · Revenue by genre</div><pre>InvoiceLine → Track → Genre
+<span class="active">10/10 scripted drafts accepted</span>
+SQL + explanation + clarification fields
+executed: 0 · accuracy: unmeasured</pre><div class="response">39 pytest checks passed · live inference pending.</div></div></article>
 <article class="project"><div><div class="tag">Beginner · AI Day 02 · RAG evaluation foundation</div><h3>Document Corpus and Gold-Standard Q&amp;A Dataset</h3><p>Freeze three public PDFs, author 30 page-grounded benchmark questions, and validate file identity, page references and unanswerable labels before retrieval.</p><div class="stats">Introduction + 96 guided steps · Python 3.12 · pypdf · JSONL · pytest</div><a class="launch" href="ai-d02-m01-document-corpus/#step=0">Open simulator ↗</a></div><div class="preview" aria-label="Preview of the benchmark validator output"><div class="preview-top">corpus-benchmark · full validation</div><pre>FULL CORPUS: 3 PDFs, 366 pages
 Questions: 30
 <span class="active">single=20 · multi=5 · unanswerable=5</span>PASS: checksums, page bounds and anchors</pre><div class="response">17 pytest tests passed · no model calls.</div></div></article>

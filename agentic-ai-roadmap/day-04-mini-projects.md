@@ -2,7 +2,7 @@
 
 Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 15 mini-project specifications; 4 completed, 11 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 15 mini-project specifications; 5 implemented, 10 required pending (D04-M05 live model evaluation unverified). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** SQLite/Chinook or synthetic database, sqlglot, pandas/matplotlib and FastAPI; no writable production DB. Teach SQL and DataFrame foundations before generation/presentation. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -14,7 +14,7 @@ Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the
 | 2 | [D04-M02](#d04-m02) | Read-Only Chinook Explorer and Gold SQL Dataset | Completed |
 | 3 | [D04-M03](#d04-m03) | Business Glossary and Metric Lookup | Completed |
 | 4 | [D04-M04](#d04-m04) | Schema Discovery and Safe Schema Linking | Completed |
-| 5 | [D04-M05](#d04-m05) | Schema-Grounded Text-to-SQL Generator | Required pending |
+| 5 | [D04-M05](#d04-m05) | Schema-Grounded Text-to-SQL Generator | Implemented; fixture/protocol verified, live model eval pending |
 | 6 | [D04-M06](#d04-m06) | Ambiguous Question Clarification | Required pending |
 | 7 | [D04-M07](#d04-m07) | SQL AST and Data-Access Validator | Required pending |
 | 8 | [D04-M08](#d04-m08) | Read-Only SQL Executor with Timeout | Required pending |
@@ -75,12 +75,12 @@ Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the
 ## Generation and safe execution
 
 <a name="d04-m05"></a>
-### D04-M05 — Schema-Grounded Text-to-SQL Generator
+### D04-M05 — [Schema-Grounded Text-to-SQL Generator](../ai-d04-m05-text-to-sql-generator/) (Implemented)
 
-- **Status:** Required pending.
+- **Status:** Implementation verified — real prior schema context, strict four-field draft/clarification contract, bounded one-call generation, 10/10 scripted development cases accepted, 39 pytest checks, loopback Ollama protocol and installed CLI/replay verified. No generated SQL executed; no actual local model server available, so live model contract and execution accuracy remain unmeasured.
 - **Learning objective:** Generate typed SQL against real schema and metric definitions.
 - **Prerequisites and reuse:** [D04-M04](day-04-mini-projects.md#d04-m04) — Schema Discovery and Safe Schema Linking; [D01-M02](day-01-mini-projects.md#d01-m02) — Structured Output Generator.
-- **Build brief:** Prompt the model with selected SQLite schemas, relevant glossary entries, the latest date and rules for explicit JOINs, qualified columns and no SELECT *. Return structured `sql`, `reasoning` (short user-facing explanation), `needs_clarification` and `clarifying_question`; never execute at this stage. Evaluate generated SQL on ten easy questions and handle invalid structured outputs.
+- **Build brief:** Prompt the model with selected SQLite schemas, relevant glossary entries, the latest date and rules for explicit JOINs, qualified columns and no SELECT *. Return structured `sql`, `reasoning` (short user-facing explanation), `needs_clarification` and `clarifying_question`; never execute at this stage. Evaluate generated SQL on ten easy questions and handle invalid structured outputs. [Runnable source and instructions](../ai-d04-m05-text-to-sql-generator/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d04-m05-text-to-sql-generator/#step=0).
 - **Example input:** Easy revenue-by-genre question; SQLite schema.
 - **Expected output:** Generated SELECT SQL, short explanation and clarification fields.
 - **Acceptance criteria:** Validate output schema on ten easy cases; no execution or SELECT *; malformed output fails safely.

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sql-draft"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "schema-link==0.1.0", "structured-output-generator==0.1.0",
+    "prompt-controls==0.1.0", "pydantic==2.12.5",
+]
+
+[tool.uv.sources]
+schema-link = { path = "../../ai-d04-m04-schema-linking/project" }
+structured-output-generator = { path = "../../ai-d01-m02-structured-output-generator/project" }
+prompt-controls = { path = "../../ai-d01-m26-model-messages-and-prompts/project" }
+business-glossary = { path = "../../ai-d04-m03-business-glossary/project" }
+chinook-gold = { path = "../../ai-d04-m02-chinook-gold-dataset/project" }
+store-sql = { path = "../../ai-d04-m01-sql-query-fundamentals/project" }
+
+[project.scripts]
+sql-draft = "sql_draft.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[dependency-groups]
+dev = ["pytest==8.3.5"]

@@ -56,6 +56,7 @@ jobs:
           cp ai-d02-m19-docker-service-lifecycle/*.html ai-d02-m19-docker-service-lifecycle/*.js _site/ai-d02-m19-docker-service-lifecycle/
           cp ai-d01-m06-search-evidence-store/*.html ai-d01-m06-search-evidence-store/*.js _site/ai-d01-m06-search-evidence-store/
           cp ai-d04-m04-schema-linking/*.html ai-d04-m04-schema-linking/*.js _site/ai-d04-m04-schema-linking/
+          cp ai-d04-m05-text-to-sql-generator/*.html ai-d04-m05-text-to-sql-generator/*.js _site/ai-d04-m05-text-to-sql-generator/
           cp ai-d01-m07-grounded-claim-extraction/*.html ai-d01-m07-grounded-claim-extraction/*.js _site/ai-d01-m07-grounded-claim-extraction/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
