@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "corrective-retrieval"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pydantic==2.12.5",
+    "document-grader==0.1.0",
+    "local-retrieval==0.1.0",
+    "switchable-llm==0.1.0",
+    "httpx[socks]==0.28.1",
+]
+
+[tool.uv.sources]
+document-grader = {path = "../../ai-d03-m04-batch-document-relevance-grader/project"}
+local-retrieval = {path = "../../ai-d03-m02-local-embedding-retrieval/project"}
+switchable-llm = {path = "../../ai-d03-m01-local-ollama-backend/project"}
+
+[project.scripts]
+corrective-retrieve = "corrective_retrieval.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[dependency-groups]
+dev = ["pytest==8.3.5"]

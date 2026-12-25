@@ -1,0 +1,4 @@
+{"id": "C01", "question": "How does an index map keys and narrow the query?", "rewrite": null, "relevant_ids": ["E2", "E8"]}
+{"id": "C02", "question": "How does the query lookup work, not the cache, vector, model or backup?", "rewrite": "How does an index map keys and narrow the query?", "relevant_ids": ["E2", "E8"]}
+{"id": "C03", "question": "Which backup protects data from power outages?", "rewrite": "Which backup system protects against power outages?", "relevant_ids": []}
+{"id": "C04", "question": "What does a cache store in memory?", "rewrite": null, "relevant_ids": ["E1"]}
