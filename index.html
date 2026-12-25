@@ -105,4 +105,9 @@ relevant_hits = tuple(hit for hit in hits if hit.id in relevant_ids)</span></pre
 Index paraphrase  0.7857
 Database backups  0.6031
 <span class="active">Unrelated text     0.3662</span></pre><div class="response">22 pytest cases passed · actual CPU inference.</div></div></article>
+<article class="project"><div><div class="tag">Beginner · AI Day 02 · Docker lifecycle</div><h3>Local Docker Service Lifecycle and Persistent Volumes</h3><p>Build a tiny HTTP storage service, publish a loopback port, inspect health and logs, and prove that a named volume retains the sample across container recreation.</p><div class="stats">Introduction + 104 guided steps · Python 3.12 · Docker · Bash · unittest</div><a class="launch" href="ai-d02-m19-docker-service-lifecycle/#step=0">Open simulator ↗</a></div><div class="preview" aria-label="Expected Docker lifecycle response"><div class="preview-top">Named volume · expected lifecycle replay</div><pre>POST /record → HTTP 201
+docker stop &amp;&amp; docker rm
+Recreate with same volume
+<span class="active">GET /record → HTTP 200
+{"text":"vector index ready"}</span></pre><div class="response">10 native HTTP tests passed · 8 Docker lifecycle checkpoints in CI.</div></div></article>
 </section><footer>Browser replay is static and interactive. Run each included project in its own local language environment for live execution.</footer></main></body></html>
