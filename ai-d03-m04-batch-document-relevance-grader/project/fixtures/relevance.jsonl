@@ -1,0 +1,3 @@
+{"id": "G00", "question": "Which backup protects data from power outages?", "relevant_ids": []}
+{"id": "G01", "question": "What does a cache store in memory?", "relevant_ids": ["E1"]}
+{"id": "G02", "question": "How does an index map keys and narrow the query?", "relevant_ids": ["E2", "E8"]}
