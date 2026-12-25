@@ -7,7 +7,7 @@ Read the [shared setup guide](setup-guide.md) before starting a major project. F
 | Day | Major project | Workbook tab | Mini-project build briefs | Status |
 |---|---|---|---|---|
 | 01 | [Deep Research Agent with Verified Citations](day-01-deep-research.md) | Day 01 · Deep Research | [26 specs](day-01-mini-projects.md) | 11 complete, 15 required pending |
-| 02 | [Production-Grade Document Q&amp;A: Hybrid Search, Reranking, and RAG Evals](day-02-production-rag.md) | Day 02 · Production RAG | [19 specs](day-02-mini-projects.md) | 5 complete, 14 required pending |
+| 02 | [Production-Grade Document Q&amp;A: Hybrid Search, Reranking, and RAG Evals](day-02-production-rag.md) | Day 02 · Production RAG | [19 specs](day-02-mini-projects.md) | 5 complete, 14 required pending (1 implemented/disk+BGE verified) |
 | 03 | [Self-Correcting RAG Agent (Corrective + Adaptive RAG) That Runs 100% Locally](day-03-self-correcting-rag.md) | Day 03 · Self-Correcting RAG | [12 specs](day-03-mini-projects.md) | 12 required pending (6 implemented, fixture/SDK or HTTP-wire verified) |
 | 04 | [Text-to-SQL Analytics Agent with Guardrails](day-04-text-to-sql.md) | Day 04 · Text-to-SQL | [15 specs](day-04-mini-projects.md) | 5 implemented (M05 live inference pending), 10 required pending |
 | 05 | [Resume ↔ Job Description Matcher: Structured Extraction with Validation &amp; Retries](day-05-resume-matcher.md) | Day 05 · Resume Matcher | [12 specs](day-05-mini-projects.md) | 2 complete, 10 required pending |

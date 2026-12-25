@@ -36,6 +36,7 @@ Beginner-first backend projects with the GradStudio original black/orange code r
 | Token-Based Document Chunker (D02-M03) | Python 3.12, uv, LlamaIndex, tiktoken, pytest | [Introduction + 79 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d02-m03-token-based-document-chunker/#step=0) | [Runnable source](ai-d02-m03-token-based-document-chunker/project/) |
 | Local Text Embedding and Semantic Similarity (D02-M04) | Python 3.12, uv, ONNX Runtime, BGE-small, NumPy, pytest | [Introduction + 97 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d02-m04-local-text-embedding/#step=0) | [Runnable source](ai-d02-m04-local-text-embedding/project/) |
 | Local Docker Service Lifecycle and Persistent Volumes (D02-M19) | Python 3.12, Docker, Bash, curl, unittest | [Introduction + 104 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d02-m19-docker-service-lifecycle/#step=0) | [Runnable source](ai-d02-m19-docker-service-lifecycle/project/) |
+| Persistent Qdrant Document Index (D02-M05) | Python 3.12, uv, LlamaIndex, Qdrant, BGE-small, Docker, pytest | [Introduction + 111 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d02-m05-persistent-qdrant-index/#step=0) | [Runnable source](ai-d02-m05-persistent-qdrant-index/project/) |
 
 Start from the [project catalog](https://sabareeshrao.github.io/Mini-Projects/). The browser is a static guided replay; terminal transcripts are expected demonstrations, not executed commands. Java tests, HTTP smoke checks, and Python CLI tests are configured in the verify workflow.
 
