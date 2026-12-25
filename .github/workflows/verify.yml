@@ -495,3 +495,18 @@ jobs:
         run: python -m pip install uv==0.13.15
       - name: Verify one-call grading, real retrieval, SDK mock transport, locked CLI, pytest and replay
         run: node tests/verify-document-grader.cjs
+
+  tool-calling-llm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the tested uv version
+        run: python -m pip install uv==0.13.15
+      - name: Verify tool authorization, actual prerequisite packages, correlated output, CLI, pytest and replay
+        run: node tests/verify-tool-calling-llm.cjs
