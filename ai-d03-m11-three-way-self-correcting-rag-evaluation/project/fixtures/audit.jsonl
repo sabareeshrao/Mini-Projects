@@ -1,0 +1,10 @@
+{"id": "Q01", "fixed": true, "local": true, "api": true, "reason": "All three controlled outputs use the exact reference."}
+{"id": "Q02", "fixed": true, "local": true, "api": true, "reason": "All retain the complete preparation reference."}
+{"id": "Q08", "fixed": true, "local": true, "api": true, "reason": "All reproduce the exact reference response."}
+{"id": "Q15", "fixed": true, "local": true, "api": true, "reason": "All produce the scripted correct answer."}
+{"id": "Q16", "fixed": false, "local": true, "api": true, "reason": "Fixed returns a deliberate wrong answer; adaptive outputs match."}
+{"id": "Q19", "fixed": false, "local": true, "api": true, "reason": "Fixed wrong; both adaptive rewrites recover the reference."}
+{"id": "Q21", "fixed": false, "local": true, "api": true, "reason": "Fixed falsely refuses; both adaptive replies contain the complete reference."}
+{"id": "Q25", "fixed": false, "local": false, "api": false, "reason": "All falsely refuse a known multi-source question."}
+{"id": "Q26", "fixed": true, "local": true, "api": true, "reason": "All correctly refuse the unanswerable question."}
+{"id": "Q30", "fixed": false, "local": false, "api": true, "reason": "Fixed and local falsely accept; API mock correctly refuses."}

@@ -1,0 +1,93 @@
+{
+  "schema": "d03-m11-v1",
+  "mode": "live",
+  "labels_sha256": "c3b5debc479df87a3673e9ca83b965aa4dfe5939c6ff3513779194fed9c55077",
+  "manifest_sha256": "ce01811938302f6ee4c4e096443dbd9c69bbe0f219db101902a545b4b3db253f",
+  "question_ids": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q08",
+    "Q09",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "Q17",
+    "Q18",
+    "Q19",
+    "Q20",
+    "Q21",
+    "Q22",
+    "Q23",
+    "Q24",
+    "Q25",
+    "Q26",
+    "Q27",
+    "Q28",
+    "Q29",
+    "Q30"
+  ],
+  "allow_web": false,
+  "hardware": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "processor": null,
+    "logical_cpus": 9,
+    "accelerator": "not_measured"
+  },
+  "configs": [
+    {
+      "config": "fixed",
+      "status": "unavailable",
+      "mode": "live",
+      "reason": "local_models_or_pinned_corpus_unavailable:ConnectError",
+      "metrics": null,
+      "rows": [],
+      "privacy": "local_only"
+    },
+    {
+      "config": "local",
+      "status": "unavailable",
+      "mode": "live",
+      "reason": "local_models_or_pinned_corpus_unavailable:ConnectError",
+      "metrics": null,
+      "rows": [],
+      "privacy": "local_only"
+    },
+    {
+      "config": "api",
+      "status": "unavailable",
+      "mode": "live",
+      "reason": "local_models_or_pinned_corpus_unavailable:ConnectError",
+      "metrics": null,
+      "rows": [],
+      "privacy": "non_private_if_enabled"
+    }
+  ],
+  "manual_review_ids": [
+    "Q01",
+    "Q02",
+    "Q08",
+    "Q15",
+    "Q16",
+    "Q19",
+    "Q21",
+    "Q25",
+    "Q26",
+    "Q30"
+  ],
+  "human_review_status": "pending",
+  "api_rates_usd_per_million": null,
+  "baseline": "adapted_fixed_top6_grounded_once_not_D02_M13",
+  "corpus_kind": "validated_original_pdfs",
+  "judge": "local:llama3.1:8b:temperature0",
+  "measurement_scope": "genuine live candidate runs; independent local judge"
+}

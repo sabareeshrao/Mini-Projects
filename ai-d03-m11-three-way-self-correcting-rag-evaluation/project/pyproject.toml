@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-comparison"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "adaptive-rag-graph==0.1.0",
+    "document-grader-benchmark==0.1.0",
+    "document-chunker==0.1.0",
+    "httpx[socks]==0.28.1",
+]
+[tool.uv.sources]
+adaptive-rag-graph = {path = "../../ai-d03-m09-bounded-adaptive-rag-graph/project"}
+document-grader-benchmark = {path = "../../ai-d03-m10-document-grader-precision-recall-benchmark/project"}
+document-chunker = {path = "../../ai-d02-m03-token-based-document-chunker/project"}
+[project.scripts]
+compare-rag = "rag_comparison.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[dependency-groups]
+dev = ["pytest==8.3.5"]

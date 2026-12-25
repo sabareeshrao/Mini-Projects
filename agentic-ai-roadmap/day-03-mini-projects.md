@@ -2,7 +2,7 @@
 
 Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 12 mini-project specifications; 0 fully completed, 12 required pending (10 implemented and fixture/SDK or HTTP-wire contract verified; 2 not started). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 12 mini-project specifications; 0 fully completed, 12 required pending (11 implemented and fixture/SDK or HTTP-wire contract verified; 1 not started). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** Ollama chat/embedding models installed locally, supported local vector store and LangGraph. Test local path with external services disabled; optional API/Tavily only with permission. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -20,7 +20,7 @@ Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). 
 | 8 | [D03-M08](#d03-m08) | Answer Usefulness Grader | Implemented; strict separate usefulness, actual rewrite handoff and shared credit fixture/SDK verified; live accuracy pending |
 | 9 | [D03-M09](#d03-m09) | Bounded Adaptive RAG Graph and Path Tracing | Implemented; real LangGraph, 22 fixture paths, independent caps and privacy-safe trace verified; live inference pending |
 | 10 | [D03-M10](#d03-m10) | Document Grader Precision and Recall Benchmark | Implemented; 40 provisional pairs, known fixture matrix, measured lexical baseline, actual SDK wire; live trained model and human review pending |
-| 11 | [D03-M11](#d03-m11) | Three-Way Self-Correcting RAG Evaluation | Required pending |
+| 11 | [D03-M11](#d03-m11) | Three-Way Self-Correcting RAG Evaluation | Implemented; original 30 Day 02 IDs, 90 controlled fixture paths, measured fixture latency and explicit unavailable live report; genuine comparison and human audit pending |
 | 12 | [D03-M12](#d03-m12) | Self-Correcting RAG Agent (Day 03 Integration) | Required pending |
 
 ## Local foundations and adaptive routing
@@ -140,9 +140,9 @@ Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). 
 - **Acceptance criteria:** Match fixture confusion matrix; report actual local model performance; optional API experiments non-private.
 
 <a name="d03-m11"></a>
-### D03-M11 — Three-Way Self-Correcting RAG Evaluation
+### D03-M11 — [Three-Way Self-Correcting RAG Evaluation](../ai-d03-m11-three-way-self-correcting-rag-evaluation/)
 
-- **Status:** Required pending.
+- **Status:** Implemented using actual D03-M09 graph, D03-M10 ratio helper and D02-M01–M03 validated ingestion/chunking for live mode; exact 30 original Day 02 IDs and frozen input hashes; 90 actual oracle-controlled fixture executions with matching denied web permission, 15/22/24 correct answerable judgments, correct/false refusals and false accepts, 0/13/14 correction cases, actual attempted calls and measured fixture p50/p95, independent judge and token coverage. Ten assistant-authored provisional audit questions checked across all three; not human verification. 11 pytest checks and actual observed CLI reports. No live Ollama or pinned PDFs here; live attempt exit 2 and all metrics null, zero hosted API calls, local compute unmeasured. D02-M13 and D01-M25 unimplemented; adapted fixed top-six retrieval/grounded-once baseline, not the full Day 02 pipeline. Genuine comparison and human live audit pending; not counted as fully completed. [Runnable source](../ai-d03-m11-three-way-self-correcting-rag-evaluation/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d03-m11-three-way-self-correcting-rag-evaluation/#step=0).
 - **Learning objective:** Quantify local correction versus fixed retrieval and API variant.
 - **Prerequisites and reuse:** [D02-M13](day-02-mini-projects.md#d02-m13) — Baseline and Comparative RAG Evaluation; [D03-M09](day-03-mini-projects.md#d03-m09) — Bounded Adaptive RAG Graph and Path Tracing; [D03-M10](day-03-mini-projects.md#d03-m10) — Document Grader Precision and Recall Benchmark; [D01-M25](day-01-mini-projects.md#d01-m25) — Evaluation Dataset and Metrics Calculator.
 - **Build brief:** Run the same 30 Day 02 questions through the Day 02 pipeline, the local agent and the optional API agent under matching web permissions. Compare answer accuracy using a fixed judge against reference answers (manually verify ten), correct/false refusals, correction trigger rate, average/max LLM calls, p50/p95 latency and actual API usage/cost estimates. Record hardware and distinguish zero API charges from local compute costs; label mock or unavailable runs rather than inventing scores.
