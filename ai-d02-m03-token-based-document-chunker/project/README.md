@@ -9,7 +9,7 @@ Keep the D02-M01, D02-M02 and D02-M03 directories in the same repository checkou
 From this project directory:
 
 ```bash
-uv sync --locked --python 3.12
+uv sync --locked --python 3.12 --link-mode copy
 uv run --locked document-chunker --fixture --size 256 --output fixture-256.jsonl
 uv run --locked document-chunker --fixture --size 512 --output fixture-512.jsonl
 uv run --locked document-chunker --fixture --size 1024 --output fixture-1024.jsonl
@@ -27,6 +27,8 @@ uv run --locked pdf-ingest --corpus-project ../../ai-d02-m01-document-corpus/pro
 uv run --locked document-chunker --pages pages.jsonl --size 256 --output chunks.jsonl
 uv run --locked python -m document_chunker.audit ../../ai-d02-m01-document-corpus/project
 ```
+
+Use copy mode for the installed package resources: LlamaIndex’s path-security checks can reject hard-linked tokenizer data. If an existing environment was installed through hardlinks, run `uv sync --locked --python 3.12 --link-mode copy --reinstall` once.
 
 Output files use exclusive creation; choose a fresh filename for each run. The audit uses the actual previous corpus and ingestion interfaces, verifies page coverage and reports how many gold anchor references fit completely inside one chunk. Coverage is not a retrieval score. A reference may span two chunks even when all its source text is preserved.
 

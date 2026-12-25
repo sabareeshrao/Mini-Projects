@@ -75,7 +75,7 @@ const runtime=path.join(root,'project');
 const upstream=path.join(__dirname,'..','ai-d02-m01-document-corpus','project');
 const ingestion=path.join(__dirname,'..','ai-d02-m02-page-aware-pdf-ingestion','project');
 const run=(cmd,args,options={})=>spawnSync(cmd,args,{cwd:runtime,encoding:'utf8',...options});
-const synced=run('uv',['sync','--locked','--python','3.12']);assert.equal(synced.status,0,synced.stdout+synced.stderr);
+const synced=run('uv',['sync','--locked','--python','3.12','--link-mode','copy','--reinstall']);assert.equal(synced.status,0,synced.stdout+synced.stderr);
 const exe=path.join(runtime,'.venv','bin','python'),cli=path.join(runtime,'.venv','bin','document-chunker'),pdf=path.join(runtime,'.venv','bin','pdf-ingest');
 const outside=fs.mkdtempSync(path.join(os.tmpdir(),'chunker-runtime-'));
 const cleanEnv={...process.env};delete cleanEnv.PYTHONPATH;

@@ -290,7 +290,7 @@ window.MINI_MENTOR = {
     "overview": "Use the supplied generated lockfile to install the real LlamaIndex, tiktoken and previous packages. The first installation needs internet access for dependencies and cached tokenizer resources.",
     "lines": [
       {
-        "code": "uv sync --locked --python 3.12",
+        "code": "uv sync --locked --python 3.12 --link-mode copy",
         "explanation": "Creates or synchronizes the locked Python environment."
       }
     ],

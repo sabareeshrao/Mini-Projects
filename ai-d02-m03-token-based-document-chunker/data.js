@@ -443,7 +443,7 @@ globalThis.MINI_PROJECT = {
       ],
       "check": "Will chunking require a remote language model or API key?",
       "links": [],
-      "command": "uv sync --locked --python 3.12",
+      "command": "uv sync --locked --python 3.12 --link-mode copy",
       "output": "Expected: locked dependencies and editable sibling packages installed.",
       "focus": null,
       "eventId": "step:15"

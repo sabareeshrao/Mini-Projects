@@ -1171,7 +1171,7 @@ window.MINI_REPLAY_DATA = {
       "blockId": null,
       "phase": "01 · Set up the reusable package",
       "snapshot": null,
-      "command": "uv sync --locked --python 3.12",
+      "command": "uv sync --locked --python 3.12 --link-mode copy",
       "output": "Expected: locked dependencies and editable sibling packages installed."
     },
     {
