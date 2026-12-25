@@ -2,7 +2,7 @@
 
 Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 26 mini-project specifications; 16 completed, 10 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 26 mini-project specifications; 17 completed, 9 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** Local Python 3.12, Bash, uv/pytest, Pydantic, LangGraph and a local HTTP fixture; optional authorized model/search credentials only after offline tests. Introduce framework tools incrementally. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -26,7 +26,7 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 | 14 | [D01-M24](#d01-m24) | Asynchronous I/O and Bounded Task Concurrency | Completed |
 | 15 | [D01-M10](#d01-m10) | Parallel Researchers with LangGraph Send | Completed |
 | 16 | [D01-M11](#d01-m11) | Reflection and Bounded Research Loop | Completed |
-| 17 | [D01-M12](#d01-m12) | Citation-Aware Report Writer | Required pending |
+| 17 | [D01-M12](#d01-m12) | Citation-Aware Report Writer | Completed |
 | 18 | [D01-M25](#d01-m25) | Evaluation Dataset and Metrics Calculator | Required prerequisite pending |
 | 19 | [D01-M13](#d01-m13) | Deterministic Citation Validator | Required pending |
 | 20 | [D01-M14](#d01-m14) | Semantic Citation Support Checker | Required pending |
@@ -223,15 +223,16 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 ## Verified report generation
 
 <a name="d01-m12"></a>
-### D01-M12 — Citation-Aware Report Writer
+### D01-M12 — [Citation-Aware Report Writer](../ai-d01-m12-citation-aware-report-writer/) (Completed)
 
-- **Status:** Required pending.
+- **Status:** Completed — actual D01-M11 integration, strict cited draft, deterministic Markdown and 34 pytest cases passed. Offline fixtures verified; optional explicitly selected live writer SDK configuration verified with fake constructor only. [Runnable source and instructions](../ai-d01-m12-citation-aware-report-writer/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d01-m12-citation-aware-report-writer/#step=0).
 - **Learning objective:** Write a balanced cited report from verified evidence.
 - **Prerequisites and reuse:** [D01-M07](day-01-mini-projects.md#d01-m07) — Grounded Claim Extraction; [D01-M11](day-01-mini-projects.md#d01-m11) — Reflection and Bounded Research Loop.
 - **Build brief:** Accept a question, findings and numbered registry; generate a Markdown research brief using the selected stronger model. Require numbered references after factual sentences, a sources list and a “What we don't know” section; demonstrate an evidence-grounded report and explicitly handle insufficient evidence.
 - **Example input:** Question, findings and source IDs 1–3.
 - **Expected output:** Markdown brief with inline citations, sources and unknowns section.
 - **Acceptance criteria:** All factual references use registered IDs; explicit gaps; no sources invented.
+- **Verified implementation:** Number exact registered URLs deterministically for a finalized snapshot, organize verbatim findings by original topic (including distributional risks), enforce exact per-sentence IDs and complete distinct evidence coverage, render only cited registry entries and actual unknowns. Six findings in initial/recovered cases, four in persistent partial case, no model invocation for empty evidence, forged reference rejected before rendering. Extractive organization only; no live writer call or independent truth/semantic support validation.
 
 <a name="d01-m25"></a>
 ### D01-M25 — Evaluation Dataset and Metrics Calculator
@@ -334,4 +335,4 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Expected output:** 600–1,000-word if sufficient sourced Markdown brief, sources/gaps; explicit refusal or failure when insufficient.
 - **Acceptance criteria:** End-to-end tests cover bounded research, verified/failed citations, checkpoint, streaming and comparison; don't fabricate benchmark results.
 
-**Next implementation:** [D01-M12 — Citation-Aware Report Writer](#d01-m12), then the exact dependency order above, only when requested.
+**Next implementation:** [D01-M25 — Evaluation Dataset and Metrics Calculator](#d01-m25), then the exact dependency order above, only when requested.
