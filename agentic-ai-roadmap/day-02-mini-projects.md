@@ -2,7 +2,7 @@
 
 Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 19 mini-project specifications; 3 completed, 16 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 19 mini-project specifications; 4 completed, 15 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** pypdf/LlamaIndex, local embedding and cross-encoder models, Docker/Qdrant, BM25, RAGAS, FastAPI/Streamlit; verify Docker and index readiness before live integration. Fixture mode is not proof of service startup. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -13,7 +13,7 @@ Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read 
 | 1 | [D02-M01](#d02-m01) | Document Corpus and Gold-Standard Q&A Dataset | Completed |
 | 2 | [D02-M02](#d02-m02) | Page-Aware PDF Ingestion and Cleanup | Completed |
 | 3 | [D02-M03](#d02-m03) | Token-Based Document Chunker | Completed |
-| 4 | [D02-M04](#d02-m04) | Local Text Embedding and Semantic Similarity | Required pending |
+| 4 | [D02-M04](#d02-m04) | Local Text Embedding and Semantic Similarity | Completed |
 | 5 | [D02-M19](#d02-m19) | Local Docker Service Lifecycle and Persistent Volumes | Required prerequisite pending |
 | 6 | [D02-M05](#d02-m05) | Persistent Qdrant Document Index | Required pending |
 | 7 | [D02-M06](#d02-m06) | Dense Vector Document Retriever | Required pending |
@@ -66,9 +66,9 @@ Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read 
 - **Acceptance criteria:** Verify coverage, unique stable IDs, 256/512/1024 configurations and 10–15% overlap.
 
 <a name="d02-m04"></a>
-### D02-M04 — Local Text Embedding and Semantic Similarity
+### D02-M04 — [Local Text Embedding and Semantic Similarity](../ai-d02-m04-local-text-embedding/) (Completed)
 
-- **Status:** Required pending.
+- **Status:** Completed locally — original D02-M03 library and actual chunk JSONL reused. Fixed 3-dimensional geometry scores 1.0/0.8/0.0; real pinned BGE-small v1.5 ONNX CPU inference produces 384-dimensional vectors and ranked the index paraphrase first (0.7857), ahead of backups (0.6031) and unrelated text (0.3662). Verified 18 deterministic and 4 real-model pytest cases, artifact hashes, 512-model-token limit, identity/dimension guards, provenance and 97-step replay. No vector index or retrieval-quality benchmark claimed. [Runnable project](../ai-d02-m04-local-text-embedding/project/) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d02-m04-local-text-embedding/#step=0).
 - **Learning objective:** Understand embeddings and semantic similarity in isolation.
 - **Prerequisites and reuse:** [D02-M03](day-02-mini-projects.md#d02-m03) — Token-Based Document Chunker; [D01-M22](day-01-mini-projects.md#d01-m22) — Python Typed Records and JSON Serialization.
 - **Build brief:** Encode passages and a query using a local Hugging Face embedding model (e.g., BGE-small), compare cosine similarities and rank paraphrases against unrelated texts. Show vector dimensions and scores; use fixed mock vectors offline and explain why model/version consistency matters. Explain dimensions, dot product, norm and zero-vector handling through a hand-computable fixture before using a local embedding model.

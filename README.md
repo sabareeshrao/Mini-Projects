@@ -27,6 +27,7 @@ Beginner-first backend projects with the GradStudio original black/orange code r
 | Resume Dataset and PDF/DOCX Text Extractor (D05-M01) | Python 3.12, uv, pypdf, page-aware-ingestion, python-docx, ReportLab, pytest | [Introduction + 108 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d05-m01-resume-dataset-extractor/#step=0) | [Runnable source](ai-d05-m01-resume-dataset-extractor/project/) |
 | Local Resume Contact Separation and Anonymization (D05-M02) | Python 3.12, uv, resume-extract 0.1.0, pytest | [Introduction + 84 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d05-m02-resume-anonymization/#step=0) | [Runnable source](ai-d05-m02-resume-anonymization/project/) |
 | Token-Based Document Chunker (D02-M03) | Python 3.12, uv, LlamaIndex, tiktoken, pytest | [Introduction + 79 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d02-m03-token-based-document-chunker/#step=0) | [Runnable source](ai-d02-m03-token-based-document-chunker/project/) |
+| Local Text Embedding and Semantic Similarity (D02-M04) | Python 3.12, uv, ONNX Runtime, BGE-small, NumPy, pytest | [Introduction + 97 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d02-m04-local-text-embedding/#step=0) | [Runnable source](ai-d02-m04-local-text-embedding/project/) |
 
 Start from the [project catalog](https://sabareeshrao.github.io/Mini-Projects/). The browser is a static guided replay; terminal transcripts are expected demonstrations, not executed commands. Java tests, HTTP smoke checks, and Python CLI tests are configured in the verify workflow.
 
