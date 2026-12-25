@@ -29,4 +29,8 @@ Contact contact = <span class="kw">new</span> Contact(
         max_output_tokens=150,
         store=False,
     )</span>    …
-    <span class="kw">return</span> response.output_text</pre><div class="response">Offline demo and tests require no API key.</div></div></article></section><footer>Browser replay is static and interactive. Run each included project in its own local language environment for live execution.</footer></main></body></html>
+    <span class="kw">return</span> response.output_text</pre><div class="response">Offline demo and tests require no API key.</div></div></article><article class="project"><div><div class="tag">Beginner · AI 01 · Deep Research prerequisite</div><h3>Modular Python Project and Reproducible Test Environment</h3><p>Install an importable Python package, separate configuration from logic, and run repeatable tests from a clean directory.</p><div class="stats">Introduction + 49 guided steps · Python 3.12 · uv · pytest · Offline execution</div><a class="launch" href="ai-d01-m21-modular-python-project/#step=0">Open simulator ↗</a></div><div class="preview" aria-label="Preview of the installed prompt formatter"><div class="preview-top">formatter.py · Reusable function</div><pre><span class="kw">def</span> format_record(prompt, model):
+    prompt = prompt.strip()
+    <span class="kw">if</span> not prompt:
+        raise ValueError(<span class="str">"Prompt cannot be empty."</span>)
+    <span class="active">return f"[{model}] {prompt}"</span></pre><div class="response">7 pytest tests pass from an isolated directory.</div></div></article></section><footer>Browser replay is static and interactive. Run each included project in its own local language environment for live execution.</footer></main></body></html>

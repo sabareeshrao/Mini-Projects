@@ -18,7 +18,7 @@ The stable project ID is an identifier, not a sequence number. A newly discovere
 - A **component prerequisite**: verify the prior public interface, pinned version and tests; a fixture may stand in for it only when clearly labeled and the actual integration remains unverified. Do not claim downstream implementation is complete when required real integration has never been exercised.
 - A **tool/readiness prerequisite**: check the platform, package install, runtime and optional permissions/credentials just before use, using the per-day readiness note. Do not install all cloud/model/media dependencies on day one or spend money without permission. If a required tool cannot run, keep results as mock/expected and state what needs actual verification.
 
-The second audit identified these prerequisite mini-projects; they are **required pending**, not built or claimed complete:
+The second audit identified these prerequisite mini-projects; check the linked day specification for each current implementation status:
 
 | Stable ID | Before learning |
 |---|---|

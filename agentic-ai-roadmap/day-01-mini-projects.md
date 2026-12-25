@@ -2,7 +2,7 @@
 
 Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 26 mini-project specifications; 1 completed, 25 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 26 mini-project specifications; 2 completed, 24 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** Local Python 3.12, Bash, uv/pytest, Pydantic, LangGraph and a local HTTP fixture; optional authorized model/search credentials only after offline tests. Introduce framework tools incrementally. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -11,7 +11,7 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 | Order | Stable ID | Mini-project | Status |
 |---:|---|---|---|
 | 1 | [D01-M01](#d01-m01) | Basic LLM Application | Completed |
-| 2 | [D01-M21](#d01-m21) | Modular Python Project and Reproducible Test Environment | Required prerequisite pending |
+| 2 | [D01-M21](#d01-m21) | Modular Python Project and Reproducible Test Environment | Completed |
 | 3 | [D01-M22](#d01-m22) | Python Typed Records and JSON Serialization | Required prerequisite pending |
 | 4 | [D01-M26](#d01-m26) | Model Messages, Prompt Templates and Response Controls | Required prerequisite pending |
 | 5 | [D01-M02](#d01-m02) | Structured Output Generator | Required pending |
@@ -51,12 +51,12 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Acceptance criteria:** Preserve the existing completed source/replay and six recorded tests; do not rebuild or change it.
 
 <a name="d01-m21"></a>
-### D01-M21 — Modular Python Project and Reproducible Test Environment
+### D01-M21 — [Modular Python Project and Reproducible Test Environment](../ai-d01-m21-modular-python-project/) (Completed)
 
-- **Status:** Required prerequisite pending — newly identified during the second audit.
+- **Status:** Completed — clean uv sync, installed CLI, seven pytest checks from a separate directory, and replay verified.
 - **Learning objective:** Move from a single CLI file to a reproducible, importable Python project with focused automated tests.
 - **Prerequisites and reuse:** [D01-M01](day-01-mini-projects.md#d01-m01) — Basic LLM Application.
-- **Build brief:** Create a tiny local prompt-record formatter package with src layout, entry point, pyproject.toml, isolated Python 3.12 environment, pinned dependencies using uv and a pytest fixture. Teach import resolution, environment variables versus config files, .env.example without secrets, version checks, relative paths, and pytest execution from a clean directory. Reuse the completed LLM application's command-line and mocked-test concepts instead of rebuilding its LLM request; no live API.
+- **Build brief:** Create a tiny local prompt-record formatter package with src layout, entry point, pyproject.toml, isolated Python 3.12 environment, pinned dependencies using uv and a pytest fixture. Teach import resolution, environment variables versus config files, .env.example without secrets, version checks, relative paths, and pytest execution from a clean directory. Reuse the completed LLM application's command-line and mocked-test concepts instead of rebuilding its LLM request; no live API. [Runnable source and instructions](../ai-d01-m21-modular-python-project/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d01-m21-modular-python-project/#step=0).
 - **Example input:** Two local prompt records including a blank record; .env.example with a fake model name; isolated fixture configuration.
 - **Expected output:** Importable package and CLI; formatted valid record and controlled invalid-input result; clean pytest run.
 - **Acceptance criteria:** Clean environment sync and package import work; at least one success and invalid-input pytest case; configuration missing/override tested; no keys in repo or tests.
@@ -331,4 +331,4 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Expected output:** 600–1,000-word if sufficient sourced Markdown brief, sources/gaps; explicit refusal or failure when insufficient.
 - **Acceptance criteria:** End-to-end tests cover bounded research, verified/failed citations, checkpoint, streaming and comparison; don't fabricate benchmark results.
 
-**Next implementation:** [D01-M21 — Modular Python Project and Reproducible Test Environment](#d01-m21), then the exact dependency order above, only when requested.
+**Next implementation:** [D01-M22 — Python Typed Records and JSON Serialization](#d01-m22), then the exact dependency order above, only when requested.
