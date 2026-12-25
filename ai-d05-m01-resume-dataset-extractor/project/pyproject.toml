@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "resume-extract"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pypdf==6.21.4",
+    "python-docx==1.2.0",
+    "reportlab==4.4.10",
+    "pillow==13.0.0",
+    "lxml==6.2.1",
+    "page-aware-ingestion==0.1.0",
+]
+
+[project.scripts]
+resume-extract = "resume_extract.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv.sources]
+page-aware-ingestion = { path = "../../ai-d02-m02-page-aware-pdf-ingestion/project", editable = true }
+corpus-benchmark = { path = "../../ai-d02-m01-document-corpus/project", editable = true }
+
+[dependency-groups]
+dev = ["pytest==8.3.5"]

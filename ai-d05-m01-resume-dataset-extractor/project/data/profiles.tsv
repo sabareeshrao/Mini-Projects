@@ -1,0 +1,21 @@
+id	level	title	company	start	end	skills	format	layout	bullet
+R01	Junior	Python Developer	Example Studio	2024-01	2025-06	Python;SQL	pdf	single	Built a local inventory query tool.
+R02	Mid	Data Engineer	Demo Pipeline Co	2021-03	2025-04	Python;SQL;Docker	docx	single	Maintained batch data pipelines.
+R03	Senior	Backend Engineer	Sample Systems	2018-02	2025-11	Python;REST;Docker	pdf	multipage	Built documented HTTP services.
+R04	Junior	Web Developer	Example Web	2024-07	2025-12	JavaScript;HTML	docx	single	Maintained static pages.
+R05	Mid	Analytics Engineer	Demo Metrics	2022-01	2025-09	SQL;Python;Pandas	pdf	columns	Created reproducible reports.
+R06	Senior	Platform Engineer	Sample Platform	2017-06	2025-06	Docker;Kubernetes;Python	docx	table	Automated local service deployment.
+R07	Junior	Data Analyst	Example Analytics	2024-02	2025-08	Excel;SQL	pdf	single	Checked monthly data quality.
+R08	Mid	Backend Developer	Demo APIs	2021-10	2025-10	Python;REST;SQL	docx	single	Implemented validation and endpoints.
+R09	Senior	Data Engineer	Sample Data	2016-09	2025-12	Python;SQL;Docker;Pandas	pdf	columns	Designed reliable import pipelines.
+R10	Junior	Test Engineer	Example QA	2024-06	2025-09	Python;pytest	docx	single	Wrote regression tests.
+R11	Mid	Software Engineer	Demo Software	2020-05	2025-05	Java;SQL;REST	pdf	single	Maintained REST clients.
+R12	Senior	Research Engineer	Sample Research	2017-04	2025-03	Python;Pandas;SQL	docx	table	Reproduced experiment reports.
+R13	Junior	Support Developer	Example Support	2024-09	2025-09	Bash;Python	pdf	single	Created local diagnostic scripts.
+R14	Mid	Frontend Engineer	Demo Interfaces	2021-09	2025-11	JavaScript;REST;CSS	docx	single	Built accessible web forms.
+R15	Senior	Database Engineer	Sample Storage	2015-08	2025-08	SQL;Docker;Bash	pdf	single	Maintained migration scripts.
+R16	Junior	Research Assistant	Example Lab	2024-08	2025-12	Python;Pandas	docx	single	Cleaned synthetic experiment data.
+R17	Mid	Integration Engineer	Demo Connect	2021-02	2025-10	Python;REST;Docker	pdf	columns	Connected internal services.
+R18	Senior	SRE	Sample Reliability	2016-03	2025-07	Docker;Bash;Kubernetes	docx	table	Improved service runbooks.
+R19	Junior	SQL Developer	Example Queries	2024-03	2025-08	SQL;Git	pdf	single	Reviewed query examples.
+R20	Mid	ML Engineer	Demo Models	2020-11	2025-12	Python;Pandas;Docker	docx	single	Tested local model workflows.

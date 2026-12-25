@@ -1,0 +1,16 @@
+id	title	company	start	end	skills
+R01	Python Developer	Example Studio	2024-01	2025-06	Python;SQL
+R02	Data Engineer	Demo Pipeline Co	2021-03	2025-04	Python;SQL;Docker
+R03	Backend Engineer	Sample Systems	2018-02	2025-11	Python;REST;Docker
+R04	Web Developer	Example Web	2024-07	2025-12	JavaScript;HTML
+R05	Analytics Engineer	Demo Metrics	2022-01	2025-09	SQL;Python;Pandas
+R06	Platform Engineer	Sample Platform	2017-06	2025-06	Docker;Kubernetes;Python
+R07	Data Analyst	Example Analytics	2024-02	2025-08	Excel;SQL
+R08	Backend Developer	Demo APIs	2021-10	2025-10	Python;REST;SQL
+R09	Data Engineer	Sample Data	2016-09	2025-12	Python;SQL;Docker;Pandas
+R10	Test Engineer	Example QA	2024-06	2025-09	Python;pytest
+R11	Software Engineer	Demo Software	2020-05	2025-05	Java;SQL;REST
+R12	Research Engineer	Sample Research	2017-04	2025-03	Python;Pandas;SQL
+R13	Support Developer	Example Support	2024-09	2025-09	Bash;Python
+R14	Frontend Engineer	Demo Interfaces	2021-09	2025-11	JavaScript;REST;CSS
+R15	Database Engineer	Sample Storage	2015-08	2025-08	SQL;Docker;Bash

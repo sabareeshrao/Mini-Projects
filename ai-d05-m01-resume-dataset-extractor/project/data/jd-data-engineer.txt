@@ -1,0 +1,5 @@
+SYNTHETIC JOB DESCRIPTION — Data Engineer
+Required: Python and SQL.
+Preferred: Docker and Pandas.
+Responsibilities: Maintain reliable batch data pipelines and document data quality.
+No minimum years specified. Practice fixture only; not a real vacancy.

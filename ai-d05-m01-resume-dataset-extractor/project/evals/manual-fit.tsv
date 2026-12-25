@@ -1,0 +1,11 @@
+position	id	rationale
+1	R09	Both required and both preferred skills; documented import pipelines.
+2	R02	Both required plus Docker; specifically maintained batch data pipelines.
+3	R05	Both required plus Pandas; reproducible reporting.
+4	R12	Both required plus Pandas; reproducible experiment reporting.
+5	R08	Both required; backend validation rather than batch pipelines.
+6	R01	Both required; small inventory query tool.
+7	R20	Python plus both preferred skills; SQL not evidenced.
+8	R15	SQL plus Docker; Python not evidenced.
+9	R07	SQL only among JD skills; monthly data quality.
+10	R04	Neither required skill evidenced.

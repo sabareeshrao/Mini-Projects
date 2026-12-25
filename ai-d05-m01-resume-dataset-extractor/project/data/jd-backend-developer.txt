@@ -1,0 +1,5 @@
+SYNTHETIC JOB DESCRIPTION — Backend Developer
+Required: Python and REST.
+Preferred: SQL and Docker.
+Responsibilities: Implement and document HTTP services and validate inputs.
+No minimum years specified. Practice fixture only; not a real vacancy.

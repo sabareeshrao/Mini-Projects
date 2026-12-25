@@ -17,6 +17,7 @@ Beginner-first backend projects with the GradStudio original black/orange code r
 | SQL Query Fundamentals with SQLite (D04-M01) | Python 3.12, SQLite, SQL, uv, pytest | [Introduction + 82 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d04-m01-sql-query-fundamentals/#step=0) | [Runnable source](ai-d04-m01-sql-query-fundamentals/project/) |
 | Document Corpus and Gold-Standard Q&A Dataset | Python 3.12, uv, pypdf, JSONL, pytest | [Introduction + 96 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d02-m01-document-corpus/#step=0) | [Runnable source](ai-d02-m01-document-corpus/project/) |
 | Page-Aware PDF Ingestion and Cleanup | Python 3.12, uv, pypdf, corpus-benchmark, JSONL, pytest | [Introduction + 86 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d02-m02-page-aware-pdf-ingestion/#step=0) | [Runnable source](ai-d02-m02-page-aware-pdf-ingestion/project/) |
+| Resume Dataset and PDF/DOCX Text Extractor (D05-M01) | Python 3.12, uv, pypdf, page-aware-ingestion, python-docx, ReportLab, pytest | [Introduction + 108 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d05-m01-resume-dataset-extractor/#step=0) | [Runnable source](ai-d05-m01-resume-dataset-extractor/project/) |
 
 Start from the [project catalog](https://sabareeshrao.github.io/Mini-Projects/). The browser is a static guided replay; terminal transcripts are expected demonstrations, not executed commands. Java tests, HTTP smoke checks, and Python CLI tests are configured in the verify workflow.
 

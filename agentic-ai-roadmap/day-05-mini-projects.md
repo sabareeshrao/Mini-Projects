@@ -2,7 +2,7 @@
 
 Source: [original Day 05 workbook instructions](day-05-resume-matcher.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 12 mini-project specifications; 0 completed, 12 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 12 mini-project specifications; 1 completed, 11 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** pypdf/python-docx, Pydantic, RapidFuzz, pandas and scipy where needed; synthetic/authorized documents and local redaction before optional model calls. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -10,7 +10,7 @@ Source: [original Day 05 workbook instructions](day-05-resume-matcher.md). Read 
 
 | Order | Stable ID | Mini-project | Status |
 |---:|---|---|---|
-| 1 | [D05-M01](#d05-m01) | Resume Dataset and PDF/DOCX Text Extractor | Required pending |
+| 1 | [D05-M01](#d05-m01) | [Resume Dataset and PDF/DOCX Text Extractor](../ai-d05-m01-resume-dataset-extractor/) | Completed |
 | 2 | [D05-M02](#d05-m02) | Local Resume Contact Separation and Anonymization | Required pending |
 | 3 | [D05-M03](#d05-m03) | Strict Candidate Schema and Retrying Extraction | Required pending |
 | 4 | [D05-M04](#d05-m04) | Structured Job Description Parser | Required pending |
@@ -26,9 +26,9 @@ Source: [original Day 05 workbook instructions](day-05-resume-matcher.md). Read 
 ## Private document extraction
 
 <a name="d05-m01"></a>
-### D05-M01 — Resume Dataset and PDF/DOCX Text Extractor
+### D05-M01 — [Resume Dataset and PDF/DOCX Text Extractor](../ai-d05-m01-resume-dataset-extractor/)
 
-- **Status:** Required pending.
+- **Status:** Completed — 20 fictional resumes (10 PDF, 10 DOCX), five edge cases, two synthetic JDs, 15 authored gold labels, ten manual document-fit references, 18 pytest cases and 108 replay steps. D02-M02 became available during implementation; the actual page extraction package is reused and its raw-page contract verified. [Runnable source](../ai-d05-m01-resume-dataset-extractor/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d05-m01-resume-dataset-extractor/#step=0).
 - **Learning objective:** Extract structured-ready resume text from varied local files.
 - **Prerequisites and reuse:** [D02-M02](day-02-mini-projects.md#d02-m02) — Page-Aware PDF Ingestion and Cleanup.
 - **Build brief:** Create 20–40 synthetic resumes plus explicitly permitted real inputs if provided, diverse formats and seniority, and two target JDs. Hand-label 15 profile records and manually order ten synthetic profiles for documented JD fit before tuning. Use pypdf/python-docx to extract and normalize page/paragraph text, flag scanned/unreadable docs, and test two-column, empty, corrupt and normal files; don't scrape real resumes.
