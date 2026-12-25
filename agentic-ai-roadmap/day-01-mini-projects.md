@@ -1,8 +1,8 @@
-# Day 01 — Deep Research Agent: remaining mini-project build briefs
+# Day 01 — Deep Research Agent: mini-project build briefs
 
 Source: [original Day 01 workbook instructions](day-01-deep-research.md). Completed prerequisite: [01 — Basic LLM Application](../basic-llm-application/).
 
-**Scope:** Only descriptions of the remaining mini-projects. None of the projects below is implemented yet. Build them in the order listed. The minimum is ten mini-projects per major project (including the completed prerequisite), with no upper limit: add more if a learner needs an intermediate prerequisite. Do not compress multiple unfamiliar concepts just to hit a count. Reuse learned components instead of reteaching them.
+**Scope:** Descriptions and implementation status of Day 01 mini-projects. Project 01 is complete; projects 02–23 remain pending. Build the pending projects in the order listed. The minimum is ten mini-projects per major project (including the completed prerequisite), with no upper limit: add more if a learner needs an intermediate prerequisite. Do not compress multiple unfamiliar concepts just to hit a count. Reuse learned components instead of reteaching them.
 
 For implementation, follow [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md). Each brief describes one independently runnable Python mini-project (or the final integration). Use the existing GradStudio replay format, progressive source snapshots, real tests and explicit input/output examples. Prefer deterministic offline fixtures or mocks; make authenticated model/search calls optional and explain any cost. Keep secrets out of source and test results honest. The original workbook, not this decomposition, remains the authority for Day 01's final feature requirements.
 
@@ -10,6 +10,7 @@ For implementation, follow [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE
 
 | Mini-project | Build brief |
 |---|---|
+| **01 — [Basic LLM Application](../basic-llm-application/) (Completed)** | Build a framework-free Python 3.12 command-line application that validates a text prompt, sends it to the OpenAI Responses API in optional live mode, extracts and prints response text, and handles missing settings, empty output and request errors. A clearly labeled offline demonstration works without credentials or paid calls; six automated tests cover input validation, local replies and the mocked API contract. Learn the prompt → model request → response flow before adding structured output or tools. [Runnable source and instructions](../basic-llm-application/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/basic-llm-application/#step=0). |
 | **02 — Structured Output Generator** | Turn an unstructured text prompt into validated JSON using a Pydantic model and its schema. For example, extract a programming language and its creator; demonstrate a valid result, missing/incorrect fields, and controlled validation failure or retry. Teach typed outputs before introducing agents. |
 | **03 — Web Search Tool** | Create a read-only search function accepting a query and returning normalized title, URL and snippet records. Provide a deterministic fake search provider and optional Tavily integration using environment configuration; limit results to five, handle empty results and service errors. |
 | **04 — Tool-Calling LLM Application** | Expose the search function to a model through a tool name, description and JSON argument schema. Demonstrate the distinction between a plain model response and a tool request; validate the tool name/arguments, dispatch exactly one approved call, return its result to the model with the matching call ID, and display the answer. |
