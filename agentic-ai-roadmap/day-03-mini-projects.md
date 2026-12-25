@@ -2,7 +2,7 @@
 
 Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 12 mini-project specifications; 0 fully completed, 12 required pending (2 implemented and fixture/SDK-contract verified; 10 not started). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 12 mini-project specifications; 0 fully completed, 12 required pending (3 implemented and fixture/SDK-contract verified; 9 not started). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** Ollama chat/embedding models installed locally, supported local vector store and LangGraph. Test local path with external services disabled; optional API/Tavily only with permission. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -12,7 +12,7 @@ Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). 
 |---:|---|---|---|
 | 1 | [D03-M01](#d03-m01) | Local Ollama LLM with Switchable Backend | Implemented; fixture/SDK verified; live model and upstream integration pending |
 | 2 | [D03-M02](#d03-m02) | Local Embedding and Retrieval Baseline | Implemented; fixture/SDK verified; real corpus and model pending |
-| 3 | [D03-M03](#d03-m03) | Adaptive Query Router | Required pending |
+| 3 | [D03-M03](#d03-m03) | Adaptive Query Router | Implemented; 10 labeled fixture routes and SDK verified; live classification pending |
 | 4 | [D03-M04](#d03-m04) | Batch Document Relevance Grader | Required pending |
 | 5 | [D03-M05](#d03-m05) | Query Rewriter and Corrective Retrieval | Required pending |
 | 6 | [D03-M06](#d03-m06) | Permission-Gated Web Search Fallback | Required pending |
@@ -48,9 +48,9 @@ Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). 
 - **Acceptance criteria:** Preserve metadata, no incompatible vectors; use identical corpus for comparison.
 
 <a name="d03-m03"></a>
-### D03-M03 — Adaptive Query Router
+### D03-M03 — [Adaptive Query Router](../ai-d03-m03-adaptive-query-router/)
 
-- **Status:** Required pending.
+- **Status:** Implemented with actual D01-M02 strict schema configuration, D03-M01 adapter and D03-M02 corpus records/fingerprint (32 pytest checks, ten labeled fixture routes, actual mocked SDK repair, installed CLI and replay verified). Live local model classification on all ten questions and upstream original-corpus integration remain pending; not counted as fully completed. [Runnable source](../ai-d03-m03-adaptive-query-router/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d03-m03-adaptive-query-router/#step=0).
 - **Learning objective:** Route evidence-seeking vs simple direct tasks.
 - **Prerequisites and reuse:** [D01-M02](day-01-mini-projects.md#d01-m02) — Structured Output Generator; [D03-M01](day-03-mini-projects.md#d03-m01) — Local Ollama LLM with Switchable Backend; [D03-M02](day-03-mini-projects.md#d03-m02) — Local Embedding and Retrieval Baseline.
 - **Build brief:** Create a small Pydantic `RouteQuery` schema with datasource choices `vectorstore`, `web` and `direct`. Describe the corpus in the router prompt and test ten questions covering domain questions, outside knowledge, and simple tasks needing no external facts. Retry parsing once and default safely to vectorstore if output is malformed; make route selection distinct from permission to perform web searches. The direct route is limited to simple text transformations or non-factual tasks that need no sources; factual knowledge questions must use vectorstore or permitted web. Represent the chosen route explicitly in state.

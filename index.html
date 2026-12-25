@@ -74,4 +74,8 @@ scored = index.store.similarity_search_with_score_by_vector(
 512 tokens  →   611 chunks
 1024 tokens →   373 chunks
 <span class="active">Gold anchors: 30/30 at every setting</span></pre><div class="response">20 pytest cases passed · no retrieval score claimed.</div></div></article>
-</section><footer>Browser replay is static and interactive. Run each included project in its own local language environment for live execution.</footer></main></body></html>
+<article class="project"><div><div class="tag">AI 03 · Self-Correcting RAG · D03-M03</div><h3>Adaptive Query Router</h3><p>Route corpus questions, outside factual requests and bounded literal transformations. Validate one route, retry once and separate web recommendation from permission.</p><div class="stats">Introduction + 93 guided steps · Python 3.12 · Pydantic · LangChain · Ollama · pytest</div><a class="launch" href="ai-d03-m03-adaptive-query-router/#step=0">Open simulator ↗</a></div><div class="preview" aria-label="Preview of guarded route state"><div class="preview-top">router.py · Permitted next action</div><pre><span class="kw">if</span> choice.datasource == <span class="str">"direct"</span> and task is None:
+    choice = RouteQuery(datasource=<span class="str">"vectorstore"</span>)
+    reason = <span class="str">"direct_guard"</span>
+<span class="active">action = "await_web_permission" if choice.datasource == "web"
+    and not allow_web else choice.datasource</span></pre><div class="response">32 pytest checks passed · 10 labeled fixture routes · live classification pending.</div></div></article></section><footer>Browser replay is static and interactive. Run each included project in its own local language environment for live execution.</footer></main></body></html>

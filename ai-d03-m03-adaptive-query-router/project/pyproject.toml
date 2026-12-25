@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adaptive-router"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pydantic==2.12.5",
+    "structured-output-generator==0.1.0",
+    "switchable-llm==0.1.0",
+    "local-retrieval==0.1.0",
+    "httpx[socks]==0.28.1",
+]
+
+[tool.uv.sources]
+structured-output-generator = {path = "../../ai-d01-m02-structured-output-generator/project"}
+switchable-llm = {path = "../../ai-d03-m01-local-ollama-backend/project"}
+local-retrieval = {path = "../../ai-d03-m02-local-embedding-retrieval/project"}
+
+[project.scripts]
+adaptive-route = "adaptive_router.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[dependency-groups]
+dev = ["pytest==8.3.5"]

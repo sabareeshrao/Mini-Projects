@@ -1,0 +1,10 @@
+{"id": "R01", "question": "What stores repeated query results?", "datasource": "vectorstore"}
+{"id": "R02", "question": "What maps keys to fast lookup?", "datasource": "vectorstore"}
+{"id": "R03", "question": "How do page references connect a passage to a file?", "datasource": "vectorstore"}
+{"id": "R04", "question": "What must match the embedding used at indexing time?", "datasource": "vectorstore"}
+{"id": "R05", "question": "Who wrote Pride and Prejudice?", "datasource": "web"}
+{"id": "R06", "question": "What is the current weather in Boston?", "datasource": "web"}
+{"id": "R07", "question": "What is the capital of Japan?", "datasource": "web"}
+{"id": "R08", "question": "Summarize this sentence: \"The cache stores repeated query results in memory.\"", "datasource": "direct"}
+{"id": "R09", "question": "Rewrite this sentence: \"The index is fast.\"", "datasource": "direct"}
+{"id": "R10", "question": "Uppercase this text: \"local retrieval\"", "datasource": "direct"}
