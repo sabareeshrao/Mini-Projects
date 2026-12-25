@@ -11,6 +11,10 @@ Beginner-first backend projects with the GradStudio original black/orange code r
 
 Start from the [project catalog](https://sabareeshrao.github.io/Mini-Projects/). The browser is a static guided replay; terminal transcripts are expected demonstrations, not executed commands. Java tests, HTTP smoke checks, and Python CLI tests are configured in the verify workflow.
 
+## Agentic AI learning roadmap
+
+[All 20 days and mini-project specifications](agentic-ai-roadmap/README.md) — including the completed Basic LLM Application and pending learning projects. Read the [implementation contract](agentic-ai-roadmap/IMPLEMENTATION_CONTRACT.md) for prerequisites, shared interfaces and future acceptance criteria. The roadmap is a plan, not a live catalog of implemented apps.
+
 ## Build the next project (AI contributors)
 - Read [AGENTS.md](AGENTS.md) for mandatory rules and [PROJECT_CREATION_GUIDE.md](PROJECT_CREATION_GUIDE.md) for the exact implementation and release format.
 - Hello REST API, Calculator REST API and Task Manager REST API are the canonical reference implementations: inspect their actual replay data, source code, mentor explanations and shared workbench before creating a new project.

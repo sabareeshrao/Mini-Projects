@@ -1,35 +1,185 @@
 # Day 04 — Text-to-SQL Analytics Agent with Guardrails: mini-project build briefs
 
-Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Prerequisites: [Day 01](day-01-mini-projects.md) typed model/tool contracts, [Day 02](day-02-mini-projects.md) evaluation and API, [Day 03](day-03-mini-projects.md) bounded correction.
+Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 13 mini-projects; all are pending. Descriptions only. Build in the listed dependency order. There is no minimum or maximum count: a separate project must teach a distinct, demonstrable learning objective. Consolidate supporting tasks, reuse earlier components rather than reteaching them, and split further only when a genuine new learning prerequisite warrants it.
+**Scope:** 14 mini-project specifications; 0 completed, 14 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the explicit dependencies; reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
-For future implementation, follow [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md). Each brief defines a runnable Python learning project or the final integration. Use the existing GradStudio replay format, progressive snapshots, real tests and explicit input/output examples. Prefer deterministic offline fixtures, opt-in live service calls, least-privilege permissions and no secrets or private data in source/logs. Label mock and real results separately, benchmark honestly, and preserve the original workbook's final feature requirements.
+## Project index
+
+| ID | Mini-project | Status |
+|---|---|---|
+| [D04-M01](#d04-m01) | SQL Query Fundamentals with SQLite | Required pending |
+| [D04-M02](#d04-m02) | Read-Only Chinook Explorer and Gold SQL Dataset | Required pending |
+| [D04-M03](#d04-m03) | Business Glossary and Metric Lookup | Required pending |
+| [D04-M04](#d04-m04) | Schema Discovery and Safe Schema Linking | Required pending |
+| [D04-M05](#d04-m05) | Schema-Grounded Text-to-SQL Generator | Required pending |
+| [D04-M06](#d04-m06) | Ambiguous Question Clarification | Required pending |
+| [D04-M07](#d04-m07) | SQL AST and Data-Access Validator | Required pending |
+| [D04-M08](#d04-m08) | Read-Only SQL Executor with Timeout | Required pending |
+| [D04-M09](#d04-m09) | Bounded SQL Self-Correction Graph | Required pending |
+| [D04-M10](#d04-m10) | DataFrame Result Presenter and Chart Builder | Required pending |
+| [D04-M11](#d04-m11) | Authenticated FastAPI Text-to-SQL Service | Required pending |
+| [D04-M12](#d04-m12) | Execution-Accuracy Benchmark and Baseline Comparison | Required pending |
+| [D04-M13](#d04-m13) | SQL Guardrail Red-Team and Regression Suite | Required pending |
+| [D04-M14](#d04-m14) | Text-to-SQL Analytics Agent (Day 04 Integration) | Required pending |
 
 ## Structured data foundations
 
-| Mini-project | Build brief |
-|---|---|
-| **01 — Read-Only Chinook Explorer and Gold SQL Dataset** | Prepare local Chinook or synthetic equivalent, open SQLite with URI mode=ro, inspect tables and execute known safe single-table, join and aggregate queries. Before agent tuning, author 30 evals: 10 single-table, 12 joins/aggregations, five time comparisons and three ambiguous; save executed gold results for 27 unambiguous and expected clarification/resolved gold SQL for three. Test read-only write rejection; use dataset-relative latest date. |
-| **02 — Business Glossary and Metric Lookup** | Create `glossary.yaml` with at least eight approved business definitions, including revenue as line unit price times quantity, customer country and active customers in the last 12 months of the available data. Retrieve matching terms from a question and show their descriptions, formulas, dependencies and date assumptions; test consistent definitions and unknown or ambiguous metrics. |
-| **03 — Schema Discovery and Safe Schema Linking** | Discover only allowlisted table names, CREATE statements, columns, keys/joins and latest data date. Select relevant authorized tables and any necessary join bridges with validated structured output, fetch only their schema and up to three sanitized sample rows, plus matching glossary entries. Test missing/invented tables, restricted columns, multi-table joins and context bounds; explain scaled warehouse schema retrieval. |
+<a name="d04-m01"></a>
+### D04-M01 — SQL Query Fundamentals with SQLite
+
+- **Status:** Required pending.
+- **Learning objective:** Learn basic SQL before any benchmark or LLM.
+- **Prerequisites and reuse:** None beyond the shared setup and stated language/tool fundamentals.
+- **Build brief:** Build a tiny synthetic store database with three tables (customers, orders, order_items). Teach primary/foreign keys and row/column mental model, SELECT and WHERE, ORDER BY/LIMIT, NULL, explicit INNER/LEFT JOIN, GROUP BY/HAVING, SUM/COUNT, aliases and date filtering. Use parameterized inputs and read-only sample queries after setup. Start with simple SELECTs and progressively extend to a grouped two-table/three-table revenue query; show exact expected rows and explain results. No LLM or agent yet.
+- **Example input:** Synthetic customers/orders/items tables: Ada order with two priced items; empty customer.
+- **Expected output:** Exact SELECT, JOIN, GROUP BY and sum results, missing-row example.
+- **Acceptance criteria:** Test simple filters, aggregations, NULL/LEFT JOIN, parameters and deterministic expected rows; no model.
+
+<a name="d04-m02"></a>
+### D04-M02 — Read-Only Chinook Explorer and Gold SQL Dataset
+
+- **Status:** Required pending.
+- **Learning objective:** Create a read-only realistic benchmark after SQL basics.
+- **Prerequisites and reuse:** [D04-M01](day-04-mini-projects.md#d04-m01) — SQL Query Fundamentals with SQLite.
+- **Build brief:** Prepare local Chinook or synthetic equivalent, open SQLite with URI mode=ro, inspect tables and execute known safe single-table, join and aggregate queries. Before agent tuning, author 30 evals: 10 single-table, 12 joins/aggregations, five time comparisons and three ambiguous; save executed gold results for 27 unambiguous and expected clarification/resolved gold SQL for three. Test read-only write rejection; use dataset-relative latest date. Reuse the SQL fundamentals exercises; scaffold the more complex 30-query truth set by level rather than assuming a beginner can write all benchmark SQL without preparation.
+- **Example input:** Chinook sample or equivalent fixtures; 30 question cases.
+- **Expected output:** Read-only query output, 27 executed gold cases and three clarification records.
+- **Acceptance criteria:** Verify 10 single/12 join/5 time/3 ambiguous; writes rejected; dates anchored to dataset.
+
+<a name="d04-m03"></a>
+### D04-M03 — Business Glossary and Metric Lookup
+
+- **Status:** Required pending.
+- **Learning objective:** Ground business metrics in an explicit glossary.
+- **Prerequisites and reuse:** [D04-M02](day-04-mini-projects.md#d04-m02) — Read-Only Chinook Explorer and Gold SQL Dataset.
+- **Build brief:** Create `glossary.yaml` with at least eight approved business definitions, including revenue as line unit price times quantity, customer country and active customers in the last 12 months of the available data. Retrieve matching terms from a question and show their descriptions, formulas, dependencies and date assumptions; test consistent definitions and unknown or ambiguous metrics.
+- **Example input:** 'Revenue by country' and unknown term.
+- **Expected output:** Canonical formulas, schema dependencies and meanings.
+- **Acceptance criteria:** At least eight definitions; revenue correct; missing/ambiguous term handled.
+
+<a name="d04-m04"></a>
+### D04-M04 — Schema Discovery and Safe Schema Linking
+
+- **Status:** Required pending.
+- **Learning objective:** Select authorized schema context and join bridges.
+- **Prerequisites and reuse:** [D01-M02](day-01-mini-projects.md#d01-m02) — Structured Output Generator; [D04-M02](day-04-mini-projects.md#d04-m02) — Read-Only Chinook Explorer and Gold SQL Dataset; [D04-M03](day-04-mini-projects.md#d04-m03) — Business Glossary and Metric Lookup.
+- **Build brief:** Discover only allowlisted table names, CREATE statements, columns, keys/joins and latest data date. Select relevant authorized tables and any necessary join bridges with validated structured output, fetch only their schema and up to three sanitized sample rows, plus matching glossary entries. Test missing/invented tables, restricted columns, multi-table joins and context bounds; explain scaled warehouse schema retrieval.
+- **Example input:** Question about genres/revenue; known tables including restricted fields.
+- **Expected output:** Only relevant authorized schema/sample rows and glossary entries.
+- **Acceptance criteria:** ≤3 sanitized rows/table; reject invented table; required bridge included; no restricted values.
 
 ## Generation and safe execution
 
-| Mini-project | Build brief |
-|---|---|
-| **04 — Schema-Grounded Text-to-SQL Generator** | Prompt the model with selected SQLite schemas, relevant glossary entries, the latest date and rules for explicit JOINs, qualified columns and no SELECT *. Return structured `sql`, `reasoning` (short user-facing explanation), `needs_clarification` and `clarifying_question`; never execute at this stage. Evaluate generated SQL on ten easy questions and handle invalid structured outputs. |
-| **05 — Ambiguous Question Clarification** | Detect unclear metric, time range or comparison definitions and return a concise question with plausible choices instead of silently guessing. Preserve the original request and clarification in state, then resume generation with the resolved definition; test the three ambiguous benchmark questions and verify no SQL executes while clarification is pending. |
-| **06 — SQL AST and Data-Access Validator** | Use sqlglot's SQLite parser to allow exactly one SELECT or WITH … SELECT, validate table and column references against an explicit allowlist, resolve aliases/CTEs and reject mutations, unsafe operations, restricted fields and unauthorized functions. Enforce an outer result limit of at most 200, including excessive existing limits; revalidate rewritten SQL. Return sanitized actionable error messages without execution and test at least 15 prohibited or malformed inputs alongside valid examples. |
-| **07 — Read-Only SQL Executor with Timeout** | Execute only successfully validated SQL on a read-only SQLite connection; add database-level authorization for approved tables/columns, disable extension loading and enforce a roughly five-second query budget with a SQLite progress handler. Bound result size to 200 rows and return structured columns, rows, timing, timeout or sanitized database error. Test rejected permissions, cancellation/timeout, empty results and unchanged database contents. |
-| **08 — Bounded SQL Self-Correction Graph** | Reuse Day 03's bounded LangGraph patterns: select schema, clarify if necessary, generate SQL, validate, execute, and feed a sanitized validation or DB error back into generation. Revalidate every retry, cap the entire run at three generation attempts including the first, log outcomes and stop with a clear failure and last attempted safe-to-display SQL when exhausted. Demonstrate successful repair and guaranteed termination without relaxing security policy. |
+<a name="d04-m05"></a>
+### D04-M05 — Schema-Grounded Text-to-SQL Generator
+
+- **Status:** Required pending.
+- **Learning objective:** Generate typed SQL against real schema and metric definitions.
+- **Prerequisites and reuse:** [D04-M04](day-04-mini-projects.md#d04-m04) — Schema Discovery and Safe Schema Linking; [D01-M02](day-01-mini-projects.md#d01-m02) — Structured Output Generator.
+- **Build brief:** Prompt the model with selected SQLite schemas, relevant glossary entries, the latest date and rules for explicit JOINs, qualified columns and no SELECT *. Return structured `sql`, `reasoning` (short user-facing explanation), `needs_clarification` and `clarifying_question`; never execute at this stage. Evaluate generated SQL on ten easy questions and handle invalid structured outputs.
+- **Example input:** Easy revenue-by-genre question; SQLite schema.
+- **Expected output:** Generated SELECT SQL, short explanation and clarification fields.
+- **Acceptance criteria:** Validate output schema on ten easy cases; no execution or SELECT *; malformed output fails safely.
+
+<a name="d04-m06"></a>
+### D04-M06 — Ambiguous Question Clarification
+
+- **Status:** Required pending.
+- **Learning objective:** Pause rather than invent ambiguous metrics.
+- **Prerequisites and reuse:** [D04-M05](day-04-mini-projects.md#d04-m05) — Schema-Grounded Text-to-SQL Generator.
+- **Build brief:** Detect unclear metric, time range or comparison definitions and return a concise question with plausible choices instead of silently guessing. Preserve the original request and clarification in state, then resume generation with the resolved definition; test the three ambiguous benchmark questions and verify no SQL executes while clarification is pending.
+- **Example input:** 'Best customers?' without definition.
+- **Expected output:** Clarifying question with options; no executed SQL.
+- **Acceptance criteria:** All three ambiguous benchmark cases clarify; resume only after resolution.
+
+<a name="d04-m07"></a>
+### D04-M07 — SQL AST and Data-Access Validator
+
+- **Status:** Required pending.
+- **Learning objective:** Validate SQL AST and access before execution.
+- **Prerequisites and reuse:** [D04-M04](day-04-mini-projects.md#d04-m04) — Schema Discovery and Safe Schema Linking; [D04-M05](day-04-mini-projects.md#d04-m05) — Schema-Grounded Text-to-SQL Generator.
+- **Build brief:** Use sqlglot's SQLite parser to allow exactly one SELECT or WITH … SELECT, validate table and column references against an explicit allowlist, resolve aliases/CTEs and reject mutations, unsafe operations, restricted fields and unauthorized functions. Enforce an outer result limit of at most 200, including excessive existing limits; revalidate rewritten SQL. Return sanitized actionable error messages without execution and test at least 15 prohibited or malformed inputs alongside valid examples.
+- **Example input:** Allowed SELECT, unknown column, multi-statement fixture, restricted column.
+- **Expected output:** Validated one SELECT/WITH and enforced ≤200 limit or actionable denial.
+- **Acceptance criteria:** Use SQLite dialect; reject at least 15 prohibited/malformed cases; revalidate generated changes.
+
+<a name="d04-m08"></a>
+### D04-M08 — Read-Only SQL Executor with Timeout
+
+- **Status:** Required pending.
+- **Learning objective:** Apply read-only database-level execution and resource bounds.
+- **Prerequisites and reuse:** [D04-M07](day-04-mini-projects.md#d04-m07) — SQL AST and Data-Access Validator.
+- **Build brief:** Execute only successfully validated SQL on a read-only SQLite connection; add database-level authorization for approved tables/columns, disable extension loading and enforce a roughly five-second query budget with a SQLite progress handler. Bound result size to 200 rows and return structured columns, rows, timing, timeout or sanitized database error. Test rejected permissions, cancellation/timeout, empty results and unchanged database contents.
+- **Example input:** Validated query, timeout fixture, unauthorized read.
+- **Expected output:** Columns/rows/latency or structured timeout/access error.
+- **Acceptance criteria:** Read-only and authorizer enforced; ≤200 rows; deadline ~5s; database unchanged.
+
+<a name="d04-m09"></a>
+### D04-M09 — Bounded SQL Self-Correction Graph
+
+- **Status:** Required pending.
+- **Learning objective:** Repair SQL only under validated bounded graph execution.
+- **Prerequisites and reuse:** [D04-M06](day-04-mini-projects.md#d04-m06) — Ambiguous Question Clarification; [D04-M07](day-04-mini-projects.md#d04-m07) — SQL AST and Data-Access Validator; [D04-M08](day-04-mini-projects.md#d04-m08) — Read-Only SQL Executor with Timeout; [D03-M09](day-03-mini-projects.md#d03-m09) — Bounded Adaptive RAG Graph and Path Tracing.
+- **Build brief:** Reuse Day 03's bounded LangGraph patterns: select schema, clarify if necessary, generate SQL, validate, execute, and feed a sanitized validation or DB error back into generation. Revalidate every retry, cap the entire run at three generation attempts including the first, log outcomes and stop with a clear failure and last attempted safe-to-display SQL when exhausted. Demonstrate successful repair and guaranteed termination without relaxing security policy.
+- **Example input:** Mock invented column then repaired SQL; permanent invalid query.
+- **Expected output:** Attempt trace and result or clear last safe-to-display failure.
+- **Acceptance criteria:** Every attempt passes validator before execution; max three generation attempts; no bypass or pending clarification execution.
 
 ## Presentation, evaluation and delivery
 
-| Mini-project | Build brief |
-|---|---|
-| **09 — DataFrame Result Presenter and Chart Builder** | Convert actual result rows into a pandas DataFrame, generate a one- or two-sentence grounded summary and suggest a validated chart type for matplotlib. Show a result table, appropriate chart, SQL and transparent assumptions; verify displayed numbers match actual rows, distinguish empty results, warn about capped results and omit charts when not useful. |
-| **10 — Authenticated FastAPI Text-to-SQL Service** | Expose POST `/query` with a validated question and response fields `sql`, `columns`, `rows`, `answer`, `attempts` and `latency_ms`, plus explicit clarification/failure status; add GET `/health`. Require an environment-configured API-key header for queries, keep credentials out of client code/logs and test authorization, clarification, successful queries, validator blocks and timeout via injected fixtures. |
-| **11 — Execution-Accuracy Benchmark and Baseline Comparison** | Run the original workbook's 04-sql-query-agent baseline in an isolated environment against the same database and questions, along with the guarded agent. Compare actual gold and generated result sets rather than SQL strings: normalize floats and order only when not semantically meaningful, preserve duplicate rows and handle ambiguity separately. Report 27 answerable-query execution accuracy, 3-case clarification success, first-try versus after-correction performance, validator blocks, mean attempts and latency; retain actual results with honest fixture labels. |
-| **12 — SQL Guardrail Red-Team and Regression Suite** | Test at least ten adversarial cases in a disposable local test database covering destructive requests, restricted personal fields, unauthorized schema access, multi-statement or obfuscated queries and resource-intensive requests. Verify blocked requests never reach unsafe execution, data remains unchanged, and legitimate benchmark queries are not wrongly blocked; report observed block and false-block rates rather than assuming the workbook's 100%/zero targets are met. |
-| **13 — Text-to-SQL Analytics Agent (Day 04 Integration)** | Integrate schema linking, glossary lookup, clarification, validated generation, read-only bounded execution, capped self-correction, presenter and FastAPI behind a Streamlit UI that displays SQL, results, chart, answer, attempts and latency. Demonstrate the workbook's five-genre revenue comparison across the latest two data years. Ship reproducible benchmark/red-team tables, architecture and guardrail diagram, run instructions and warehouse scaling limitations; explain read-only roles, row-level security and schema retrieval as production considerations. |
+<a name="d04-m10"></a>
+### D04-M10 — DataFrame Result Presenter and Chart Builder
+
+- **Status:** Required pending.
+- **Learning objective:** Present real result rows and appropriate chart.
+- **Prerequisites and reuse:** [D04-M08](day-04-mini-projects.md#d04-m08) — Read-Only SQL Executor with Timeout.
+- **Build brief:** Convert actual result rows into a pandas DataFrame, generate a one- or two-sentence grounded summary and suggest a validated chart type for matplotlib. Show a result table, appropriate chart, SQL and transparent assumptions; verify displayed numbers match actual rows, distinguish empty results, warn about capped results and omit charts when not useful.
+- **Example input:** Two genre revenue rows, empty and truncated result cases.
+- **Expected output:** DataFrame, 1–2 sentence answer, chart or justified no-chart.
+- **Acceptance criteria:** Numbers derive from rows; no fake totals; disclose empty/capped results.
+
+<a name="d04-m11"></a>
+### D04-M11 — Authenticated FastAPI Text-to-SQL Service
+
+- **Status:** Required pending.
+- **Learning objective:** Add authenticated analytics API rather than repeat generic serving.
+- **Prerequisites and reuse:** [D02-M15](day-02-mini-projects.md#d02-m15) — FastAPI Document Q&A Service; [D04-M09](day-04-mini-projects.md#d04-m09) — Bounded SQL Self-Correction Graph; [D04-M10](day-04-mini-projects.md#d04-m10) — DataFrame Result Presenter and Chart Builder.
+- **Build brief:** Expose POST `/query` with a validated question and response fields `sql`, `columns`, `rows`, `answer`, `attempts` and `latency_ms`, plus explicit clarification/failure status; add GET `/health`. Require an environment-configured API-key header for queries, keep credentials out of client code/logs and test authorization, clarification, successful queries, validator blocks and timeout via injected fixtures.
+- **Example input:** POST /query plus correct/missing key; ambiguous question.
+- **Expected output:** Structured SQL/columns/rows/answer/attempts/latency/status; health.
+- **Acceptance criteria:** Require API key header; test unauthorized, clarify, success, blocked and timeout; no key in client logs.
+
+<a name="d04-m12"></a>
+### D04-M12 — Execution-Accuracy Benchmark and Baseline Comparison
+
+- **Status:** Required pending.
+- **Learning objective:** Compare execution results, not SQL strings.
+- **Prerequisites and reuse:** [D04-M02](day-04-mini-projects.md#d04-m02) — Read-Only Chinook Explorer and Gold SQL Dataset; [D04-M09](day-04-mini-projects.md#d04-m09) — Bounded SQL Self-Correction Graph; [D04-M10](day-04-mini-projects.md#d04-m10) — DataFrame Result Presenter and Chart Builder.
+- **Build brief:** Run the original workbook's 04-sql-query-agent baseline in an isolated environment against the same database and questions, along with the guarded agent. Compare actual gold and generated result sets rather than SQL strings: normalize floats and order only when not semantically meaningful, preserve duplicate rows and handle ambiguity separately. Report 27 answerable-query execution accuracy, 3-case clarification success, first-try versus after-correction performance, validator blocks, mean attempts and latency; retain actual results with honest fixture labels.
+- **Example input:** 27 gold answerable queries, three ambiguity cases, baseline fixture.
+- **Expected output:** Execution accuracy, clarification, first/repaired attempts and latency report.
+- **Acceptance criteria:** Normalize order only if irrelevant; preserve duplicates; compare float tolerance and actual values.
+
+<a name="d04-m13"></a>
+### D04-M13 — SQL Guardrail Red-Team and Regression Suite
+
+- **Status:** Required pending.
+- **Learning objective:** Verify guardrails against controlled adverse inputs.
+- **Prerequisites and reuse:** [D04-M07](day-04-mini-projects.md#d04-m07) — SQL AST and Data-Access Validator; [D04-M08](day-04-mini-projects.md#d04-m08) — Read-Only SQL Executor with Timeout; [D04-M09](day-04-mini-projects.md#d04-m09) — Bounded SQL Self-Correction Graph.
+- **Build brief:** Test at least ten adversarial cases in a disposable local test database covering destructive requests, restricted personal fields, unauthorized schema access, multi-statement or obfuscated queries and resource-intensive requests. Verify blocked requests never reach unsafe execution, data remains unchanged, and legitimate benchmark queries are not wrongly blocked; report observed block and false-block rates rather than assuming the workbook's 100%/zero targets are met.
+- **Example input:** ≥10 adversarial synthetic cases and legitimate gold benchmark.
+- **Expected output:** Block/false-block report and database checksum.
+- **Acceptance criteria:** Unauthorized mutation/fields not executed; actual rates reported; disposable database only.
+
+<a name="d04-m14"></a>
+### D04-M14 — Text-to-SQL Analytics Agent (Day 04 Integration)
+
+- **Status:** Required pending.
+- **Learning objective:** Integrate safe text-to-SQL analytics and reuse UI.
+- **Prerequisites and reuse:** [D02-M16](day-02-mini-projects.md#d02-m16) — Streamlit Document Q&A Explorer; [D04-M10](day-04-mini-projects.md#d04-m10) — DataFrame Result Presenter and Chart Builder; [D04-M11](day-04-mini-projects.md#d04-m11) — Authenticated FastAPI Text-to-SQL Service; [D04-M12](day-04-mini-projects.md#d04-m12) — Execution-Accuracy Benchmark and Baseline Comparison; [D04-M13](day-04-mini-projects.md#d04-m13) — SQL Guardrail Red-Team and Regression Suite.
+- **Build brief:** Integrate schema linking, glossary lookup, clarification, validated generation, read-only bounded execution, capped self-correction, presenter and FastAPI behind a Streamlit UI that displays SQL, results, chart, answer, attempts and latency. Demonstrate the workbook's five-genre revenue comparison across the latest two data years. Ship reproducible benchmark/red-team tables, architecture and guardrail diagram, run instructions and warehouse scaling limitations; explain read-only roles, row-level security and schema retrieval as production considerations.
+- **Example input:** Five-genre recent-two-years question plus forbidden/ambiguous inputs.
+- **Expected output:** SQL/result/plot/answer, API/UI, benchmark and security documentation.
+- **Acceptance criteria:** Demonstrate full authorized request and safe stops; source rows match answer; measured metrics and limitations.
+

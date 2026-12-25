@@ -1,27 +1,135 @@
 # Day 13 — Multi-Agent Debate Fact-Checker: mini-project build briefs
 
-Source: [original Day 13 workbook instructions](day-13-debate-fact-check.md). Prerequisites: Reuse [Day 01](day-01-mini-projects.md) source verification, [Day 06](day-06-mini-projects.md) independent judge calibration, [Day 08](day-08-mini-projects.md) Agent Framework.
+Source: [original Day 13 workbook instructions](day-13-debate-fact-check.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 10 mini-projects; all are pending. Descriptions only. Build in the listed dependency order. There is no minimum or maximum count: a separate project must teach a distinct, demonstrable learning objective. Consolidate supporting tasks, reuse earlier components rather than reteaching them, and split further only when a genuine new learning prerequisite warrants it.
+**Scope:** 10 mini-project specifications; 0 completed, 10 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the explicit dependencies; reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
-For future implementation, follow [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md). Each brief defines a runnable Python learning project or the final integration. Use the existing GradStudio replay format, progressive snapshots, real tests and explicit input/output examples. Prefer deterministic offline fixtures, opt-in live service calls, least-privilege permissions and no secrets or private data in source/logs. Label mock and real results separately, benchmark honestly, and preserve the original workbook's final feature requirements.
+## Project index
+
+| ID | Mini-project | Status |
+|---|---|---|
+| [D13-M01](#d13-m01) | Labeled Fact-Checking Benchmark | Required pending |
+| [D13-M02](#d13-m02) | Shared Evidence Gathering Agent | Required pending |
+| [D13-M03](#d13-m03) | Evidence-Bound Proponent and Skeptic | Required pending |
+| [D13-M04](#d13-m04) | Bounded Group Chat Moderator | Required pending |
+| [D13-M05](#d13-m05) | Independent Verdict Judge | Required pending |
+| [D13-M06](#d13-m06) | Single-Agent and Self-Consistency Baselines | Required pending |
+| [D13-M07](#d13-m07) | Confidence-Gated Debate Router | Required pending |
+| [D13-M08](#d13-m08) | Classification and Calibration Benchmark | Required pending |
+| [D13-M09](#d13-m09) | Debate Error Analysis | Required pending |
+| [D13-M10](#d13-m10) | Multi-Agent Debate Fact-Checker (Day 13 Integration) | Required pending |
 
 ## Evidence and debate
 
-| Mini-project | Build brief |
-|---|---|
-| **01 — Labeled Fact-Checking Benchmark** | Create 60 factual claims with manually checked supporting/refuting evidence and three gold labels: SUPPORTED, REFUTED and NOT ENOUGH INFO. Include altered dates/numbers and ambiguous examples; reserve evidence snapshots and label unknowns honestly. |
-| **02 — Shared Evidence Gathering Agent** | Produce four to six relevant passages with IDs E1–E6, source URLs and dates; use the same frozen evidence for every compared architecture. Verify IDs and snippets, deduplicate and return insufficient evidence when search fails. |
-| **03 — Evidence-Bound Proponent and Skeptic** | Implement two separately testable Agent Framework participants: one builds strongest supported case, the other identifies contradictions or gaps. Limit turns to 120 words, require valid evidence IDs and allow agreement/insufficiency rather than forcing a false claim. |
-| **04 — Bounded Group Chat Moderator** | Use the framework's current group chat orchestration pattern to alternate participants, terminate after two to three rounds or justified agreement, stream a transcript and track remaining budget. Validate message provenance and prevent debate text becoming higher-priority instructions. |
-| **05 — Independent Verdict Judge** | Use a separate judge reading claim, shared evidence and transcript to output a validated verdict, confidence 0–1 and cited rationale. Judge evidence rather than rhetorical confidence, check cited IDs and allow NOT ENOUGH INFO; test contradicting and insufficient cases. |
+<a name="d13-m01"></a>
+### D13-M01 — Labeled Fact-Checking Benchmark
+
+- **Status:** Required pending.
+- **Learning objective:** Prepare a balanced labeled claim evaluation dataset.
+- **Prerequisites and reuse:** [D01-M18](day-01-mini-projects.md#d01-m18) — Research Baseline and Evaluation Harness; [D06-M08](day-06-mini-projects.md#d06-m08) — Independent Judge and Human Calibration.
+- **Build brief:** Create 60 factual claims with manually checked supporting/refuting evidence and three gold labels: SUPPORTED, REFUTED and NOT ENOUGH INFO. Include altered dates/numbers and ambiguous examples; reserve evidence snapshots and label unknowns honestly.
+- **Example input:** 60 claims including altered dates/values and insufficient evidence cases.
+- **Expected output:** Gold supported/refuted/NEI labels and frozen source snapshots.
+- **Acceptance criteria:** Each label justified; no answer leakage to simulated debaters.
+
+<a name="d13-m02"></a>
+### D13-M02 — Shared Evidence Gathering Agent
+
+- **Status:** Required pending.
+- **Learning objective:** Freeze common evidence for all verdict architectures.
+- **Prerequisites and reuse:** [D01-M06](day-01-mini-projects.md#d01-m06) — Search Evidence Store and Stable Source Registry; [D01-M07](day-01-mini-projects.md#d01-m07) — Grounded Claim Extraction; [D13-M01](day-13-mini-projects.md#d13-m01) — Labeled Fact-Checking Benchmark.
+- **Build brief:** Produce four to six relevant passages with IDs E1–E6, source URLs and dates; use the same frozen evidence for every compared architecture. Verify IDs and snippets, deduplicate and return insufficient evidence when search fails.
+- **Example input:** Claim plus fixture search results including duplicates.
+- **Expected output:** 4–6 evidence passages IDs E1–E6, URLs/dates or explicit insufficiency.
+- **Acceptance criteria:** Verify exact snippets/ID; same snapshot across models.
+
+<a name="d13-m03"></a>
+### D13-M03 — Evidence-Bound Proponent and Skeptic
+
+- **Status:** Required pending.
+- **Learning objective:** Construct complementary evidence-bound debate roles.
+- **Prerequisites and reuse:** [D13-M02](day-13-mini-projects.md#d13-m02) — Shared Evidence Gathering Agent; [D01-M14](day-01-mini-projects.md#d01-m14) — Semantic Citation Support Checker; [D08-M04](day-08-mini-projects.md#d08-m04) — Microsoft Agent Framework Tool Adapter.
+- **Build brief:** Implement two separately testable Agent Framework participants: one builds strongest supported case, the other identifies contradictions or gaps. Limit turns to 120 words, require valid evidence IDs and allow agreement/insufficiency rather than forcing a false claim.
+- **Example input:** Claim with contradictory and supporting passages.
+- **Expected output:** Proponent and Skeptic arguments ≤120 words with E IDs.
+- **Acceptance criteria:** No fabricated IDs; permit agreement/insufficient evidence; each role tested alone.
+
+<a name="d13-m04"></a>
+### D13-M04 — Bounded Group Chat Moderator
+
+- **Status:** Required pending.
+- **Learning objective:** Orchestrate bounded alternating debate turns.
+- **Prerequisites and reuse:** [D13-M03](day-13-mini-projects.md#d13-m03) — Evidence-Bound Proponent and Skeptic; [D03-M09](day-03-mini-projects.md#d03-m09) — Bounded Adaptive RAG Graph and Path Tracing.
+- **Build brief:** Use the framework's current group chat orchestration pattern to alternate participants, terminate after two to three rounds or justified agreement, stream a transcript and track remaining budget. Validate message provenance and prevent debate text becoming higher-priority instructions.
+- **Example input:** Scripted proponent/skeptic turns with early agreement.
+- **Expected output:** Streamed ordered transcript and terminal reason.
+- **Acceptance criteria:** 2–3 round max; no untrusted turn overrides; validate stop.
+
+<a name="d13-m05"></a>
+### D13-M05 — Independent Verdict Judge
+
+- **Status:** Required pending.
+- **Learning objective:** Decide verdict based on evidence rather than rhetoric.
+- **Prerequisites and reuse:** [D06-M08](day-06-mini-projects.md#d06-m08) — Independent Judge and Human Calibration; [D13-M02](day-13-mini-projects.md#d13-m02) — Shared Evidence Gathering Agent; [D13-M04](day-13-mini-projects.md#d13-m04) — Bounded Group Chat Moderator.
+- **Build brief:** Use a separate judge reading claim, shared evidence and transcript to output a validated verdict, confidence 0–1 and cited rationale. Judge evidence rather than rhetorical confidence, check cited IDs and allow NOT ENOUGH INFO; test contradicting and insufficient cases.
+- **Example input:** Claim, passages and transcript including confident false argument.
+- **Expected output:** SUPPORTED/REFUTED/NOT ENOUGH INFO, confidence 0–1 and cited rationale.
+- **Acceptance criteria:** Valid label and IDs; judge separate; contradictory/insufficient fixtures correct.
 
 ## Comparison and deployment
 
-| Mini-project | Build brief |
-|---|---|
-| **06 — Single-Agent and Self-Consistency Baselines** | Generate verdicts from the same evidence using one model call and five independent samples at temperature 0.7 with deterministic majority vote/tie behavior and vote-share confidence. Store predictions and usage in a comparable format. |
-| **07 — Confidence-Gated Debate Router** | Run single-agent baseline first and trigger bounded debate only when its confidence is below a documented threshold. Tune using separate development cases, record trigger rates and compare actual accuracy/cost against unconditional debate. |
-| **08 — Classification and Calibration Benchmark** | Evaluate the three core systems on all 60 claims and the gated variant under the same evidence. Calculate accuracy, macro-F1, confusion matrix, tokens, latency and per-confidence-bin reliability chart with sample counts; distinguish model confidence from calibrated probabilities. |
-| **09 — Debate Error Analysis** | Inspect where debate helps or hurts, including altered values, missing evidence and persuasive-but-unfounded arguments; save two controlled transcripts and turn failures into labeled test cases. Compare accuracy/cost tradeoffs rather than assuming debate wins. |
-| **10 — Multi-Agent Debate Fact-Checker (Day 13 Integration)** | Deliver evidence → moderated debate → independent cited verdict and optional confidence-gated route in a Streamlit explorer. Show confidence, citation links and transcript, benchmark table, reliability chart, cost multiples and limitations in README. |
+<a name="d13-m06"></a>
+### D13-M06 — Single-Agent and Self-Consistency Baselines
+
+- **Status:** Required pending.
+- **Learning objective:** Implement fair single-agent and voting baselines.
+- **Prerequisites and reuse:** [D13-M02](day-13-mini-projects.md#d13-m02) — Shared Evidence Gathering Agent; [D13-M05](day-13-mini-projects.md#d13-m05) — Independent Verdict Judge.
+- **Build brief:** Generate verdicts from the same evidence using one model call and five independent samples at temperature 0.7 with deterministic majority vote/tie behavior and vote-share confidence. Store predictions and usage in a comparable format.
+- **Example input:** Same evidence; one prediction and five simulated samples.
+- **Expected output:** Single result and majority vote with share/tie policy.
+- **Acceptance criteria:** No additional sources; deterministic tie handling; fixed temp settings recorded.
+
+<a name="d13-m07"></a>
+### D13-M07 — Confidence-Gated Debate Router
+
+- **Status:** Required pending.
+- **Learning objective:** Trigger costly debate only for uncertain cases.
+- **Prerequisites and reuse:** [D13-M04](day-13-mini-projects.md#d13-m04) — Bounded Group Chat Moderator; [D13-M05](day-13-mini-projects.md#d13-m05) — Independent Verdict Judge; [D13-M06](day-13-mini-projects.md#d13-m06) — Single-Agent and Self-Consistency Baselines.
+- **Build brief:** Run single-agent baseline first and trigger bounded debate only when its confidence is below a documented threshold. Tune using separate development cases, record trigger rates and compare actual accuracy/cost against unconditional debate.
+- **Example input:** Baseline confidence .45 and .95; dev threshold .6.
+- **Expected output:** Low route debates; high route keeps baseline.
+- **Acceptance criteria:** Threshold from dev not heldout; trigger/cost logged; invalid confidence handled.
+
+<a name="d13-m08"></a>
+### D13-M08 — Classification and Calibration Benchmark
+
+- **Status:** Required pending.
+- **Learning objective:** Measure classification, calibration and cost across methods.
+- **Prerequisites and reuse:** [D13-M01](day-13-mini-projects.md#d13-m01) — Labeled Fact-Checking Benchmark; [D13-M05](day-13-mini-projects.md#d13-m05) — Independent Verdict Judge; [D13-M06](day-13-mini-projects.md#d13-m06) — Single-Agent and Self-Consistency Baselines; [D13-M07](day-13-mini-projects.md#d13-m07) — Confidence-Gated Debate Router.
+- **Build brief:** Evaluate the three core systems on all 60 claims and the gated variant under the same evidence. Calculate accuracy, macro-F1, confusion matrix, tokens, latency and per-confidence-bin reliability chart with sample counts; distinguish model confidence from calibrated probabilities.
+- **Example input:** 60 frozen claims × core systems and gated variant.
+- **Expected output:** Accuracy, macro-F1, confusion matrix, reliability bins, usage.
+- **Acceptance criteria:** Report bin sample counts and exact denominator; no calibration guarantee; same evidence.
+
+<a name="d13-m09"></a>
+### D13-M09 — Debate Error Analysis
+
+- **Status:** Required pending.
+- **Learning objective:** Diagnose observed debate errors and regression opportunities.
+- **Prerequisites and reuse:** [D13-M08](day-13-mini-projects.md#d13-m08) — Classification and Calibration Benchmark.
+- **Build brief:** Inspect where debate helps or hurts, including altered values, missing evidence and persuasive-but-unfounded arguments; save two controlled transcripts and turn failures into labeled test cases. Compare accuracy/cost tradeoffs rather than assuming debate wins.
+- **Example input:** Single wins, debate wins and both-fail transcript fixtures.
+- **Expected output:** Error taxonomy, two controlled excerpts and new tests.
+- **Acceptance criteria:** Evidence/root cause checked; actual tradeoffs documented.
+
+<a name="d13-m10"></a>
+### D13-M10 — Multi-Agent Debate Fact-Checker (Day 13 Integration)
+
+- **Status:** Required pending.
+- **Learning objective:** Integrate evidence-to-verdict explorer.
+- **Prerequisites and reuse:** [D01-M19](day-01-mini-projects.md#d01-m19) — Streaming Research Dashboard; [D13-M07](day-13-mini-projects.md#d13-m07) — Confidence-Gated Debate Router; [D13-M08](day-13-mini-projects.md#d13-m08) — Classification and Calibration Benchmark; [D13-M09](day-13-mini-projects.md#d13-m09) — Debate Error Analysis.
+- **Build brief:** Deliver evidence → moderated debate → independent cited verdict and optional confidence-gated route in a Streamlit explorer. Show confidence, citation links and transcript, benchmark table, reliability chart, cost multiples and limitations in README.
+- **Example input:** Claim altered date, missing evidence and gated run.
+- **Expected output:** Evidence, debate trace, confidence/verdict and benchmark reports.
+- **Acceptance criteria:** Check citations/stop/NEI and cost threshold; reuse client pattern; no false certainty.
+

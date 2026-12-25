@@ -1,35 +1,161 @@
 # Day 03 — Self-Correcting RAG Agent (Corrective + Adaptive RAG): mini-project build briefs
 
-Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). Prerequisites: [Day 01](day-01-mini-projects.md) typed graph state and verification; [Day 02](day-02-mini-projects.md) retrieval, grounded generation and benchmarks.
+Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 13 mini-projects; all are pending. Descriptions only. Build in the listed dependency order. There is no minimum or maximum count: a separate project must teach a distinct, demonstrable learning objective. Consolidate supporting tasks, reuse earlier components rather than reteaching them, and split further only when a genuine new learning prerequisite warrants it.
+**Scope:** 12 mini-project specifications; 0 completed, 12 required pending. Documentation only. No minimum or maximum count. Build only a separately requested project. Follow the explicit dependencies; reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
-For future implementation, follow [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md). Each brief defines a runnable Python learning project or the final integration. Use the existing GradStudio replay format, progressive snapshots, real tests and explicit input/output examples. Prefer deterministic offline fixtures, opt-in live service calls, least-privilege permissions and no secrets or private data in source/logs. Label mock and real results separately, benchmark honestly, and preserve the original workbook's final feature requirements.
+## Project index
+
+| ID | Mini-project | Status |
+|---|---|---|
+| [D03-M01](#d03-m01) | Local Ollama LLM with Switchable Backend | Required pending |
+| [D03-M02](#d03-m02) | Local Embedding and Retrieval Baseline | Required pending |
+| [D03-M03](#d03-m03) | Adaptive Query Router | Required pending |
+| [D03-M04](#d03-m04) | Batch Document Relevance Grader | Required pending |
+| [D03-M05](#d03-m05) | Query Rewriter and Corrective Retrieval | Required pending |
+| [D03-M06](#d03-m06) | Permission-Gated Web Search Fallback | Required pending |
+| [D03-M07](#d03-m07) | Grounded Draft and Hallucination Grader | Required pending |
+| [D03-M08](#d03-m08) | Answer Usefulness Grader | Required pending |
+| [D03-M09](#d03-m09) | Bounded Adaptive RAG Graph and Path Tracing | Required pending |
+| [D03-M10](#d03-m10) | Document Grader Precision and Recall Benchmark | Required pending |
+| [D03-M11](#d03-m11) | Three-Way Self-Correcting RAG Evaluation | Required pending |
+| [D03-M12](#d03-m12) | Self-Correcting RAG Agent (Day 03 Integration) | Required pending |
 
 ## Local foundations and adaptive routing
 
-| Mini-project | Build brief |
-|---|---|
-| **01 — Local Ollama LLM with Switchable Backend** | Reuse Day 01's LLM application to build a `get_llm()` adapter using ChatOllama (`llama3.1:8b`, temperature 0) by default and an explicitly selected API model as an alternative. Run a simple prompt and tiny structured-output example, show the selected backend and handle Ollama-not-running, malformed output and missing API credentials; use deterministic fixture responses for tests. |
-| **02 — Local Embedding and Retrieval Baseline** | Reuse Day 02's corpus, page-aware chunks and 30-question evaluation set. Embed the chunks with `OllamaEmbeddings` (`nomic-embed-text`), index them in LangChain InMemoryVectorStore or a compatible Qdrant collection, and retrieve the top six with file/page metadata. Verify the same retrieval interface works for both chat backends without mixing incompatible embeddings; preserve Day 02 results as the comparison baseline. |
-| **03 — Adaptive Query Router** | Create a small Pydantic `RouteQuery` schema with datasource choices `vectorstore`, `web` and `direct`. Describe the corpus in the router prompt and test ten questions covering domain questions, outside knowledge, and simple tasks needing no external facts. Retry parsing once and default safely to vectorstore if output is malformed; make route selection distinct from permission to perform web searches. |
-| **04 — Batch Document Relevance Grader** | Given a question and six retrieved chunks, use one structured LLM call to produce a `GradeDoc` relevance boolean per identified chunk. Preserve relevant evidence, store the relevant count and log individual grades; validate IDs, handle missing grades conservatively and test cases with zero, one and at least two relevant chunks. |
+<a name="d03-m01"></a>
+### D03-M01 — Local Ollama LLM with Switchable Backend
+
+- **Status:** Required pending.
+- **Learning objective:** Swap configured local/API chat backends behind a single interface.
+- **Prerequisites and reuse:** [D01-M01](day-01-mini-projects.md#d01-m01) — Basic LLM Application; [D01-M02](day-01-mini-projects.md#d01-m02) — Structured Output Generator.
+- **Build brief:** Reuse Day 01's LLM application to build a `get_llm()` adapter using ChatOllama (`llama3.1:8b`, temperature 0) by default and an explicitly selected API model as an alternative. Run a simple prompt and tiny structured-output example, show the selected backend and handle Ollama-not-running, malformed output and missing API credentials; use deterministic fixture responses for tests.
+- **Example input:** MODEL_BACKEND=local; Ollama fixture; missing API key.
+- **Expected output:** get_llm adapter, selected backend, typed reply/error.
+- **Acceptance criteria:** Default local; no external call unless explicitly configured; malformed output/connection failures tested.
+
+<a name="d03-m02"></a>
+### D03-M02 — Local Embedding and Retrieval Baseline
+
+- **Status:** Required pending.
+- **Learning objective:** Reuse the existing corpus with local embeddings and compatible search.
+- **Prerequisites and reuse:** [D02-M03](day-02-mini-projects.md#d02-m03) — Token-Based Document Chunker; [D02-M04](day-02-mini-projects.md#d02-m04) — Local Text Embedding and Semantic Similarity; [D02-M05](day-02-mini-projects.md#d02-m05) — Persistent Qdrant Document Index; [D03-M01](day-03-mini-projects.md#d03-m01) — Local Ollama LLM with Switchable Backend.
+- **Build brief:** Reuse Day 02's corpus, page-aware chunks and 30-question evaluation set. Embed the chunks with `OllamaEmbeddings` (`nomic-embed-text`), index them in LangChain InMemoryVectorStore or a compatible Qdrant collection, and retrieve the top six with file/page metadata. Verify the same retrieval interface works for both chat backends without mixing incompatible embeddings; preserve Day 02 results as the comparison baseline.
+- **Example input:** Day 2 chunks; local embedding fixture; query.
+- **Expected output:** Top six page-linked chunks via local store.
+- **Acceptance criteria:** Preserve metadata, no incompatible vectors; use identical corpus for comparison.
+
+<a name="d03-m03"></a>
+### D03-M03 — Adaptive Query Router
+
+- **Status:** Required pending.
+- **Learning objective:** Route evidence-seeking vs simple direct tasks.
+- **Prerequisites and reuse:** [D01-M02](day-01-mini-projects.md#d01-m02) — Structured Output Generator; [D03-M01](day-03-mini-projects.md#d03-m01) — Local Ollama LLM with Switchable Backend; [D03-M02](day-03-mini-projects.md#d03-m02) — Local Embedding and Retrieval Baseline.
+- **Build brief:** Create a small Pydantic `RouteQuery` schema with datasource choices `vectorstore`, `web` and `direct`. Describe the corpus in the router prompt and test ten questions covering domain questions, outside knowledge, and simple tasks needing no external facts. Retry parsing once and default safely to vectorstore if output is malformed; make route selection distinct from permission to perform web searches. The direct route is limited to simple text transformations or non-factual tasks that need no sources; factual knowledge questions must use vectorstore or permitted web. Represent the chosen route explicitly in state.
+- **Example input:** 'Summarize this sentence', in-corpus query, outside factual query.
+- **Expected output:** RouteQuery with direct/vectorstore/web, plus safe fallback.
+- **Acceptance criteria:** Ten labeled routes; malformed schema defaults to vectorstore; direct never bypasses evidence for factual questions.
+
+<a name="d03-m04"></a>
+### D03-M04 — Batch Document Relevance Grader
+
+- **Status:** Required pending.
+- **Learning objective:** Grade retrieved documents in one batched model call.
+- **Prerequisites and reuse:** [D01-M02](day-01-mini-projects.md#d01-m02) — Structured Output Generator; [D03-M02](day-03-mini-projects.md#d03-m02) — Local Embedding and Retrieval Baseline.
+- **Build brief:** Given a question and six retrieved chunks, use one structured LLM call to produce a `GradeDoc` relevance boolean per identified chunk. Preserve relevant evidence, store the relevant count and log individual grades; validate IDs, handle missing grades conservatively and test cases with zero, one and at least two relevant chunks.
+- **Example input:** Six chunks: two relevant, four irrelevant.
+- **Expected output:** GradeDoc per chunk and relevant count=2.
+- **Acceptance criteria:** Validate IDs/count; missing/invalid grades conservative; zero/one/two cases.
 
 ## Corrective retrieval and self-verification
 
-| Mini-project | Build brief |
-|---|---|
-| **05 — Query Rewriter and Corrective Retrieval** | When fewer than two documents are relevant, rewrite the question for retrieval by expanding acronyms or supplying useful search terms while preserving the original intent. Retrieve and grade again once; demonstrate improvement for a deliberately vague query, preserve both questions and return an explicit weak-evidence result if correction fails. |
-| **06 — Permission-Gated Web Search Fallback** | Reuse Day 01's search tool to handle requests routed to web or still weak after corrective retrieval. Default `ALLOW_WEB=false`, gate every web path before calling Tavily, redact sensitive query content before optional search, tag evidence as web with real source URLs and refuse when no permitted evidence is available. Prove with tests that the disabled mode makes zero external search requests. |
-| **07 — Grounded Draft and Hallucination Grader** | Reuse Day 02's citation-grounded generator to draft from relevant local or permitted web evidence, preserving source IDs and original question, including direct-route responses needing no sources. Implement a structured grounding judge with boolean verdict and unsupported claims; validate citations in code too and treat invalid grader results as failure. Test multi-passage, fabricated reference, unsupported claim and insufficient evidence. |
-| **08 — Answer Usefulness Grader** | Judge separately whether a grounded draft actually answers the original question using a structured yes/no result with a short reason. Demonstrate an evidence-supported but off-topic answer versus a useful answer; feed an unsuccessful judgment into query rewriting rather than treating grounding alone as success. |
+<a name="d03-m05"></a>
+### D03-M05 — Query Rewriter and Corrective Retrieval
+
+- **Status:** Required pending.
+- **Learning objective:** Correct vague retrieval without losing original intent.
+- **Prerequisites and reuse:** [D03-M04](day-03-mini-projects.md#d03-m04) — Batch Document Relevance Grader.
+- **Build brief:** When fewer than two documents are relevant, rewrite the question for retrieval by expanding acronyms or supplying useful search terms while preserving the original intent. Retrieve and grade again once; demonstrate improvement for a deliberately vague query, preserve both questions and return an explicit weak-evidence result if correction fails.
+- **Example input:** Question 'How does it work?' plus one relevant chunk.
+- **Expected output:** Rewritten query and second retrieval/grade trace.
+- **Acceptance criteria:** One rewrite/retrieval credit; preserve original; weak results explicit.
+
+<a name="d03-m06"></a>
+### D03-M06 — Permission-Gated Web Search Fallback
+
+- **Status:** Required pending.
+- **Learning objective:** Gate every possible external research path.
+- **Prerequisites and reuse:** [D01-M03](day-01-mini-projects.md#d01-m03) — Web Search Tool; [D03-M03](day-03-mini-projects.md#d03-m03) — Adaptive Query Router; [D03-M05](day-03-mini-projects.md#d03-m05) — Query Rewriter and Corrective Retrieval.
+- **Build brief:** Reuse Day 01's search tool to handle requests routed to web or still weak after corrective retrieval. Default `ALLOW_WEB=false`, gate every web path before calling Tavily, redact sensitive query content before optional search, tag evidence as web with real source URLs and refuse when no permitted evidence is available. Prove with tests that the disabled mode makes zero external search requests.
+- **Example input:** ALLOW_WEB=false; scripted web route and poor local match.
+- **Expected output:** Refusal with zero web calls; optional permitted tagged web evidence.
+- **Acceptance criteria:** Deny before search; sanitize query; tests spy on zero calls and allowed fixture results.
+
+<a name="d03-m07"></a>
+### D03-M07 — Grounded Draft and Hallucination Grader
+
+- **Status:** Required pending.
+- **Learning objective:** Separate grounded draft verification from direct-task validation.
+- **Prerequisites and reuse:** [D02-M11](day-02-mini-projects.md#d02-m11) — Citation-Grounded Document Q&A Generator; [D01-M14](day-01-mini-projects.md#d01-m14) — Semantic Citation Support Checker; [D03-M03](day-03-mini-projects.md#d03-m03) — Adaptive Query Router; [D03-M06](day-03-mini-projects.md#d03-m06) — Permission-Gated Web Search Fallback.
+- **Build brief:** Reuse Day 02's citation-grounded generator to draft from relevant local or permitted web evidence, preserving source IDs and original question, including direct-route responses needing no sources. Implement a structured grounding judge with boolean verdict and unsupported claims; validate citations in code too and treat invalid grader results as failure. Test multi-passage, fabricated reference, unsupported claim and insufficient evidence. Use separate validation for the direct route: verify it answers the requested non-factual transformation without introducing factual assertions; do not compare a source-free result with an empty evidence set.
+- **Example input:** Evidence with known fact; unsupported draft; direct text reformat.
+- **Expected output:** Draft and grounded/invalid verdict; direct validation outcome.
+- **Acceptance criteria:** Check citation IDs/support; no factual claim introduced on direct route; direct isn't judged against empty context.
+
+<a name="d03-m08"></a>
+### D03-M08 — Answer Usefulness Grader
+
+- **Status:** Required pending.
+- **Learning objective:** Distinguish task usefulness from factual support.
+- **Prerequisites and reuse:** [D03-M07](day-03-mini-projects.md#d03-m07) — Grounded Draft and Hallucination Grader.
+- **Build brief:** Judge separately whether a grounded draft actually answers the original question using a structured yes/no result with a short reason. Demonstrate an evidence-supported but off-topic answer versus a useful answer; feed an unsuccessful judgment into query rewriting rather than treating grounding alone as success.
+- **Example input:** Grounded off-topic draft and relevant answer.
+- **Expected output:** Structured yes/no usefulness + reason.
+- **Acceptance criteria:** Off-topic grounded answer fails; original task used; malformed judgment handled.
 
 ## Bounded workflow, evaluation and delivery
 
-| Mini-project | Build brief |
-|---|---|
-| **09 — Bounded Adaptive RAG Graph and Path Tracing** | Combine router, six-chunk retrieval, batch grader, corrective query rewrite, web permission gate, draft and both graders in typed LangGraph state. If fewer than two relevant chunks, rewrite/retrieve once; regenerate ungrounded drafts at most twice and route grounded-but-unhelpful drafts to a bounded rewrite path. Enforce MAX_RETRIES=2, recursion_limit and global caps, otherwise refuse. Return node trace (route, counts, rewrite/grounding), backend, latency, calls and correction flag without sensitive content; test all edges. |
-| **10 — Document Grader Precision and Recall Benchmark** | Hand-label 40 question/chunk pairs as relevant or irrelevant and compare the local grader's predictions against the labels. Report confusion counts, precision and recall, review errors and test a different local grader or an optional API grader if weak; explicitly mark any API-enabled experiment as non-private. |
-| **11 — Three-Way Self-Correcting RAG Evaluation** | Run the same 30 Day 02 questions through the Day 02 pipeline, the local agent and the optional API agent under matching web permissions. Compare answer accuracy using a fixed judge against reference answers (manually verify ten), correct/false refusals, correction trigger rate, average/max LLM calls, p50/p95 latency and actual API usage/cost estimates. Record hardware and distinguish zero API charges from local compute costs; label mock or unavailable runs rather than inventing scores. |
-| **12 — Streamlit Self-Correcting RAG Explorer** | Build a local Streamlit demo showing an answer, citations, correction path, latency and backend, with clear privacy-mode status and error/refusal results. Demonstrate an ordinary retrieval and a deliberately corrected query. Optionally inspect the workflow in LangGraph Studio and save a graph screenshot; no browser-side secrets. |
-| **13 — Self-Correcting RAG Agent (Day 03 Integration)** | Integrate all prior mini-projects into one LangGraph corrective/adaptive RAG application reusing Day 02 assets. Default to fully local Ollama chat, embeddings and local retrieval, web off and no API judge; verify no external calls during privacy-mode queries after local dependencies are installed. Include graph diagram, reproducible comparison and grader results, source citations, bounded correction/refusal examples, hardware and limitations in README; optional explicit web/API modes must be labeled separately. |
+<a name="d03-m09"></a>
+### D03-M09 — Bounded Adaptive RAG Graph and Path Tracing
+
+- **Status:** Required pending.
+- **Learning objective:** Enforce bounded corrective/adaptive graph transitions and trace.
+- **Prerequisites and reuse:** [D03-M04](day-03-mini-projects.md#d03-m04) — Batch Document Relevance Grader; [D03-M05](day-03-mini-projects.md#d03-m05) — Query Rewriter and Corrective Retrieval; [D03-M06](day-03-mini-projects.md#d03-m06) — Permission-Gated Web Search Fallback; [D03-M07](day-03-mini-projects.md#d03-m07) — Grounded Draft and Hallucination Grader; [D03-M08](day-03-mini-projects.md#d03-m08) — Answer Usefulness Grader.
+- **Build brief:** Combine router, six-chunk retrieval, batch grader, corrective query rewrite, web permission gate, draft and both graders in typed LangGraph state. If fewer than two relevant chunks, rewrite/retrieve once; regenerate ungrounded drafts at most twice and route grounded-but-unhelpful drafts to a bounded rewrite path. Enforce MAX_RETRIES=2, recursion_limit and global caps, otherwise refuse. Return node trace (route, counts, rewrite/grounding), backend, latency, calls and correction flag without sensitive content; test all edges. Use separate counters for search rewrite (one per run) and draft regeneration (two per run), with a global correction budget of two and explicit terminal reason. An unhelpful answer may reuse the remaining rewrite credit only; if none remains it must refuse. The direct route uses direct-task validation and usefulness but no evidence-only grounding check.
+- **Example input:** Weak→rewrite→good; ungrounded draft; exhausted and direct fixtures.
+- **Expected output:** Verified answer or refusal, ordered node path and counters.
+- **Acceptance criteria:** One rewrite, two regeneration ceiling, global two corrective actions, recursion cap; no exhausted or disallowed path loops.
+
+<a name="d03-m10"></a>
+### D03-M10 — Document Grader Precision and Recall Benchmark
+
+- **Status:** Required pending.
+- **Learning objective:** Assess the relevance grader independently.
+- **Prerequisites and reuse:** [D03-M04](day-03-mini-projects.md#d03-m04) — Batch Document Relevance Grader.
+- **Build brief:** Hand-label 40 question/chunk pairs as relevant or irrelevant and compare the local grader's predictions against the labels. Report confusion counts, precision and recall, review errors and test a different local grader or an optional API grader if weak; explicitly mark any API-enabled experiment as non-private.
+- **Example input:** 40 human-labeled question/chunk pairs.
+- **Expected output:** Confusion counts, precision, recall and error examples.
+- **Acceptance criteria:** Match fixture confusion matrix; report actual local model performance; optional API experiments non-private.
+
+<a name="d03-m11"></a>
+### D03-M11 — Three-Way Self-Correcting RAG Evaluation
+
+- **Status:** Required pending.
+- **Learning objective:** Quantify local correction versus fixed retrieval and API variant.
+- **Prerequisites and reuse:** [D02-M13](day-02-mini-projects.md#d02-m13) — Baseline and Comparative RAG Evaluation; [D03-M09](day-03-mini-projects.md#d03-m09) — Bounded Adaptive RAG Graph and Path Tracing; [D03-M10](day-03-mini-projects.md#d03-m10) — Document Grader Precision and Recall Benchmark.
+- **Build brief:** Run the same 30 Day 02 questions through the Day 02 pipeline, the local agent and the optional API agent under matching web permissions. Compare answer accuracy using a fixed judge against reference answers (manually verify ten), correct/false refusals, correction trigger rate, average/max LLM calls, p50/p95 latency and actual API usage/cost estimates. Record hardware and distinguish zero API charges from local compute costs; label mock or unavailable runs rather than inventing scores.
+- **Example input:** Same 30 questions, three configurations, 10 manual judge checks.
+- **Expected output:** Accuracy/refusal/correction/calls/cost/latency table.
+- **Acceptance criteria:** Use same web permissions and data; report hardware; mock versus real clearly distinct.
+
+<a name="d03-m12"></a>
+### D03-M12 — Self-Correcting RAG Agent (Day 03 Integration)
+
+- **Status:** Required pending.
+- **Learning objective:** Integrate adaptive RAG and highlight correction traces rather than rebuild UI.
+- **Prerequisites and reuse:** [D03-M09](day-03-mini-projects.md#d03-m09) — Bounded Adaptive RAG Graph and Path Tracing; [D03-M11](day-03-mini-projects.md#d03-m11) — Three-Way Self-Correcting RAG Evaluation; [D02-M16](day-02-mini-projects.md#d02-m16) — Streamlit Document Q&A Explorer.
+- **Build brief:** Integrate all prior mini-projects into one LangGraph corrective/adaptive RAG application reusing Day 02 assets. Default to fully local Ollama chat, embeddings and local retrieval, web off and no API judge; verify no external calls during privacy-mode queries after local dependencies are installed. Include graph diagram, reproducible comparison and grader results, source citations, bounded correction/refusal examples, hardware and limitations in README; optional explicit web/API modes must be labeled separately. Build a local Streamlit demo showing an answer, citations, correction path, latency and backend, with clear privacy-mode status and error/refusal results. Demonstrate an ordinary retrieval and a deliberately corrected query. Optionally inspect the workflow in LangGraph Studio and save a graph screenshot; no browser-side secrets. Reuse Day 01/02 UI and service components; the new learning objective is showing the correction path, refusal/backend and privacy flag, not relearning general Streamlit layout.
+- **Example input:** Fixture query triggering rewrite and privacy-mode unanswerable question.
+- **Expected output:** Local agent with result, citation/path/latency/backend, README graphs and eval.
+- **Acceptance criteria:** Default local after dependencies installed; verify no external calls; run cap/refusal and benchmark tests; reuse UI.
+
