@@ -1,0 +1,17 @@
+[
+  {"id":"T01","domain":"technology","question":"How do approximate nearest-neighbor indexes trade search latency, memory usage and recall?"},
+  {"id":"T02","domain":"technology","question":"When do retrieval-augmented generation systems improve factual accuracy, and where do they fail?"},
+  {"id":"T03","domain":"technology","question":"What are the reliability trade-offs between microservices and a modular monolith for a small engineering team?"},
+  {"id":"T04","domain":"technology","question":"How do passkeys reduce phishing risk compared with passwords, and what adoption barriers remain?"},
+  {"id":"T05","domain":"technology","question":"What are the performance and privacy trade-offs of running small language models on edge devices?"},
+  {"id":"E01","domain":"energy_environment","question":"What evidence compares grid-scale battery storage and pumped hydro for balancing renewable power?"},
+  {"id":"E02","domain":"energy_environment","question":"How do heat pumps compare with gas heating in different climates and electricity mixes?"},
+  {"id":"E03","domain":"energy_environment","question":"What are the water-use and carbon-emission trade-offs of different electricity generation technologies?"},
+  {"id":"E04","domain":"energy_environment","question":"How effective are urban tree canopies at reducing extreme heat, and what limits their impact?"},
+  {"id":"E05","domain":"energy_environment","question":"What benefits and limitations do deposit-return systems show for packaging recovery?"},
+  {"id":"L01","domain":"education_work","question":"What evidence supports spaced practice compared with massed study for long-term retention?"},
+  {"id":"L02","domain":"education_work","question":"How do formative assessment methods affect learning outcomes across different educational settings?"},
+  {"id":"L03","domain":"education_work","question":"What does evidence show about remote and hybrid work effects on collaboration and productivity?"},
+  {"id":"L04","domain":"education_work","question":"How effective are apprenticeship programs at improving employment outcomes, and what selection biases complicate measurement?"},
+  {"id":"L05","domain":"education_work","question":"How do open educational resources affect textbook costs and student outcomes, and what evidence is inconclusive?"}
+]
