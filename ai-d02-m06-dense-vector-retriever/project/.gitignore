@@ -1,0 +1,5 @@
+__pycache__/
+.venv/
+.qdrant-index/
+.pytest_cache/
+*.egg-info/

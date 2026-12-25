@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dense-vector-retriever"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["qdrant-document-index==0.1.0"]
+
+[project.scripts]
+dense-retrieve = "dense_vector_retriever.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv.sources]
+qdrant-document-index = { path = "../../ai-d02-m05-persistent-qdrant-index/project", editable = true }
+local-text-embedding = { path = "../../ai-d02-m04-local-text-embedding/project", editable = true }
+document-chunker = { path = "../../ai-d02-m03-token-based-document-chunker/project", editable = true }
+page-aware-ingestion = { path = "../../ai-d02-m02-page-aware-pdf-ingestion/project", editable = true }
+corpus-benchmark = { path = "../../ai-d02-m01-document-corpus/project", editable = true }
+
+[dependency-groups]
+dev = ["pytest==8.3.5"]

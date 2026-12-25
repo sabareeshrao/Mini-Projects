@@ -2,7 +2,7 @@
 
 Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 19 mini-project specifications; 6 completed, 13 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 19 mini-project specifications; 7 completed, 12 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** pypdf/LlamaIndex, local embedding and cross-encoder models, Docker/Qdrant, BM25, RAGAS, FastAPI/Streamlit; verify Docker and index readiness before live integration. Fixture mode is not proof of service startup. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -16,7 +16,7 @@ Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read 
 | 4 | [D02-M04](#d02-m04) | Local Text Embedding and Semantic Similarity | Completed |
 | 5 | [D02-M19](#d02-m19) | Local Docker Service Lifecycle and Persistent Volumes | Completed |
 | 6 | [D02-M05](#d02-m05) | Persistent Qdrant Document Index | Completed |
-| 7 | [D02-M06](#d02-m06) | Dense Vector Document Retriever | Required pending |
+| 7 | [D02-M06](#d02-m06) | Dense Vector Document Retriever | Completed |
 | 8 | [D02-M07](#d02-m07) | Chunk-Size Benchmark and Hit Rate@5 | Required pending |
 | 9 | [D02-M08](#d02-m08) | BM25 Keyword Retriever | Required pending |
 | 10 | [D02-M09](#d02-m09) | Hybrid Retrieval with Reciprocal Rank Fusion | Required pending |
@@ -101,9 +101,9 @@ Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read 
 - **Acceptance criteria:** Node count matches; index persists; incompatible model rejected/rebuilt explicitly; optional local service setup.
 
 <a name="d02-m06"></a>
-### D02-M06 — Dense Vector Document Retriever
+### D02-M06 — [Dense Vector Document Retriever](../ai-d02-m06-dense-vector-retriever/) (Completed)
 
-- **Status:** Required pending.
+- **Status:** Completed — typed top-k retrieval using actual M05 Qdrant store and pinned BGE encoder. 23 native regression tests passed. In actual local disk mode, both exact wording and paraphrase returned demo.pdf page 1 at rank 1 (cosine 0.8741 and 0.8071), k enforced, empty result and embedding mismatch verified. 76-step replay. New retrieval verified in local disk mode; M05 owns the already verified Docker lifecycle. [Runnable project](../ai-d02-m06-dense-vector-retriever/project/) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d02-m06-dense-vector-retriever/#step=0).
 - **Learning objective:** Retrieve nearest document chunks through a typed search interface.
 - **Prerequisites and reuse:** [D02-M05](day-02-mini-projects.md#d02-m05) — Persistent Qdrant Document Index.
 - **Build brief:** Accept a question, embed it with the index's model and retrieve the top-k similar chunks from Qdrant with scores and page references. Compare an exact wording query with a paraphrase; validate result limits, empty collections and embedding mismatch errors.
