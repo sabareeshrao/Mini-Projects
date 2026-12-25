@@ -65,6 +65,8 @@ jobs:
           cp ai-d04-m06-ambiguous-question-clarification/*.html ai-d04-m06-ambiguous-question-clarification/*.js _site/ai-d04-m06-ambiguous-question-clarification/
           mkdir -p _site/ai-d04-m07-sql-ast-and-data-access-validator
           cp ai-d04-m07-sql-ast-and-data-access-validator/*.html ai-d04-m07-sql-ast-and-data-access-validator/*.js _site/ai-d04-m07-sql-ast-and-data-access-validator/
+          mkdir -p _site/ai-d04-m08-read-only-sql-executor-with-timeout
+          cp ai-d04-m08-read-only-sql-executor-with-timeout/*.html ai-d04-m08-read-only-sql-executor-with-timeout/*.js _site/ai-d04-m08-read-only-sql-executor-with-timeout/
           cp ai-d01-m07-grounded-claim-extraction/*.html ai-d01-m07-grounded-claim-extraction/*.js _site/ai-d01-m07-grounded-claim-extraction/
           cp ai-d02-m05-persistent-qdrant-index/*.html ai-d02-m05-persistent-qdrant-index/*.js _site/ai-d02-m05-persistent-qdrant-index/
           cp ai-d01-m08-langgraph-state-reducers/*.html ai-d01-m08-langgraph-state-reducers/*.js _site/ai-d01-m08-langgraph-state-reducers/

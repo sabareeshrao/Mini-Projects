@@ -2,7 +2,7 @@
 
 Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 15 mini-project specifications; 7 implemented, 8 required pending (D04-M05/M06 live model evaluation unverified). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 15 mini-project specifications; 8 implemented, 7 required pending (D04-M05/M06 live model evaluation unverified). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** SQLite/Chinook or synthetic database, sqlglot, pandas/matplotlib and FastAPI; no writable production DB. Teach SQL and DataFrame foundations before generation/presentation. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -17,7 +17,7 @@ Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the
 | 5 | [D04-M05](#d04-m05) | Schema-Grounded Text-to-SQL Generator | Implemented; fixture/protocol verified, live model eval pending |
 | 6 | [D04-M06](#d04-m06) | Ambiguous Question Clarification | Implemented; benchmark pause/resume verified, live model eval pending |
 | 7 | [D04-M07](#d04-m07) | SQL AST and Data-Access Validator | Implemented; AST/access policy, limit rewrite and prior draft integration verified |
-| 8 | [D04-M08](#d04-m08) | Read-Only SQL Executor with Timeout | Required pending |
+| 8 | [D04-M08](#d04-m08) | Read-Only SQL Executor with Timeout | Implemented; real read-only SQL, authorizer, bounds, timeout and cancellation verified |
 | 9 | [D04-M09](#d04-m09) | Bounded SQL Self-Correction Graph | Required pending |
 | 10 | [D04-M15](#d04-m15) | Pandas DataFrame and Chart Fundamentals | Required prerequisite pending |
 | 11 | [D04-M10](#d04-m10) | DataFrame Result Presenter and Chart Builder | Required pending |
@@ -108,12 +108,12 @@ Source: [original Day 04 workbook instructions](day-04-text-to-sql.md). Read the
 - **Acceptance criteria:** Use SQLite dialect; reject at least 15 prohibited/malformed cases; revalidate generated changes.
 
 <a name="d04-m08"></a>
-### D04-M08 — Read-Only SQL Executor with Timeout
+### D04-M08 — [Read-Only SQL Executor with Timeout](../ai-d04-m08-read-only-sql-executor-with-timeout/) (Implemented)
 
-- **Status:** Required pending.
+- **Status:** Implementation verified — exact M07 approval revalidation, independent read-only SQLite authorization, disabled extensions, default cooperative five-second deadline, actual progress interruption and in-flight cancellation, ≤200 rows and bounded JSON, sanitized errors, actual Chinook results and unchanged bytes, 20 earlier scripted drafts, 58 pytest checks. Trusted fixture only; no hard OS-level timeout guarantee.
 - **Learning objective:** Apply read-only database-level execution and resource bounds.
 - **Prerequisites and reuse:** [D04-M07](day-04-mini-projects.md#d04-m07) — SQL AST and Data-Access Validator.
-- **Build brief:** Execute only successfully validated SQL on a read-only SQLite connection; add database-level authorization for approved tables/columns, disable extension loading and enforce a roughly five-second query budget with a SQLite progress handler. Bound result size to 200 rows and return structured columns, rows, timing, timeout or sanitized database error. Test rejected permissions, cancellation/timeout, empty results and unchanged database contents.
+- **Build brief:** Execute only successfully validated SQL on a read-only SQLite connection; add database-level authorization for approved tables/columns, disable extension loading and enforce a roughly five-second query budget with a SQLite progress handler. Bound result size to 200 rows and return structured columns, rows, timing, timeout or sanitized database error. Test rejected permissions, cancellation/timeout, empty results and unchanged database contents. [Runnable source and instructions](../ai-d04-m08-read-only-sql-executor-with-timeout/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d04-m08-read-only-sql-executor-with-timeout/#step=0).
 - **Example input:** Validated query, timeout fixture, unauthorized read.
 - **Expected output:** Columns/rows/latency or structured timeout/access error.
 - **Acceptance criteria:** Read-only and authorizer enforced; ≤200 rows; deadline ~5s; database unchanged.

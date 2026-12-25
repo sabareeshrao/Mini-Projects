@@ -110,6 +110,10 @@ draft · 1 completion · no execution</pre><div class="response">43 pytest check
 <span class="active">LIMIT 800 → LIMIT 200</span>
 Restricted column → COLUMN denied
 Revalidated SQL · never executed</pre><div class="response">105 pytest checks passed · 56 prohibited inputs rejected.</div></div></article>
+<article class="project"><div><div class="tag">AI Day 04 · Text-to-SQL · D04-M08</div><h3>Read-Only SQL Executor with Timeout</h3><p>Recheck approved SQL, enforce read-only SQLite authorization, interrupt expensive queries and return bounded actual results.</p><div class="stats">Introduction + 121 guided steps · Python 3.12 · SQLite · pytest</div><a class="launch" href="ai-d04-m08-read-only-sql-executor-with-timeout/#step=0">Open simulator ↗</a></div><div class="preview" aria-label="Preview of bounded read-only SQL execution"><div class="preview-top">sql-executor · Chinook</div><pre>Validated SELECT → read-only database
+<span class="active">COUNT(*) → 59 customers</span>
+Maximum 200 rows · 5-second budget
+Timeout → no partial results</pre><div class="response">58 pytest checks passed · actual SQLite interruption.</div></div></article>
 <article class="project"><div><div class="tag">Beginner · AI Day 02 · RAG evaluation foundation</div><h3>Document Corpus and Gold-Standard Q&amp;A Dataset</h3><p>Freeze three public PDFs, author 30 page-grounded benchmark questions, and validate file identity, page references and unanswerable labels before retrieval.</p><div class="stats">Introduction + 96 guided steps · Python 3.12 · pypdf · JSONL · pytest</div><a class="launch" href="ai-d02-m01-document-corpus/#step=0">Open simulator ↗</a></div><div class="preview" aria-label="Preview of the benchmark validator output"><div class="preview-top">corpus-benchmark · full validation</div><pre>FULL CORPUS: 3 PDFs, 366 pages
 Questions: 30
 <span class="active">single=20 · multi=5 · unanswerable=5</span>PASS: checksums, page bounds and anchors</pre><div class="response">17 pytest tests passed · no model calls.</div></div></article>
