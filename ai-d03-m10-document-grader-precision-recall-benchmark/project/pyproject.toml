@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "document-grader-benchmark"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["document-grader==0.1.0", "switchable-llm==0.1.0", "httpx[socks]==0.28.1"]
+
+[tool.uv.sources]
+document-grader = {path = "../../ai-d03-m04-batch-document-relevance-grader/project"}
+switchable-llm = {path = "../../ai-d03-m01-local-ollama-backend/project"}
+
+[project.scripts]
+benchmark-grader = "grader_benchmark.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[dependency-groups]
+dev = ["pytest==8.3.5"]

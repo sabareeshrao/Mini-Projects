@@ -2,7 +2,7 @@
 
 Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 12 mini-project specifications; 0 fully completed, 12 required pending (9 implemented and fixture/SDK or HTTP-wire contract verified; 3 not started). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 12 mini-project specifications; 0 fully completed, 12 required pending (10 implemented and fixture/SDK or HTTP-wire contract verified; 2 not started). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** Ollama chat/embedding models installed locally, supported local vector store and LangGraph. Test local path with external services disabled; optional API/Tavily only with permission. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -19,7 +19,7 @@ Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). 
 | 7 | [D03-M07](#d03-m07) | Grounded Draft and Hallucination Grader | Implemented; strict citation and separate direct-validation fixture/SDK verified; D01-M14/D02-M11 and live accuracy pending |
 | 8 | [D03-M08](#d03-m08) | Answer Usefulness Grader | Implemented; strict separate usefulness, actual rewrite handoff and shared credit fixture/SDK verified; live accuracy pending |
 | 9 | [D03-M09](#d03-m09) | Bounded Adaptive RAG Graph and Path Tracing | Implemented; real LangGraph, 22 fixture paths, independent caps and privacy-safe trace verified; live inference pending |
-| 10 | [D03-M10](#d03-m10) | Document Grader Precision and Recall Benchmark | Required pending |
+| 10 | [D03-M10](#d03-m10) | Document Grader Precision and Recall Benchmark | Implemented; 40 provisional pairs, known fixture matrix, measured lexical baseline, actual SDK wire; live trained model and human review pending |
 | 11 | [D03-M11](#d03-m11) | Three-Way Self-Correcting RAG Evaluation | Required pending |
 | 12 | [D03-M12](#d03-m12) | Self-Correcting RAG Agent (Day 03 Integration) | Required pending |
 
@@ -129,9 +129,9 @@ Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). 
 - **Acceptance criteria:** One rewrite, two regeneration ceiling, global two corrective actions, recursion cap; no exhausted or disallowed path loops.
 
 <a name="d03-m10"></a>
-### D03-M10 — Document Grader Precision and Recall Benchmark
+### D03-M10 — [Document Grader Precision and Recall Benchmark](../ai-d03-m10-document-grader-precision-recall-benchmark/)
 
-- **Status:** Required pending.
+- **Status:** Implemented using actual D03-M04 and D03-M01 packages; 40 assistant-authored provisional judgments (human review pending), independent fixture confusion TP=15 FP=3 FN=5 TN=17 (83.33% precision, 75% recall), actual local lexical threshold 0.4 54.55% precision / 30% recall and 0.65 100% / 10%; all 40 pair decisions, full errors and invalid coverage, 21 pytest checks, actual SDK mock-wire and explicit non-private API consent. Live trained inference unavailable (Ollama connection refused); D01-M25 prerequisite unimplemented, binary metrics implemented locally. Human review and real model quality pending; not counted as fully completed. [Runnable source](../ai-d03-m10-document-grader-precision-recall-benchmark/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d03-m10-document-grader-precision-recall-benchmark/#step=0).
 - **Learning objective:** Assess the relevance grader independently.
 - **Prerequisites and reuse:** [D03-M04](day-03-mini-projects.md#d03-m04) — Batch Document Relevance Grader; [D01-M25](day-01-mini-projects.md#d01-m25) — Evaluation Dataset and Metrics Calculator.
 - **Build brief:** Hand-label 40 question/chunk pairs as relevant or irrelevant and compare the local grader's predictions against the labels. Report confusion counts, precision and recall, review errors and test a different local grader or an optional API grader if weak; explicitly mark any API-enabled experiment as non-private.
