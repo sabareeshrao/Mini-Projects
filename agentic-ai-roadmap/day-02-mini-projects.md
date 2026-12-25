@@ -2,7 +2,7 @@
 
 Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 19 mini-project specifications; 2 completed, 17 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 19 mini-project specifications; 3 completed, 16 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** pypdf/LlamaIndex, local embedding and cross-encoder models, Docker/Qdrant, BM25, RAGAS, FastAPI/Streamlit; verify Docker and index readiness before live integration. Fixture mode is not proof of service startup. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -12,7 +12,7 @@ Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read 
 |---:|---|---|---|
 | 1 | [D02-M01](#d02-m01) | Document Corpus and Gold-Standard Q&A Dataset | Completed |
 | 2 | [D02-M02](#d02-m02) | Page-Aware PDF Ingestion and Cleanup | Completed |
-| 3 | [D02-M03](#d02-m03) | Token-Based Document Chunker | Required pending |
+| 3 | [D02-M03](#d02-m03) | Token-Based Document Chunker | Completed |
 | 4 | [D02-M04](#d02-m04) | Local Text Embedding and Semantic Similarity | Required pending |
 | 5 | [D02-M19](#d02-m19) | Local Docker Service Lifecycle and Persistent Volumes | Required prerequisite pending |
 | 6 | [D02-M05](#d02-m05) | Persistent Qdrant Document Index | Required pending |
@@ -55,9 +55,9 @@ Source: [original Day 02 workbook instructions](day-02-production-rag.md). Read 
 - **Acceptance criteria:** Repeated header removed; meaningful body preserved; blank/image-only flagged; metadata stable.
 
 <a name="d02-m03"></a>
-### D02-M03 — Token-Based Document Chunker
+### D02-M03 — [Token-Based Document Chunker](../ai-d02-m03-token-based-document-chunker/) (Completed)
 
-- **Status:** Required pending.
+- **Status:** Completed locally — actual LlamaIndex SentenceSplitter and tiktoken; original D02-M02 package reused. 366 physical pages covered; 256/512/1024 token budgets with 32/64/128 target overlap produced 1,146/611/373 chunks; 30/30 original gold anchors contained within at least one chunk for each setting. 20 pytest cases and 79-step replay verified. Overlap is a target; no retrieval winner claimed. [Runnable project](../ai-d02-m03-token-based-document-chunker/project/) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d02-m03-token-based-document-chunker/#step=0).
 - **Learning objective:** Control token-boundaries and overlap without losing evidence.
 - **Prerequisites and reuse:** [D02-M02](day-02-mini-projects.md#d02-m02) — Page-Aware PDF Ingestion and Cleanup.
 - **Build brief:** Use LlamaIndex SentenceSplitter to convert page text into chunks with stable node IDs, original file/page metadata and configurable token size/overlap. Demonstrate 256, 512 and 1024 token settings with 10–15% overlap; test boundary coverage and preserved evidence references.

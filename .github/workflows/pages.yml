@@ -22,7 +22,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Stage static simulator
         run: |
-          mkdir -p _site/ai-d01-m23-http-json-api-client _site/ai-d05-m01-resume-dataset-extractor _site/ai-d01-m02-structured-output-generator _site/hello-rest-api _site/calculator-api _site/task-manager-api _site/contact-management-api _site/basic-llm-application _site/ai-d01-m21-modular-python-project _site/ai-d01-m22-python-typed-records _site/ai-d01-m26-model-messages-and-prompts _site/ai-d03-m01-local-ollama-backend _site/ai-d04-m01-sql-query-fundamentals _site/ai-d02-m01-document-corpus _site/ai-d02-m02-page-aware-pdf-ingestion _site/ai-d03-m02-local-embedding-retrieval
+          mkdir -p _site/ai-d01-m23-http-json-api-client _site/ai-d05-m01-resume-dataset-extractor _site/ai-d01-m02-structured-output-generator _site/hello-rest-api _site/calculator-api _site/task-manager-api _site/contact-management-api _site/basic-llm-application _site/ai-d01-m21-modular-python-project _site/ai-d01-m22-python-typed-records _site/ai-d01-m26-model-messages-and-prompts _site/ai-d03-m01-local-ollama-backend _site/ai-d04-m01-sql-query-fundamentals _site/ai-d02-m01-document-corpus _site/ai-d02-m02-page-aware-pdf-ingestion _site/ai-d03-m02-local-embedding-retrieval _site/ai-d02-m03-token-based-document-chunker
           cp index.html _site/
           cp -r assets _site/
           cp hello-rest-api/*.html hello-rest-api/*.js _site/hello-rest-api/
@@ -41,6 +41,7 @@ jobs:
           cp ai-d03-m02-local-embedding-retrieval/*.html ai-d03-m02-local-embedding-retrieval/*.js _site/ai-d03-m02-local-embedding-retrieval/
           cp ai-d05-m01-resume-dataset-extractor/*.html ai-d05-m01-resume-dataset-extractor/*.js _site/ai-d05-m01-resume-dataset-extractor/
           cp ai-d01-m23-http-json-api-client/*.html ai-d01-m23-http-json-api-client/*.js _site/ai-d01-m23-http-json-api-client/
+          cp ai-d02-m03-token-based-document-chunker/*.html ai-d02-m03-token-based-document-chunker/*.js _site/ai-d02-m03-token-based-document-chunker/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
