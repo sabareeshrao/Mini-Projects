@@ -871,3 +871,18 @@ jobs:
       - name: Rerun the actual controlled benchmark when its inputs or code change
         if: steps.changed.outputs.full == 'true'
         run: node tests/verify-chunk-size-benchmark.cjs --full
+
+  parallel-researchers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the tested uv version
+        run: python -m pip install uv==0.13.15
+      - name: Verify actual Send, reducers, source provenance, bounded retries and capacity, pytest and replay
+        run: node tests/verify-parallel-researchers.cjs

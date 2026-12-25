@@ -2,7 +2,7 @@
 
 Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 26 mini-project specifications; 14 completed, 12 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 26 mini-project specifications; 15 completed, 11 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** Local Python 3.12, Bash, uv/pytest, Pydantic, LangGraph and a local HTTP fixture; optional authorized model/search credentials only after offline tests. Introduce framework tools incrementally. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -24,7 +24,7 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 | 12 | [D01-M08](#d01-m08) | LangGraph State and Reducer Basics | Completed |
 | 13 | [D01-M09](#d01-m09) | Research Question Planner | Completed |
 | 14 | [D01-M24](#d01-m24) | Asynchronous I/O and Bounded Task Concurrency | Completed |
-| 15 | [D01-M10](#d01-m10) | Parallel Researchers with LangGraph Send | Required pending |
+| 15 | [D01-M10](#d01-m10) | Parallel Researchers with LangGraph Send | Completed |
 | 16 | [D01-M11](#d01-m11) | Reflection and Bounded Research Loop | Required pending |
 | 17 | [D01-M12](#d01-m12) | Citation-Aware Report Writer | Required pending |
 | 18 | [D01-M25](#d01-m25) | Evaluation Dataset and Metrics Calculator | Required prerequisite pending |
@@ -197,15 +197,16 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Verified implementation:** Five ID-keyed results; 3 successes (including one recovered transient failure), 1 permanent error, 1 timeout. Actual independent peak measurements at limits 1, 2 and 3; event-controlled different completion order; cancellation and timeout cleanup, bounded attempts and stable source identity. All 25 tests passed. Deadline covers admitted work and backoff, not queue time; cooperative local tasks only.
 
 <a name="d01-m10"></a>
-### D01-M10 — Parallel Researchers with LangGraph Send
+### D01-M10 — [Parallel Researchers with LangGraph Send](../ai-d01-m10-parallel-researchers/) (Completed)
 
-- **Status:** Required pending.
+- **Status:** Completed — actual LangGraph Send, reducer, prior component integration and 24 pytest cases passed; local scripted search and model outputs only. [Runnable source and instructions](../ai-d01-m10-parallel-researchers/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d01-m10-parallel-researchers/#step=0).
 - **Learning objective:** Fan out bounded research and merge all grounded findings.
 - **Prerequisites and reuse:** [D01-M06](day-01-mini-projects.md#d01-m06) — Search Evidence Store and Stable Source Registry; [D01-M07](day-01-mini-projects.md#d01-m07) — Grounded Claim Extraction; [D01-M08](day-01-mini-projects.md#d01-m08) — LangGraph State and Reducer Basics; [D01-M09](day-01-mini-projects.md#d01-m09) — Research Question Planner; [D01-M24](day-01-mini-projects.md#d01-m24) — Asynchronous I/O and Bounded Task Concurrency.
 - **Build brief:** Fan out a plan into independent search/extraction branches using LangGraph `Send`, then merge findings through the reducer. Reuse the search cleaner and extractor; constrain concurrency, handle rate limits with bounded backoff, and prove every branch's findings survive without overwrite. Reuse the bounded async/task-correlation concepts from D01-M24; implement framework-specific Send/reducer and verify limits without assuming output order.
 - **Example input:** Plan of three subquestions with scripted search and extraction; one branch error.
 - **Expected output:** Per-branch evidence and merged findings, error status for failed branch.
 - **Acceptance criteria:** Use Send and reducer; no overwritten findings; bounded retries and concurrency.
+- **Verified implementation:** Three Send branches with one permanent error preserve four grounded fixture findings; five successful branches merge ten. Measured active capacity 1/2/3, bounded retry/backoff for scripted 429, rejection of forged references, timeout and insufficient evidence, all branches accounted for, earlier state preserved. Local evidence IDs remain branch scoped; merged source registry uses exact URL keys. No live service or empirical claims.
 
 <a name="d01-m11"></a>
 ### D01-M11 — Reflection and Bounded Research Loop
@@ -332,4 +333,4 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Expected output:** 600–1,000-word if sufficient sourced Markdown brief, sources/gaps; explicit refusal or failure when insufficient.
 - **Acceptance criteria:** End-to-end tests cover bounded research, verified/failed citations, checkpoint, streaming and comparison; don't fabricate benchmark results.
 
-**Next implementation:** [D01-M10 — Parallel Researchers with LangGraph Send](#d01-m10), then the exact dependency order above, only when requested.
+**Next implementation:** [D01-M11 — Reflection and Bounded Research Loop](#d01-m11), then the exact dependency order above, only when requested.
