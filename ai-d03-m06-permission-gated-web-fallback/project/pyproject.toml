@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "permission-gated-web-fallback"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "adaptive-router==0.1.0",
+    "corrective-retrieval==0.1.0",
+    "local-retrieval==0.1.0",
+    "switchable-llm==0.1.0",
+    "web-search-tool==0.1.0",
+    "http-json-client==0.1.0", "httpx[socks]==0.28.1",
+]
+
+[tool.uv.sources]
+adaptive-router = {path = "../../ai-d03-m03-adaptive-query-router/project"}
+corrective-retrieval = {path = "../../ai-d03-m05-query-rewriter-corrective-retrieval/project"}
+local-retrieval = {path = "../../ai-d03-m02-local-embedding-retrieval/project"}
+switchable-llm = {path = "../../ai-d03-m01-local-ollama-backend/project"}
+web-search-tool = {path = "../../ai-d01-m03-web-search-tool/project"}
+http-json-client = {path = "../../ai-d01-m23-http-json-api-client/project"}
+
+[project.scripts]
+web-fallback = "web_fallback.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[dependency-groups]
+dev = ["pytest==8.3.5"]

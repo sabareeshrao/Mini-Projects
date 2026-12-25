@@ -2,7 +2,7 @@
 
 Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 12 mini-project specifications; 0 fully completed, 12 required pending (5 implemented and fixture/SDK-contract verified; 7 not started). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 12 mini-project specifications; 0 fully completed, 12 required pending (6 implemented and fixture/SDK or HTTP-wire contract verified; 6 not started). No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** Ollama chat/embedding models installed locally, supported local vector store and LangGraph. Test local path with external services disabled; optional API/Tavily only with permission. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -15,7 +15,7 @@ Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). 
 | 3 | [D03-M03](#d03-m03) | Adaptive Query Router | Implemented; 10 labeled fixture routes and SDK verified; live classification pending |
 | 4 | [D03-M04](#d03-m04) | Batch Document Relevance Grader | Implemented; 0/1/2 relevant fixtures and SDK verified; live grading pending |
 | 5 | [D03-M05](#d03-m05) | Query Rewriter and Corrective Retrieval | Implemented; fixture rank improvement 1 → 2 and bounded SDK verified; real model pending |
-| 6 | [D03-M06](#d03-m06) | Permission-Gated Web Search Fallback | Required pending |
+| 6 | [D03-M06](#d03-m06) | Permission-Gated Web Search Fallback | Implemented; both denied routes zero requests, sanitized HTTP fixture verified; live search pending |
 | 7 | [D03-M07](#d03-m07) | Grounded Draft and Hallucination Grader | Required pending |
 | 8 | [D03-M08](#d03-m08) | Answer Usefulness Grader | Required pending |
 | 9 | [D03-M09](#d03-m09) | Bounded Adaptive RAG Graph and Path Tracing | Required pending |
@@ -83,9 +83,9 @@ Source: [original Day 03 workbook instructions](day-03-self-correcting-rag.md). 
 - **Acceptance criteria:** One rewrite/retrieval credit; preserve original; weak results explicit.
 
 <a name="d03-m06"></a>
-### D03-M06 — Permission-Gated Web Search Fallback
+### D03-M06 — [Permission-Gated Web Search Fallback](../ai-d03-m06-permission-gated-web-fallback/)
 
-- **Status:** Required pending.
+- **Status:** Implemented using actual D01-M03 and D03-M03/05 packages: 37 pytest checks independently spy on provider opens and HTTP requests (zero on both denied paths); actual mock Tavily POST serialization on both allowed paths; formatted identifier redaction, explicit unsafe refusal, preserved source tags and provider URLs, no unnecessary search for sufficient local or direct routes, nine observed CLI outcomes and replay verified. Limited sanitizer is not comprehensive privacy protection; actual live Tavily/model inference and original Day 02 comparison pending; not counted as fully completed. [Runnable source](../ai-d03-m06-permission-gated-web-fallback/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d03-m06-permission-gated-web-fallback/#step=0).
 - **Learning objective:** Gate every possible external research path.
 - **Prerequisites and reuse:** [D01-M03](day-01-mini-projects.md#d01-m03) — Web Search Tool; [D03-M03](day-03-mini-projects.md#d03-m03) — Adaptive Query Router; [D03-M05](day-03-mini-projects.md#d03-m05) — Query Rewriter and Corrective Retrieval.
 - **Build brief:** Reuse Day 01's search tool to handle requests routed to web or still weak after corrective retrieval. Default `ALLOW_WEB=false`, gate every web path before calling Tavily, redact sensitive query content before optional search, tag evidence as web with real source URLs and refuse when no permitted evidence is available. Prove with tests that the disabled mode makes zero external search requests.

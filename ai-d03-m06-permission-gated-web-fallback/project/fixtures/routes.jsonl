@@ -1,0 +1,8 @@
+{"id": "W01", "question": "vector index", "datasource": "web"}
+{"id": "W02", "question": "vector index alice@example.com +1 (512) 555-0100", "datasource": "web"}
+{"id": "W03", "question": "vector index password=example-secret", "datasource": "web"}
+{"id": "W04", "question": "Which backup protects data from power outages?", "datasource": "vectorstore"}
+{"id": "W05", "question": "How does an index map keys and narrow the query?", "datasource": "vectorstore"}
+{"id": "W06", "question": "How does the query lookup work, not the cache, vector, model or backup?", "datasource": "vectorstore"}
+{"id": "W07", "question": "Uppercase this text: \"local retrieval\"", "datasource": "direct"}
+{"id": "W08", "question": "What does a cache store in memory?", "datasource": "vectorstore"}
