@@ -22,7 +22,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Stage static simulator
         run: |
-          mkdir -p _site/hello-rest-api _site/calculator-api _site/task-manager-api _site/contact-management-api _site/basic-llm-application _site/ai-d01-m21-modular-python-project _site/ai-d01-m22-python-typed-records _site/ai-d01-m26-model-messages-and-prompts _site/ai-d03-m01-local-ollama-backend _site/ai-d04-m01-sql-query-fundamentals _site/ai-d02-m01-document-corpus _site/ai-d02-m02-page-aware-pdf-ingestion
+          mkdir -p _site/ai-d01-m02-structured-output-generator _site/hello-rest-api _site/calculator-api _site/task-manager-api _site/contact-management-api _site/basic-llm-application _site/ai-d01-m21-modular-python-project _site/ai-d01-m22-python-typed-records _site/ai-d01-m26-model-messages-and-prompts _site/ai-d03-m01-local-ollama-backend _site/ai-d04-m01-sql-query-fundamentals _site/ai-d02-m01-document-corpus _site/ai-d02-m02-page-aware-pdf-ingestion
           cp index.html _site/
           cp -r assets _site/
           cp hello-rest-api/*.html hello-rest-api/*.js _site/hello-rest-api/
@@ -37,6 +37,7 @@ jobs:
           cp ai-d04-m01-sql-query-fundamentals/*.html ai-d04-m01-sql-query-fundamentals/*.js _site/ai-d04-m01-sql-query-fundamentals/
           cp ai-d02-m01-document-corpus/*.html ai-d02-m01-document-corpus/*.js _site/ai-d02-m01-document-corpus/
           cp ai-d02-m02-page-aware-pdf-ingestion/*.html ai-d02-m02-page-aware-pdf-ingestion/*.js _site/ai-d02-m02-page-aware-pdf-ingestion/
+          cp ai-d01-m02-structured-output-generator/*.html ai-d01-m02-structured-output-generator/*.js _site/ai-d01-m02-structured-output-generator/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

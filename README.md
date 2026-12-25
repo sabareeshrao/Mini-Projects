@@ -11,6 +11,7 @@ Beginner-first backend projects with the GradStudio original black/orange code r
 | Modular Python Project and Reproducible Test Environment | Python 3.12, uv, setuptools, pytest | [Introduction + 49 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d01-m21-modular-python-project/#step=0) | [Runnable source](ai-d01-m21-modular-python-project/project/) |
 | Python Typed Records and JSON Serialization | Python 3.12, uv, dataclasses, TypedDict, JSON, pytest | [Introduction + 74 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d01-m22-python-typed-records/#step=0) | [Runnable source](ai-d01-m22-python-typed-records/project/) |
 | Model Messages, Prompt Templates and Response Controls | Python 3.12, uv, TypedDict, dataclasses, pytest, fixture client | [Introduction + 80 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d01-m26-model-messages-and-prompts/#step=0) | [Runnable source](ai-d01-m26-model-messages-and-prompts/project/) |
+| Structured Output Generator (D01-M02) | Python 3.12, uv, Pydantic, pytest, fixture client | [Introduction + 73 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d01-m02-structured-output-generator/#step=0) | [Runnable source](ai-d01-m02-structured-output-generator/project/) |
 | Local Ollama LLM with Switchable Backend (D03-M01) | Python 3.12, uv, LangChain, Ollama, Pydantic, pytest | [Introduction + 80 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d03-m01-local-ollama-backend/#step=0) | [Runnable source; fixture/SDK verified, live model pending](ai-d03-m01-local-ollama-backend/project/) |
 | SQL Query Fundamentals with SQLite (D04-M01) | Python 3.12, SQLite, SQL, uv, pytest | [Introduction + 82 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d04-m01-sql-query-fundamentals/#step=0) | [Runnable source](ai-d04-m01-sql-query-fundamentals/project/) |
 | Document Corpus and Gold-Standard Q&A Dataset | Python 3.12, uv, pypdf, JSONL, pytest | [Introduction + 96 steps](https://sabareeshrao.github.io/Mini-Projects/ai-d02-m01-document-corpus/#step=0) | [Runnable source](ai-d02-m01-document-corpus/project/) |
@@ -20,7 +21,7 @@ Start from the [project catalog](https://sabareeshrao.github.io/Mini-Projects/).
 
 ## Agentic AI learning roadmap
 
-[All 20 days and mini-project specifications](agentic-ai-roadmap/README.md) — including the completed Basic LLM Application, modular Python foundation, typed records, message controls, SQLite query fundamentals, and pending learning projects. Read the [implementation contract](agentic-ai-roadmap/IMPLEMENTATION_CONTRACT.md) for prerequisites, shared interfaces and future acceptance criteria. The roadmap is a plan, not a live catalog of implemented apps.
+[All 20 days and mini-project specifications](agentic-ai-roadmap/README.md) — including the completed Basic LLM Application, modular Python foundation, typed records, message controls, structured output, SQLite query fundamentals, and pending learning projects. Read the [implementation contract](agentic-ai-roadmap/IMPLEMENTATION_CONTRACT.md) for prerequisites, shared interfaces and future acceptance criteria. The roadmap is a plan, not a live catalog of implemented apps.
 
 ## Build the next project (AI contributors)
 - Read [AGENTS.md](AGENTS.md) for mandatory rules and [PROJECT_CREATION_GUIDE.md](PROJECT_CREATION_GUIDE.md) for the exact implementation and release format.

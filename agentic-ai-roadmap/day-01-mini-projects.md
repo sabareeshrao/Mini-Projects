@@ -2,7 +2,7 @@
 
 Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 26 mini-project specifications; 4 completed, 22 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 26 mini-project specifications; 5 completed, 21 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** Local Python 3.12, Bash, uv/pytest, Pydantic, LangGraph and a local HTTP fixture; optional authorized model/search credentials only after offline tests. Introduce framework tools incrementally. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -14,7 +14,7 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 | 2 | [D01-M21](#d01-m21) | Modular Python Project and Reproducible Test Environment | Completed |
 | 3 | [D01-M22](#d01-m22) | Python Typed Records and JSON Serialization | Completed |
 | 4 | [D01-M26](#d01-m26) | Model Messages, Prompt Templates and Response Controls | Completed |
-| 5 | [D01-M02](#d01-m02) | Structured Output Generator | Required pending |
+| 5 | [D01-M02](#d01-m02) | Structured Output Generator | Completed |
 | 6 | [D01-M23](#d01-m23) | HTTP and JSON API Client Fundamentals | Required prerequisite pending |
 | 7 | [D01-M03](#d01-m03) | Web Search Tool | Required pending |
 | 8 | [D01-M04](#d01-m04) | Tool-Calling LLM Application | Required pending |
@@ -84,9 +84,9 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Acceptance criteria:** Check message order and template rendering, no user variable becomes a higher-priority instruction, enforce configured output/history budget, invalid/missing settings fail safely and fixture has no network calls; distinguish deterministic mock from actual model variability.
 
 <a name="d01-m02"></a>
-### D01-M02 — Structured Output Generator
+### D01-M02 — [Structured Output Generator](../ai-d01-m02-structured-output-generator/) (Completed)
 
-- **Status:** Required pending.
+- **Status:** Completed — installed and reused the actual D01-M26 package, strict Pydantic validation, role separation, fixture budgets, bounded retry, 22 pytest cases, CLI and replay verified. No live model call. [Runnable source and instructions](../ai-d01-m02-structured-output-generator/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d01-m02-structured-output-generator/#step=0).
 - **Learning objective:** Validate model output against a typed schema.
 - **Prerequisites and reuse:** [D01-M01](day-01-mini-projects.md#d01-m01) — Basic LLM Application; [D01-M21](day-01-mini-projects.md#d01-m21) — Modular Python Project and Reproducible Test Environment; [D01-M22](day-01-mini-projects.md#d01-m22) — Python Typed Records and JSON Serialization; [D01-M26](day-01-mini-projects.md#d01-m26) — Model Messages, Prompt Templates and Response Controls.
 - **Build brief:** Turn an unstructured text prompt into validated JSON using a Pydantic model and its schema. For example, extract a programming language and its creator; demonstrate a valid result, missing/incorrect fields, and controlled validation failure or retry. Teach typed outputs before introducing agents. Before invoking Pydantic, reuse D01-M22's typed records and contrast runtime validation with plain Python type hints. Use D01-M21's pinned, isolated package/test layout. Reuse the message/template and output budget adapter from D01-M26 while introducing typed structured output.
@@ -331,4 +331,4 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Expected output:** 600–1,000-word if sufficient sourced Markdown brief, sources/gaps; explicit refusal or failure when insufficient.
 - **Acceptance criteria:** End-to-end tests cover bounded research, verified/failed citations, checkpoint, streaming and comparison; don't fabricate benchmark results.
 
-**Next implementation:** [D01-M02 — Structured Output Generator](#d01-m02), then the exact dependency order above, only when requested.
+**Next implementation:** [D01-M23 — HTTP and JSON API Client Fundamentals](#d01-m23), then the exact dependency order above, only when requested.
