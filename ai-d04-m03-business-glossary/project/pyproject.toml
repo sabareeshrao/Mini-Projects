@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "business-glossary"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["chinook-gold==0.1.0", "store-sql==0.1.0", "PyYAML==6.0.2"]
+
+[tool.uv.sources]
+chinook-gold = { path = "../../ai-d04-m02-chinook-gold-dataset/project" }
+store-sql = { path = "../../ai-d04-m01-sql-query-fundamentals/project" }
+
+[project.scripts]
+metric-lookup = "business_glossary.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+business_glossary = ["glossary.yaml"]
+
+[dependency-groups]
+dev = ["pytest==8.3.5"]

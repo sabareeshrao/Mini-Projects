@@ -1,0 +1,93 @@
+schema_version: 1
+definitions:
+  - id: revenue
+    kind: metric
+    aliases: ["revenue", "line revenue"]
+    description: "Line revenue in integer cents, not billed invoice totals."
+    formula: "SUM(CAST(ROUND(InvoiceLine.UnitPrice * 100) AS INTEGER) * InvoiceLine.Quantity)"
+    dependencies: ["InvoiceLine.UnitPrice", "InvoiceLine.Quantity", "InvoiceLine.InvoiceId"]
+    date_rule: "All available data unless the user supplies an explicit period."
+  - id: customer_country
+    kind: dimension
+    aliases: ["country", "customer country", "customer countries"]
+    description: "Customer's registered country; not the invoice billing address."
+    formula: "Customer.Country"
+    dependencies: ["Customer.Country", "Customer.CustomerId", "Invoice.CustomerId"]
+    date_rule: "Use the stored customer country; no date filter by itself."
+  - id: billing_country
+    kind: dimension
+    aliases: ["billing country", "billing countries"]
+    description: "Country on the invoice billing address, distinct from registered customer country."
+    formula: "Invoice.BillingCountry"
+    dependencies: ["Invoice.BillingCountry", "Invoice.InvoiceId"]
+    date_rule: "Use billing country recorded on the invoice."
+  - id: active_customers
+    kind: metric
+    aliases: ["active customers", "active customer count"]
+    description: "Distinct customers with an invoice in the trailing 12 dataset months."
+    formula: "COUNT(DISTINCT Invoice.CustomerId)"
+    dependencies: ["Invoice.CustomerId", "Invoice.InvoiceDate"]
+    date_rule: "date(Invoice.InvoiceDate) > date(:latest_date, '-12 months') AND date(Invoice.InvoiceDate) <= date(:latest_date)"
+  - id: invoice_count
+    kind: metric
+    aliases: ["invoice count", "invoices", "order count", "orders"]
+    description: "Number of distinct invoices; invoices represent orders in this fixture."
+    formula: "COUNT(DISTINCT Invoice.InvoiceId)"
+    dependencies: ["Invoice.InvoiceId"]
+    date_rule: "All available data unless the user supplies an explicit period."
+  - id: purchasing_customers
+    kind: metric
+    aliases: ["purchasing customers", "unique purchasing customers", "distinct purchasing customers"]
+    description: "Distinct customers who have at least one invoice in the selected period."
+    formula: "COUNT(DISTINCT Invoice.CustomerId)"
+    dependencies: ["Invoice.CustomerId"]
+    date_rule: "All available data unless the user supplies an explicit period."
+  - id: registered_customers
+    kind: metric
+    aliases: ["registered customers", "customer count", "total customers"]
+    description: "Number of distinct customer records in the catalog."
+    formula: "COUNT(DISTINCT Customer.CustomerId)"
+    dependencies: ["Customer.CustomerId"]
+    date_rule: "Current customer register; no registration date is available."
+  - id: tracks_sold
+    kind: metric
+    aliases: ["tracks sold", "units sold", "quantity sold"]
+    description: "Total track units purchased on invoice lines."
+    formula: "SUM(InvoiceLine.Quantity)"
+    dependencies: ["InvoiceLine.Quantity", "InvoiceLine.InvoiceId"]
+    date_rule: "All available data unless the user supplies an explicit period."
+  - id: catalog_tracks
+    kind: metric
+    aliases: ["catalog tracks", "catalogue tracks", "track count", "tracks"]
+    description: "Number of distinct tracks in the catalog, including unsold tracks."
+    formula: "COUNT(DISTINCT Track.TrackId)"
+    dependencies: ["Track.TrackId"]
+    date_rule: "Current track catalog; not limited by invoice dates."
+  - id: average_order_value
+    kind: metric
+    aliases: ["average order value", "aov", "average invoice value"]
+    description: "Mean line revenue cents per distinct invoice; may be fractional cents."
+    formula: "1.0 * SUM(CAST(ROUND(InvoiceLine.UnitPrice * 100) AS INTEGER) * InvoiceLine.Quantity) / NULLIF(COUNT(DISTINCT InvoiceLine.InvoiceId), 0)"
+    dependencies: ["InvoiceLine.UnitPrice", "InvoiceLine.Quantity", "InvoiceLine.InvoiceId"]
+    date_rule: "All available data unless the user supplies an explicit period."
+  - id: genre
+    kind: dimension
+    aliases: ["genre", "genres", "music genre"]
+    description: "Genre name assigned to a track; join invoice lines through Track."
+    formula: "Genre.Name"
+    dependencies: ["Genre.Name", "Genre.GenreId", "Track.GenreId", "Track.TrackId", "InvoiceLine.TrackId"]
+    date_rule: "Use the genre assigned in the current catalog."
+
+ambiguities:
+  - id: sales
+    aliases: ["sales", "total sales"]
+    options: ["revenue", "tracks_sold", "invoice_count"]
+    question: "Do you mean line revenue, units sold, or number of invoices?"
+  - id: customers
+    aliases: ["customers", "number of customers"]
+    options: ["registered_customers", "purchasing_customers", "active_customers"]
+    question: "Do you mean registered, purchasing, or active customers?"
+  - id: best_customers
+    aliases: ["best customers", "top customers"]
+    options: ["revenue", "invoice_count"]
+    question: "Do you mean customers ranked by line revenue or invoice count?"
