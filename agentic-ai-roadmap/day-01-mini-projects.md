@@ -2,7 +2,7 @@
 
 Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read the [shared implementation contract](IMPLEMENTATION_CONTRACT.md), [AGENTS.md](../AGENTS.md) and [PROJECT_CREATION_GUIDE.md](../PROJECT_CREATION_GUIDE.md) before any future implementation.
 
-**Scope:** 26 mini-project specifications; 17 completed, 9 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
+**Scope:** 26 mini-project specifications; 19 completed, 7 required pending. No minimum or maximum count. Build only a separately requested project. Follow the learning-order index and direct dependencies; IDs are stable identifiers, not sorting keys. Newly identified prerequisites may appear before lower-numbered established IDs. Reuse earlier tested interfaces and do not rebuild unrelated components. Acceptance checks are future requirements, not claims that pending code or evaluations exist.
 
 **Just-in-time tool readiness:** Local Python 3.12, Bash, uv/pytest, Pydantic, LangGraph and a local HTTP fixture; optional authorized model/search credentials only after offline tests. Introduce framework tools incrementally. Check needed tools at the relevant project, not all at once. A static replay or fixture is not verified operation of a real service.
 
@@ -27,8 +27,8 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 | 15 | [D01-M10](#d01-m10) | Parallel Researchers with LangGraph Send | Completed |
 | 16 | [D01-M11](#d01-m11) | Reflection and Bounded Research Loop | Completed |
 | 17 | [D01-M12](#d01-m12) | Citation-Aware Report Writer | Completed |
-| 18 | [D01-M25](#d01-m25) | Evaluation Dataset and Metrics Calculator | Required prerequisite pending |
-| 19 | [D01-M13](#d01-m13) | Deterministic Citation Validator | Required pending |
+| 18 | [D01-M25](#d01-m25) | [Evaluation Dataset and Metrics Calculator](../ai-d01-m25-evaluation-metrics/) | Completed |
+| 19 | [D01-M13](#d01-m13) | [Deterministic Citation Validator](../ai-d01-m13-deterministic-citation-validator/) | Completed |
 | 20 | [D01-M14](#d01-m14) | Semantic Citation Support Checker | Required pending |
 | 21 | [D01-M15](#d01-m15) | Verification and Controlled Rewrite Gate | Required pending |
 | 22 | [D01-M16](#d01-m16) | Research Checkpoint and Resume | Required pending |
@@ -235,9 +235,9 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Verified implementation:** Number exact registered URLs deterministically for a finalized snapshot, organize verbatim findings by original topic (including distributional risks), enforce exact per-sentence IDs and complete distinct evidence coverage, render only cited registry entries and actual unknowns. Six findings in initial/recovered cases, four in persistent partial case, no model invocation for empty evidence, forged reference rejected before rendering. Extractive organization only; no live writer call or independent truth/semantic support validation.
 
 <a name="d01-m25"></a>
-### D01-M25 — Evaluation Dataset and Metrics Calculator
+### D01-M25 — [Evaluation Dataset and Metrics Calculator](../ai-d01-m25-evaluation-metrics/) (Completed)
 
-- **Status:** Required prerequisite pending — newly identified during the second audit.
+- **Status:** Completed — versioned SHA-256-frozen gold dataset, disjoint dev/holdout IDs, strict prediction matching, hand-checked confusion rates, coverage, Hit Rate@k, nearest-rank latency and 20 actual pytest cases; 86-step replay verified. Timings are scripted fixture inputs, not runtime measurements. [Runnable source](../ai-d01-m25-evaluation-metrics/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d01-m25-evaluation-metrics/#step=0).
 - **Learning objective:** Separate gold labels, predictions and observed measurements; implement foundational metrics in deterministic code.
 - **Prerequisites and reuse:** [D01-M21](day-01-mini-projects.md#d01-m21) — Modular Python Project and Reproducible Test Environment; [D01-M22](day-01-mini-projects.md#d01-m22) — Python Typed Records and JSON Serialization.
 - **Build brief:** Build a tiny generic offline evaluation utility with JSONL labeled cases, stable sample IDs, development/holdout partition and prediction matching. Compute accuracy, precision, recall, F1, coverage, hit rate@k, false-positive count and p50/p95 using explicit formulas and documented denominator/empty-class behavior. Include separate ranking agreement and judge/calibration extensions in their later domain projects rather than adding every metric here. Freeze labels and dataset version before tuning and reject missing/duplicate prediction IDs.
@@ -246,9 +246,9 @@ Source: [original Day 01 workbook instructions](day-01-deep-research.md). Read t
 - **Acceptance criteria:** Hand-check metric arithmetic and denominator/empty cases; reject duplicate/missing IDs; dev/test split disjoint; no fabricated measurements or tuning on held-out results.
 
 <a name="d01-m13"></a>
-### D01-M13 — Deterministic Citation Validator
+### D01-M13 — [Deterministic Citation Validator](../ai-d01-m13-deterministic-citation-validator/) (Completed)
 
-- **Status:** Required pending.
+- **Status:** Completed — actual M06 evidence registry, M12 writer and M25 ratio helper reused. Requested draft: 3 candidate claims, 2 numeric-cited, 1 registered-cited, 1 unknown ID, 1 uncited assertion, 50% broken-reference rate. Actual six-finding writer passes; altered citation and inconsistent source list rejected; insufficient report has undefined rates. 24 pytest cases passed with one upstream warning and 90-step replay verified. Mechanical restricted grammar, not semantic support or full Markdown. [Runnable source](../ai-d01-m13-deterministic-citation-validator/project/README.md) · [Simulator](https://sabareeshrao.github.io/Mini-Projects/ai-d01-m13-deterministic-citation-validator/#step=0).
 - **Learning objective:** Check citation IDs and coverage in deterministic code.
 - **Prerequisites and reuse:** [D01-M06](day-01-mini-projects.md#d01-m06) — Search Evidence Store and Stable Source Registry; [D01-M12](day-01-mini-projects.md#d01-m12) — Citation-Aware Report Writer; [D01-M25](day-01-mini-projects.md#d01-m25) — Evaluation Dataset and Metrics Calculator.
 - **Build brief:** Parse citation markers using regex, verify every referenced ID exists in the registry, flag uncited factual paragraphs or sentences through a documented coverage rule, and produce an error list plus citation coverage and broken-citation rate. Test unknown IDs, malformed references and missing citations. Reuse the evaluation-metrics utility for coverage counts and broken-reference denominators; the new objective is parsing and validating citation references.

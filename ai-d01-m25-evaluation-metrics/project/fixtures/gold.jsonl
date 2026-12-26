@@ -1,0 +1,6 @@
+{"sample_id":"d1","split":"dev","label":1,"relevant_ids":["a"]}
+{"sample_id":"d2","split":"dev","label":1,"relevant_ids":["b"]}
+{"sample_id":"d3","split":"dev","label":0,"relevant_ids":[]}
+{"sample_id":"d4","split":"dev","label":0,"relevant_ids":["c"]}
+{"sample_id":"h1","split":"holdout","label":1,"relevant_ids":["x"]}
+{"sample_id":"h2","split":"holdout","label":0,"relevant_ids":[]}
