@@ -1070,3 +1070,16 @@ jobs:
         run: python -m pip install uv==0.13.15
       - name: Verify actual prior registry writer metrics, citation grammar, tampered output and replay
         run: node tests/verify-deterministic-citation-validator.cjs
+
+  agentic-text-to-sql-01-database-setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify SQLite runtime behavior
+        working-directory: agentic-text-to-sql-01-database-setup/project
+        run: python -m unittest discover -v
+      - name: Verify replay and captured results
+        run: node tests/verify-agentic-text-to-sql-01.cjs
